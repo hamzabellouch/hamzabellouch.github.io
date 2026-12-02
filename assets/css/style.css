@@ -612,10 +612,10 @@ nav:has(#siteMaintenanceBanner) {
 
 /* Profile Avatar in Nav */
 .story-avatar {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
-    min-height: 32px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
     border-radius: 50%;
     object-fit: cover;
     display: block;
@@ -635,8 +635,8 @@ nav:has(#siteMaintenanceBanner) {
 
 /* Blue ring when there IS a story */
 .story-ring.has-story {
-    border: 2.5px solid #2563eb;
-    padding: 2px;
+    border: 3px solid #2563eb;
+    padding: 3px;
 }
 
 /* No ring when there is no story */
