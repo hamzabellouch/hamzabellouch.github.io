@@ -553,47 +553,88 @@ function initOverviewCounters() {
     }
 }
 
-// 11. Maintenance Banner Management
+// 11. Maintenance Banner Management (On-demand Warning Button + 5s Circular Countdown)
+let maintenanceTimer = null;
+
 function initMaintenanceBanner() {
-    if (document.getElementById('siteMaintenanceBanner')) {
+    const legacy = document.getElementById('siteMaintenanceBanner');
+    if (legacy) legacy.remove();
+
+    const banner = document.getElementById('maintenanceBanner');
+    if (banner) {
+        banner.classList.add('hidden');
+        // Ensure subtitle is included inside the banner message area
+        const p = banner.querySelector('p.flex-1');
+        if (p && !banner.querySelector('[data-i18n="maintenanceBannerDesc"]')) {
+            const lang = currentLang || localStorage.getItem('lang') || 'en';
+            const titleText = (typeof translations !== 'undefined' && translations[lang]?.maintenanceBannerTitle)
+                || 'The website is currently undergoing scheduled maintenance.';
+            const descText = (typeof translations !== 'undefined' && translations[lang]?.maintenanceBannerDesc)
+                || 'We are performing periodic updates to enhance performance and features. Please stay tuned and check back soon.';
+            const wrapper = document.createElement('div');
+            wrapper.className = 'flex-1';
+            wrapper.innerHTML = `
+                <p class="m-0 font-semibold text-amber-900 dark:text-amber-200 text-sm sm:text-base leading-snug" data-i18n="maintenanceBannerTitle">${titleText}</p>
+                <p class="m-0 mt-0.5 text-xs sm:text-sm text-amber-800/90 dark:text-amber-300/90 leading-relaxed" data-i18n="maintenanceBannerDesc">${descText}</p>
+            `;
+            p.replaceWith(wrapper);
+        }
+    }
+}
+
+window.toggleMaintenanceBanner = function() {
+    const banner = document.getElementById('maintenanceBanner');
+    const countdownEl = document.getElementById('maintenanceCountdown');
+    const ringEl = document.getElementById('maintenanceRing');
+    if (!banner) return;
+
+    if (maintenanceTimer) {
+        clearInterval(maintenanceTimer);
+        maintenanceTimer = null;
+    }
+
+    // If already visible, hide it
+    if (!banner.classList.contains('hidden')) {
+        banner.classList.add('hidden');
         return;
     }
 
-    const nav = document.querySelector('nav');
-    if (!nav) return;
+    const totalSeconds = 5;
+    let remaining = totalSeconds;
 
-    const banner = document.createElement('aside');
-    banner.id = 'siteMaintenanceBanner';
-    banner.setAttribute('role', 'status');
-    banner.setAttribute('aria-live', 'polite');
-    banner.className = 'w-full transition-colors duration-300 bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60 text-[#202124] dark:text-[#e8f5e9]';
-
-    banner.innerHTML = `
-        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-3.5">
-            <p class="m-0 text-sm sm:text-[15px] font-bold text-[#202124] dark:text-[#e8f5e9] leading-snug" data-i18n="maintenanceBannerTitle">
-                ${(typeof translations !== 'undefined' && translations[currentLang]?.maintenanceBannerTitle) || 'The website is currently undergoing scheduled maintenance.'}
-            </p>
-            <p class="m-0 mt-1 text-xs sm:text-sm text-[#3c4043] dark:text-[#c4eed0] leading-relaxed" data-i18n="maintenanceBannerDesc">
-                ${(typeof translations !== 'undefined' && translations[currentLang]?.maintenanceBannerDesc) || 'We are performing periodic updates to enhance performance and features. Please stay tuned and check back soon.'}
-            </p>
-        </div>
-    `;
-
-    const mobileMenu = nav.querySelector('#mobileMenu');
-    if (mobileMenu) {
-        nav.insertBefore(banner, mobileMenu);
-    } else {
-        nav.appendChild(banner);
+    if (countdownEl) countdownEl.textContent = String(remaining);
+    if (ringEl) {
+        ringEl.style.transition = 'none';
+        ringEl.style.strokeDasharray = '100 100';
     }
 
-    const updateNavHeaderHeight = () => {
-        if (nav.firstElementChild) {
-            nav.style.setProperty('--nav-header-height', `${nav.firstElementChild.offsetHeight}px`);
+    banner.classList.remove('hidden');
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            if (ringEl) {
+                ringEl.style.transition = 'stroke-dasharray 0.9s linear';
+            }
+        });
+    });
+
+    maintenanceTimer = setInterval(() => {
+        remaining -= 1;
+        if (countdownEl) countdownEl.textContent = String(Math.max(remaining, 0));
+        if (ringEl) {
+            const pct = Math.max((remaining / totalSeconds) * 100, 0);
+            ringEl.style.strokeDasharray = `${pct} 100`;
         }
-    };
-    updateNavHeaderHeight();
-    window.addEventListener('resize', updateNavHeaderHeight, { passive: true });
-}
+
+        if (remaining <= 0) {
+            clearInterval(maintenanceTimer);
+            maintenanceTimer = null;
+            setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 350);
+        }
+    }, 1000);
+};
 
 // ==========================================
 // 13. Project Reviews & Interactive Rating Modal
