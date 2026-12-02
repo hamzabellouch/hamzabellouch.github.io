@@ -1945,7 +1945,10 @@ const translations = {
         "newsSubtitle": "Keep up to date with what's going on in the @hamzabellouch universe: every source; one place.",
         "releaseV100": "Release v1.0.0",
         "releaseV210": "Release v2.1.0",
-        "releaseV220": "Release v2.2.0"
+        "releaseV220": "Release v2.2.0",
+        "githubBannerTitle": "Welcome to GitHub",
+        "githubBannerDesc": "Visit our GitHub to explore the latest projects, discover new tools, and download the releases that interest you.",
+        "githubBannerBtn": "Go to GitHub"
     },
     "fr": {
         "navClone": "Clone",
@@ -3892,7 +3895,10 @@ const translations = {
         "newsSubtitle": "Restez informé de tout ce qui se passe dans l'univers @hamzabellouch : chaque source, un seul endroit.",
         "releaseV100": "Version v1.0.0",
         "releaseV210": "Version v2.1.0",
-        "releaseV220": "Version v2.2.0"
+        "releaseV220": "Version v2.2.0",
+        "githubBannerTitle": "Bienvenue sur GitHub",
+        "githubBannerDesc": "Visitez notre GitHub pour explorer les derniers projets, découvrir de nouveaux outils et télécharger les versions qui vous intéressent.",
+        "githubBannerBtn": "Aller sur GitHub"
     },
     "ar": {
         "navClone": "نسخة",
@@ -5839,7 +5845,10 @@ const translations = {
         "newsSubtitle": "ابقَ على اطلاع بكل ما يحدث في عالم @hamzabellouch: كل المصادر في مكان واحد.",
         "releaseV100": "الإصدار v1.0.0",
         "releaseV210": "الإصدار v2.1.0",
-        "releaseV220": "الإصدار v2.2.0"
+        "releaseV220": "الإصدار v2.2.0",
+        "githubBannerTitle": "مرحباً بكم في GitHub",
+        "githubBannerDesc": "تفضل بزيارة حسابنا على GitHub لاستكشاف أحدث المشاريع، واكتشاف الأدوات الجديدة، وتنزيل الإصدارات التي تهمك.",
+        "githubBannerBtn": "الانتقال إلى GitHub"
     },
     "es": {
         "navClone": "Clonar",
@@ -7786,7 +7795,10 @@ const translations = {
         "newsSubtitle": "Mantente al día con lo que ocurre en el universo @hamzabellouch: cada fuente; un solo lugar.",
         "releaseV100": "Lanzamiento v1.0.0",
         "releaseV210": "Lanzamiento v2.1.0",
-        "releaseV220": "Lanzamiento v2.2.0"
+        "releaseV220": "Lanzamiento v2.2.0",
+        "githubBannerTitle": "Bienvenido a GitHub",
+        "githubBannerDesc": "Visita nuestro GitHub para explorar los últimos proyectos, descubrir nuevas herramientas y descargar las versiones que te interesen.",
+        "githubBannerBtn": "Ir a GitHub"
     },
     "de": {
         "navClone": "Klonen",
@@ -9733,7 +9745,10 @@ const translations = {
         "newsSubtitle": "Bleiben Sie auf dem Laufenden über alles im @hamzabellouch-Universum: jede Quelle an einem Ort.",
         "releaseV100": "Release v1.0.0",
         "releaseV210": "Release v2.1.0",
-        "releaseV220": "Release v2.2.0"
+        "releaseV220": "Release v2.2.0",
+        "githubBannerTitle": "Willkommen auf GitHub",
+        "githubBannerDesc": "Besuchen Sie unser GitHub, um die neuesten Projekte zu erkunden, neue Tools zu entdecken und die für Sie interessanten Releases herunterzuladen.",
+        "githubBannerBtn": "Zu GitHub gehen"
     },
     "tr": {
         "navClone": "Klonla",
@@ -11680,7 +11695,10 @@ const translations = {
         "newsSubtitle": "@hamzabellouch evreninde olup bitenlerden haberdar olun: her kaynak; tek bir yerde.",
         "releaseV100": "Sürüm v1.0.0",
         "releaseV210": "Sürüm v2.1.0",
-        "releaseV220": "Sürüm v2.2.0"
+        "releaseV220": "Sürüm v2.2.0",
+        "githubBannerTitle": "GitHub'a Hoş Geldiniz",
+        "githubBannerDesc": "En son projeleri keşfetmek, yeni araçlar bulmak ve ilginizi çeken sürümleri indirmek için GitHub sayfamızı ziyaret edin.",
+        "githubBannerBtn": "GitHub'a Git"
     },
     "ru": {
         "navClone": "Клонировать",
@@ -13627,7 +13645,10 @@ const translations = {
         "newsSubtitle": "Будьте в курсе всего, что происходит во вселенной @hamzabellouch: все источники в одном месте.",
         "releaseV100": "Релиз v1.0.0",
         "releaseV210": "Релиз v2.1.0",
-        "releaseV220": "Релиз v2.2.0"
+        "releaseV220": "Релиз v2.2.0",
+        "githubBannerTitle": "Добро пожаловать на GitHub",
+        "githubBannerDesc": "Посетите наш GitHub, чтобы ознакомиться с последними проектами, открыть для себя новые инструменты и скачать интересующие вас релизы.",
+        "githubBannerBtn": "Перейти на GitHub"
     },
     "zh": {
         "navClone": "克隆",
@@ -15574,7 +15595,10 @@ const translations = {
         "newsSubtitle": "随时了解 @hamzabellouch 宇宙的最新动态：所有来源，汇聚一处。",
         "releaseV100": "发布 v1.0.0",
         "releaseV210": "发布 v2.1.0",
-        "releaseV220": "发布 v2.2.0"
+        "releaseV220": "发布 v2.2.0",
+        "githubBannerTitle": "欢迎来到 GitHub",
+        "githubBannerDesc": "访问我们的 GitHub，探索最新项目、发现新工具并下载您感兴趣的版本。",
+        "githubBannerBtn": "前往 GitHub"
     },
     "ja": {
         "navClone": "クローン",
@@ -17521,7 +17545,10 @@ const translations = {
         "newsSubtitle": "@hamzabellouch ユニバースの最新情報をチェック：すべてのソースをひとつに。",
         "releaseV100": "リリース v1.0.0",
         "releaseV210": "リリース v2.1.0",
-        "releaseV220": "リリース v2.2.0"
+        "releaseV220": "リリース v2.2.0",
+        "githubBannerTitle": "GitHub へようこそ",
+        "githubBannerDesc": "GitHub を訪れて、最新プロジェクトの探索、新しいツールの発見、気になるリリースのダウンロードをお楽しみください。",
+        "githubBannerBtn": "GitHub へ移動"
     },
     "ko": {
         "navClone": "복제",
@@ -19468,6 +19495,9 @@ const translations = {
         "newsSubtitle": "@hamzabellouch 유니버스의 최신 소식을 받아보세요: 모든 소스를 한곳에서.",
         "releaseV100": "릴리스 v1.0.0",
         "releaseV210": "릴리스 v2.1.0",
-        "releaseV220": "릴리스 v2.2.0"
+        "releaseV220": "릴리스 v2.2.0",
+        "githubBannerTitle": "GitHub에 오신 것을 환영합니다",
+        "githubBannerDesc": "GitHub를 방문하여 최신 프로젝트를 살펴보고, 새로운 도구를 발견하며, 관심 있는 릴리스를 다운로드하세요.",
+        "githubBannerBtn": "GitHub로 이동"
     }
 };
