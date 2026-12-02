@@ -643,21 +643,17 @@ function renderReviewsCapsule() {
     const count = getReviewsCount();
     const userRating = getUserRating();
 
-    // Render stars inside the capsule
+    // Render stars inside the capsule (always 5 stars: filled up to userRating, empty otherwise)
     if (capsuleStars) {
-        if (userRating > 0) {
-            let starsHtml = '';
-            for (let i = 1; i <= 5; i++) {
-                if (i <= userRating) {
-                    starsHtml += '<i class="fa-solid fa-star text-yellow-400"></i>';
-                } else {
-                    starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
-                }
+        let starsHtml = '';
+        for (let i = 1; i <= 5; i++) {
+            if (i <= userRating) {
+                starsHtml += '<i class="fa-solid fa-star text-yellow-400"></i>';
+            } else {
+                starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
             }
-            capsuleStars.innerHTML = starsHtml;
-        } else {
-            capsuleStars.innerHTML = '<i class="fa-solid fa-star text-yellow-400"></i>';
         }
+        capsuleStars.innerHTML = starsHtml;
     }
 
     // Render text with updated count
@@ -841,7 +837,142 @@ function initReviewsModal() {
     });
 }
 
-// 12. Initialize on DOM Load
+// 12. Story Viewer System (Global across all pages)
+function initStorySystem() {
+    const stories = [
+        { image: '/assets/Image/web-marker.jpg', timestamp: 'Just now' }
+    ];
+
+    const hasStories = stories.length > 0;
+    const wrapper = document.getElementById('storyRingWrapper');
+    if (!wrapper) return;
+
+    let modal = document.getElementById('storyViewerModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'storyViewerModal';
+        modal.className = 'story-modal';
+        modal.innerHTML = `
+            <div class="story-modal-content">
+                <div class="story-progress-bar">
+                    <div class="story-progress-track">
+                        <div id="storyProgressFill" class="story-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="story-header">
+                    <div class="story-header-left">
+                        <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-header-avatar">
+                        <span class="story-header-name">Hamza Bellouch</span>
+                        <span id="storyTimestamp" class="story-header-time">Just now</span>
+                    </div>
+                    <button type="button" class="story-close-btn" aria-label="Close Story">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="story-image-container">
+                    <img id="storyImage" src="" alt="Story" class="story-image">
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const content = modal.querySelector('.story-modal-content');
+        if (content) content.addEventListener('click', (e) => e.stopPropagation());
+        const closeBtn = modal.querySelector('.story-close-btn');
+        if (closeBtn) closeBtn.addEventListener('click', () => window.closeStoryViewer());
+        modal.addEventListener('click', (e) => window.closeStoryViewer(e));
+    }
+
+    const progressFill = document.getElementById('storyProgressFill');
+    const storyImage = document.getElementById('storyImage');
+    const storyTimestamp = document.getElementById('storyTimestamp');
+
+    let storyTimer = null;
+    let currentStoryIndex = 0;
+    const STORY_DURATION = 6000;
+
+    if (hasStories) {
+        wrapper.classList.add('has-story');
+        wrapper.classList.remove('no-story');
+        wrapper.setAttribute('role', 'button');
+        wrapper.setAttribute('tabindex', '0');
+        wrapper.setAttribute('title', 'View Story');
+    } else {
+        wrapper.classList.remove('has-story');
+        wrapper.classList.add('no-story');
+    }
+
+    function showStory(index) {
+        if (index >= stories.length) {
+            window.closeStoryViewer();
+            return;
+        }
+        const story = stories[index];
+        if (storyImage) storyImage.src = story.image;
+        if (storyTimestamp) storyTimestamp.textContent = story.timestamp;
+
+        clearInterval(storyTimer);
+        if (progressFill) progressFill.style.width = '0%';
+
+        let elapsed = 0;
+        const interval = 30;
+        storyTimer = setInterval(() => {
+            elapsed += interval;
+            const pct = Math.min((elapsed / STORY_DURATION) * 100, 100);
+            if (progressFill) progressFill.style.width = pct + '%';
+            if (elapsed >= STORY_DURATION) {
+                clearInterval(storyTimer);
+                currentStoryIndex++;
+                showStory(currentStoryIndex);
+            }
+        }, interval);
+    }
+
+    window.openStoryViewer = function() {
+        if (!hasStories || !modal) return;
+        currentStoryIndex = 0;
+        showStory(currentStoryIndex);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeStoryViewer = function(e) {
+        if (e && e.target !== modal && !e.target.closest('.story-close-btn')) return;
+        if (!modal) return;
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        clearInterval(storyTimer);
+        if (progressFill) progressFill.style.width = '0%';
+    };
+
+    if (!wrapper.dataset.storyBound) {
+        wrapper.dataset.storyBound = 'true';
+        wrapper.removeAttribute('onclick');
+        wrapper.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.openStoryViewer();
+        });
+        wrapper.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                window.openStoryViewer();
+            }
+        });
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            clearInterval(storyTimer);
+            if (progressFill) progressFill.style.width = '0%';
+        }
+    });
+}
+
+// 13. Initialize on DOM Load
 document.addEventListener('DOMContentLoaded', () => {
     initMaintenanceBanner();
     initBlogShareAndStats();
@@ -851,4 +982,5 @@ document.addEventListener('DOMContentLoaded', () => {
     setLanguage(currentLang);
     initOverviewCounters();
     initReviewsModal();
+    initStorySystem();
 });
