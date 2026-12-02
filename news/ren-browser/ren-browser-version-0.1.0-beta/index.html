@@ -85,7 +85,7 @@
             
             <div class="flex items-center gap-2 sm:gap-4">
                 <!-- Maintenance Warning Button -->
-                <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative text-amber-500 hover:bg-amber-50 dark:hover:bg-amber-950/30 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
                     <i class="fa-solid fa-triangle-exclamation text-lg"></i>
                 </button>
 
@@ -144,23 +144,23 @@
         </div>
     </nav>
     <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
-    <div id="maintenanceBanner" class="hidden w-full bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800/60">
+    <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-4">
-            <div class="shrink-0 w-9 h-9 rounded-full bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-500 text-base">
+            <div class="shrink-0 w-9 h-9 rounded-full bg-[#a8dab5]/60 dark:bg-[#1e5235]/70 flex items-center justify-center text-[#137333] dark:text-[#81c995] text-base">
                 <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
-            <p class="flex-1 font-semibold text-amber-900 dark:text-amber-200 text-sm sm:text-base leading-snug">
+            <p class="flex-1 font-semibold text-[#202124] dark:text-[#e8f5e9] text-sm sm:text-base leading-snug">
                 This website is currently undergoing scheduled maintenance.
             </p>
             <!-- Countdown ring -->
             <div class="shrink-0 relative w-10 h-10 flex items-center justify-center">
                 <svg class="absolute inset-0 w-10 h-10 -rotate-90" viewBox="0 0 36 36">
-                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#fcd34d" stroke-width="2.5" stroke-opacity="0.3"/>
-                    <circle id="maintenanceRing" cx="18" cy="18" r="15.9" fill="none" stroke="#f59e0b" stroke-width="2.5"
+                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#81c995" stroke-width="2.5" stroke-opacity="0.3"/>
+                    <circle id="maintenanceRing" cx="18" cy="18" r="15.9" fill="none" stroke="#1e8e3e" stroke-width="2.5"
                             stroke-dasharray="100 100" stroke-linecap="round"
                             style="transition: stroke-dasharray 0.9s linear;"/>
                 </svg>
-                <span id="maintenanceCountdown" class="relative z-10 text-amber-700 dark:text-amber-300 font-bold text-sm">5</span>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">5</span>
             </div>
         </div>
     </div>
@@ -395,6 +395,6 @@
 
     <!-- Scripts -->
     <script src="/assets/js/translations.js?v=4"></script>
-    <script src="/assets/js/main.js?v=6"></script>
+    <script src="/assets/js/main.js?v=7"></script>
 </body>
 </html>

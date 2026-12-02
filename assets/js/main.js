@@ -574,8 +574,8 @@ function initMaintenanceBanner() {
             const wrapper = document.createElement('div');
             wrapper.className = 'flex-1';
             wrapper.innerHTML = `
-                <p class="m-0 font-semibold text-amber-900 dark:text-amber-200 text-sm sm:text-base leading-snug" data-i18n="maintenanceBannerTitle">${titleText}</p>
-                <p class="m-0 mt-0.5 text-xs sm:text-sm text-amber-800/90 dark:text-amber-300/90 leading-relaxed" data-i18n="maintenanceBannerDesc">${descText}</p>
+                <p class="m-0 font-semibold text-[#202124] dark:text-[#e8f5e9] text-sm sm:text-base leading-snug" data-i18n="maintenanceBannerTitle">${titleText}</p>
+                <p class="m-0 mt-0.5 text-xs sm:text-sm text-[#3c4043] dark:text-[#c4eed0] leading-relaxed" data-i18n="maintenanceBannerDesc">${descText}</p>
             `;
             p.replaceWith(wrapper);
         }
