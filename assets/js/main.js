@@ -288,7 +288,7 @@ function initBlogShareAndStats() {
 
     // Share Capsule (Button + Counter)
     const shareCapsule = document.createElement('div');
-    shareCapsule.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-gray-800/90 border border-blue-200/80 dark:border-gray-700/80 text-xs sm:text-sm text-adguard font-semibold shadow-sm transition-all';
+    shareCapsule.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-gray-800/90 text-xs sm:text-sm text-adguard font-semibold transition-all';
     
     const shareBtn = document.createElement('button');
     shareBtn.type = 'button';
