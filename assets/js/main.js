@@ -160,8 +160,9 @@ function updateStatusText() {
 }
 
 // ==========================================
-// 5. Local Views & Shares Counter Engine (localStorage)
+// 5. Public Views & Shares Counter Engine (CountAPI)
 // ==========================================
+const COUNTER_API_BASE = 'https://countapi.mileshilliard.com/api/v1';
 
 // Helper: Format large numbers (e.g. 1,240 or 12.5k)
 function formatCounterNumber(num) {
@@ -171,7 +172,7 @@ function formatCounterNumber(num) {
     return new Intl.NumberFormat().format(num);
 }
 
-// Helper: Sanitize keys to be safe for storage
+// Helper: Sanitize keys to be safe for URL and API
 function sanitizeCounterKey(str) {
     return String(str || '')
         .toLowerCase()
@@ -182,28 +183,46 @@ function sanitizeCounterKey(str) {
         .substring(0, 60);
 }
 
-// Fetch counter from localStorage without incrementing
+// Fetch counter without incrementing
 async function fetchCounterValue(key) {
     const safeKey = sanitizeCounterKey(key);
     if (!safeKey) return 0;
     try {
-        const cached = localStorage.getItem('hb_cache_' + safeKey);
-        if (cached !== null) return parseInt(cached, 10) || 0;
-    } catch (e) {}
-    return 0;
+        const res = await fetch(`${COUNTER_API_BASE}/get/${safeKey}`);
+        if (!res.ok) return 0;
+        const data = await res.json();
+        const val = typeof data.value === 'number' ? data.value : 0;
+        try { localStorage.setItem('hb_cache_' + safeKey, String(val)); } catch (e) {}
+        return val;
+    } catch (err) {
+        try {
+            const cached = localStorage.getItem('hb_cache_' + safeKey);
+            if (cached !== null) return parseInt(cached, 10) || 0;
+        } catch (e) {}
+        return 0;
+    }
 }
 
-// Increment counter (+1) in localStorage and return new value
+// Increment counter (+1) and return new value
 async function incrementCounterValue(key) {
     const safeKey = sanitizeCounterKey(key);
     if (!safeKey) return 1;
     try {
-        const cached = localStorage.getItem('hb_cache_' + safeKey);
-        const nextVal = (parseInt(cached, 10) || 0) + 1;
-        localStorage.setItem('hb_cache_' + safeKey, String(nextVal));
-        return nextVal;
-    } catch (e) {}
-    return 1;
+        const res = await fetch(`${COUNTER_API_BASE}/hit/${safeKey}`);
+        if (!res.ok) return 1;
+        const data = await res.json();
+        const val = typeof data.value === 'number' ? data.value : 1;
+        try { localStorage.setItem('hb_cache_' + safeKey, String(val)); } catch (e) {}
+        return val;
+    } catch (err) {
+        try {
+            const cached = localStorage.getItem('hb_cache_' + safeKey);
+            const nextVal = (parseInt(cached, 10) || 0) + 1;
+            localStorage.setItem('hb_cache_' + safeKey, String(nextVal));
+            return nextVal;
+        } catch (e) {}
+        return 1;
+    }
 }
 
 // Track view once per browser session
