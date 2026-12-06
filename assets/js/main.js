@@ -669,7 +669,8 @@ function getAverageRating() {
         } catch (e) {}
     }
     if (!count || count <= 0 || !sum || sum <= 0) return 0;
-    return Math.min(5, Math.max(1, Math.round(sum / count)));
+    const avg = Math.round((sum / count) * 2) / 2;
+    return Math.min(5, Math.max(0.5, avg));
 }
 
 const ratingLabelsMap = {
@@ -716,12 +717,14 @@ function renderReviewsCapsule() {
     const count = getReviewsCount();
     const avgRating = getAverageRating();
 
-    // Render stars inside the capsule (always 5 stars: filled up to average rating)
+    // Render stars inside the capsule (supports full, half, and empty stars)
     if (capsuleStars) {
         let starsHtml = '';
         for (let i = 1; i <= 5; i++) {
             if (i <= avgRating) {
                 starsHtml += '<i class="fa-solid fa-star text-yellow-400"></i>';
+            } else if (i - 0.5 <= avgRating) {
+                starsHtml += '<i class="fa-solid fa-star-half-stroke text-yellow-400"></i>';
             } else {
                 starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
             }
