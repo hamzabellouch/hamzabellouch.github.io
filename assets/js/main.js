@@ -669,8 +669,8 @@ function getAverageRating() {
         } catch (e) {}
     }
     if (!count || count <= 0 || !sum || sum <= 0) return 0;
-    const avg = Math.round((sum / count) * 2) / 2;
-    return Math.min(5, Math.max(0.5, avg));
+    const avg = Math.round((sum / count) * 4) / 4;
+    return Math.min(5, Math.max(0.25, avg));
 }
 
 const ratingLabelsMap = {
@@ -717,16 +717,18 @@ function renderReviewsCapsule() {
     const count = getReviewsCount();
     const avgRating = getAverageRating();
 
-    // Render stars inside the capsule (supports full, half, and empty stars)
+    // Render stars inside the capsule (supports quarter-star precision: 0.25, 0.5, 0.75, 1)
     if (capsuleStars) {
         let starsHtml = '';
         for (let i = 1; i <= 5; i++) {
-            if (i <= avgRating) {
+            const fill = Math.max(0, Math.min(1, avgRating - (i - 1)));
+            if (fill >= 1) {
                 starsHtml += '<i class="fa-solid fa-star text-yellow-400"></i>';
-            } else if (i - 0.5 <= avgRating) {
-                starsHtml += '<i class="fa-solid fa-star-half-stroke text-yellow-400"></i>';
-            } else {
+            } else if (fill <= 0) {
                 starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
+            } else {
+                const pct = Math.round(fill * 100);
+                starsHtml += `<span class="relative inline-block leading-none"><i class="fa-regular fa-star text-yellow-400/50"></i><span class="absolute top-0 left-0 bottom-0 overflow-hidden" style="width:${pct}%"><i class="fa-solid fa-star text-yellow-400"></i></span></span>`;
             }
         }
         capsuleStars.innerHTML = starsHtml;
