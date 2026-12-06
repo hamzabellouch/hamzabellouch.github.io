@@ -640,8 +640,37 @@ window.toggleMaintenanceBanner = function() {
 // 13. Project Reviews & Interactive Rating Modal
 // ==========================================
 const REVIEWS_COUNTER_KEY = 'hb-site-reviews-users';
+const REVIEWS_SUM_KEY = 'hb-site-reviews-sum';
 let currentSelectedRating = 0;
 let liveReviewsCount = null;
+let liveReviewsSum = null;
+
+async function incrementCounterBy(key, amount) {
+    const safeKey = sanitizeCounterKey(key);
+    const times = Math.max(0, Math.min(5, parseInt(amount, 10) || 0));
+    if (!safeKey || times === 0) return fetchCounterValue(key);
+    let lastVal = 0;
+    for (let i = 0; i < times; i++) {
+        lastVal = await incrementCounterValue(safeKey);
+    }
+    return lastVal;
+}
+
+function getAverageRating() {
+    const count = getReviewsCount();
+    let sum = liveReviewsSum;
+    if (sum === null) {
+        try {
+            const cached = localStorage.getItem('hb_cache_' + REVIEWS_SUM_KEY);
+            if (cached !== null) {
+                const parsed = parseInt(cached, 10);
+                if (!isNaN(parsed) && parsed >= 0) sum = parsed;
+            }
+        } catch (e) {}
+    }
+    if (!count || count <= 0 || !sum || sum <= 0) return 0;
+    return Math.min(5, Math.max(1, Math.round(sum / count)));
+}
 
 const ratingLabelsMap = {
     en: ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent!'],
@@ -685,13 +714,13 @@ function renderReviewsCapsule() {
     if (!reviewsText && !capsuleStars) return;
 
     const count = getReviewsCount();
-    const userRating = getUserRating();
+    const avgRating = getAverageRating();
 
-    // Render stars inside the capsule (always 5 stars: filled up to userRating, empty otherwise)
+    // Render stars inside the capsule (always 5 stars: filled up to average rating)
     if (capsuleStars) {
         let starsHtml = '';
         for (let i = 1; i <= 5; i++) {
-            if (i <= userRating) {
+            if (i <= avgRating) {
                 starsHtml += '<i class="fa-solid fa-star text-yellow-400"></i>';
             } else {
                 starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
@@ -832,9 +861,14 @@ function submitProjectRating() {
 
     if (isNewReviewer) {
         liveReviewsCount = (liveReviewsCount !== null ? liveReviewsCount : 0) + 1;
+        liveReviewsSum = (liveReviewsSum !== null ? liveReviewsSum : 0) + currentSelectedRating;
         renderReviewsCapsule();
-        incrementCounterValue(REVIEWS_COUNTER_KEY).then(newCount => {
+        Promise.all([
+            incrementCounterValue(REVIEWS_COUNTER_KEY),
+            incrementCounterBy(REVIEWS_SUM_KEY, currentSelectedRating)
+        ]).then(([newCount, newSum]) => {
             liveReviewsCount = newCount;
+            liveReviewsSum = newSum;
             renderReviewsCapsule();
         });
     } else {
@@ -867,8 +901,12 @@ function initReviewsModal() {
     renderReviewsCapsule();
 
     if (document.getElementById('reviews-text')) {
-        fetchCounterValue(REVIEWS_COUNTER_KEY).then(val => {
-            liveReviewsCount = val;
+        Promise.all([
+            fetchCounterValue(REVIEWS_COUNTER_KEY),
+            fetchCounterValue(REVIEWS_SUM_KEY)
+        ]).then(([countVal, sumVal]) => {
+            liveReviewsCount = countVal;
+            liveReviewsSum = sumVal;
             renderReviewsCapsule();
         });
     }
