@@ -1,4 +1,68 @@
-﻿/* ==========================================================================
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
    Android Developers DevSite Landing Rows - 100% Faithful Stylesheet
    Matching developer.android.com "Core areas" Component
    ========================================================================== */
@@ -129,23 +193,19 @@
     margin: 0 auto;
 }
 
-.devsite-landing-row-1-up .devsite-landing-row-item.android-item-background-grey-900 {
-    background-color: #202124;
-    border-radius: 24px;
+.devsite-landing-row-1-up .devsite-landing-row-item {
+    background-color: transparent;
+    border-radius: 0;
     border: none;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 0;
-    overflow: hidden;
+    overflow: visible;
     position: relative;
     box-sizing: border-box;
     width: 100%;
-}
-
-.dark .devsite-landing-row-1-up .devsite-landing-row-item.android-item-dark-background-grey-1000 {
-    background-color: #121212;
 }
 
 .devsite-landing-row-1-up .devsite-landing-row-item-media {
@@ -154,7 +214,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 32px 24px;
+    padding: 16px 24px 16px 0;
     box-sizing: border-box;
 }
 
@@ -193,25 +253,33 @@
 }
 
 .devsite-landing-row-1-up .devsite-landing-row-item-description {
-    flex: 1 1 50%;
-    max-width: 50%;
-    padding: 48px 48px 48px 24px;
+    flex: 0 1 auto;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 0;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
+    text-align: center;
 }
 
-.devsite-landing-row-1-up .devsite-landing-row-item-body h3#user-interfaces {
+.devsite-landing-row-1-up .devsite-landing-row-item-body h3 {
     font-family: var(--devsite-font-headline);
     font-size: 32px;
     font-weight: 600;
     line-height: 40px;
     letter-spacing: -0.25px;
-    color: #ffffff;
+    color: var(--devsite-card-title-light);
     margin: 0 0 16px 0;
     padding: 0;
     border: none;
+}
+
+.dark .devsite-landing-row-1-up .devsite-landing-row-item-body h3 {
+    color: #ffffff;
 }
 
 .devsite-landing-row-1-up .devsite-landing-row-item-description-content {
@@ -219,13 +287,18 @@
     font-size: 16px;
     font-weight: 400;
     line-height: 1.65;
-    color: #ffffff;
+    color: var(--devsite-card-desc-light);
     margin: 0 0 32px 0;
+}
+
+.dark .devsite-landing-row-1-up .devsite-landing-row-item-description-content {
+    color: var(--devsite-card-desc-dark);
 }
 
 .devsite-landing-row-1-up .devsite-landing-row-item-buttons {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 16px;
 }
 
@@ -237,9 +310,9 @@
     height: 48px;
     line-height: 44px;
     padding: 0 24px;
-    border: 2px solid #ffffff;
+    border: 2px solid #202124;
     border-radius: 96px;
-    background-color: #ffffff;
+    background-color: transparent;
     color: #202124;
     font-size: 16px;
     font-weight: 500;
@@ -248,12 +321,23 @@
     box-sizing: border-box;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
 .devsite-landing-row-1-up .button.button-primary:hover {
-    background-color: #dadce0;
-    border-color: #dadce0;
+    background-color: #202124;
+    border-color: #202124;
+    color: #ffffff;
+}
+
+.dark .devsite-landing-row-1-up .button.button-primary {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.dark .devsite-landing-row-1-up .button.button-primary:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
     color: #202124;
 }
 
@@ -262,30 +346,30 @@
 }
 
 @media screen and (max-width: 840px) {
-    .devsite-landing-row-1-up .devsite-landing-row-item.android-item-background-grey-900 {
+    .devsite-landing-row-1-up .devsite-landing-row-item {
         flex-direction: column;
     }
     .devsite-landing-row-1-up .devsite-landing-row-item-media {
         max-width: 100%;
         width: 100%;
-        padding: 32px 24px 16px;
+        padding: 16px 0;
     }
     .devsite-landing-row-1-up .devsite-landing-row-item-description {
         max-width: 100%;
         width: 100%;
-        padding: 16px 32px 32px;
-        text-align: left;
+        padding: 16px 0;
+        text-align: center;
     }
     [dir="rtl"] .devsite-landing-row-1-up .devsite-landing-row-item-description {
-        text-align: right;
+        text-align: center;
     }
 }
 
 @media screen and (max-width: 600px) {
     .devsite-landing-row-1-up .devsite-landing-row-item-description {
-        padding: 16px 24px 24px;
+        padding: 12px 0;
     }
-    .devsite-landing-row-1-up .devsite-landing-row-item-body h3#user-interfaces {
+    .devsite-landing-row-1-up .devsite-landing-row-item-body h3 {
         font-size: 24px;
         line-height: 32px;
     }
@@ -319,10 +403,11 @@
 }
 
 /* 6. 3-Up Cards (100% Exact DevSite Cards) */
-.devsite-landing-row-3-up .devsite-landing-row-item {
+.devsite-landing-row-3-up:not(.android-editorial-and-updates) .devsite-landing-row-item {
     background-color: var(--devsite-card-bg-light);
     border-radius: 24px;
-    border: none !important;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -332,8 +417,9 @@
     overflow: hidden;
 }
 
-.dark .devsite-landing-row-3-up .devsite-landing-row-item {
-    background-color: var(--devsite-card-bg-dark);
+.dark .devsite-landing-row-3-up:not(.android-editorial-and-updates) .devsite-landing-row-item {
+    background-color: #1f2937;
+    border-color: rgba(55, 65, 81, 0.8);
 }
 
 /* DevSite Subtle Elevation Hover via ::before overlay */
@@ -474,9 +560,336 @@
 
 /* RTL Layout Support */
 [dir="rtl"] .devsite-landing-row-header-text h2#core-areas,
-[dir="rtl"] .devsite-landing-row-item-description {
+[dir="rtl"] .devsite-landing-row-3-up .devsite-landing-row-item-description {
     text-align: right;
+}
+[dir="rtl"] .devsite-landing-row-1-up .devsite-landing-row-item-description {
+    text-align: center;
 }
 [dir="rtl"] .devsite-landing-row-item-labels {
     text-align: right;
+}
+
+/* ==========================================================================
+   7. Editorial & Updates (3-Up Latest News / Articles Layout)
+   Matching developer.android.com/adaptive-apps "Latest news" section
+   ========================================================================== */
+.devsite-landing-row.android-editorial-and-updates {
+    padding: 56px 0 80px;
+}
+
+.android-editorial-and-updates .devsite-landing-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 0 0 36px 0;
+}
+
+.android-editorial-and-updates .devsite-landing-row-header-text h2 {
+    font-family: 'Google Sans DevSite', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 40px;
+    letter-spacing: -0.25px;
+    color: #202124;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-header-text h2 {
+    color: #ffffff;
+}
+
+.android-editorial-and-updates .devsite-landing-row-header-buttons {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.android-editorial-and-updates .button.button-white {
+    font-family: 'Google Sans DevSite', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px 0 0;
+    line-height: 48px;
+    border-radius: 4px;
+    background: transparent;
+    color: #1967d2;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    border: 0;
+    box-shadow: none;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+}
+
+.android-editorial-and-updates .button.button-white:hover {
+    background: transparent;
+    color: #174ea6;
+    text-decoration: underline;
+}
+
+.dark .android-editorial-and-updates .button.button-white {
+    color: #8ab4f8;
+    border: 0;
+}
+
+.dark .android-editorial-and-updates .button.button-white:hover {
+    background: transparent;
+    color: #aecbfa;
+    text-decoration: underline;
+}
+
+.android-editorial-and-updates .devsite-landing-row-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 32px;
+    width: 100%;
+}
+
+@media screen and (max-width: 1024px) {
+    .android-editorial-and-updates .devsite-landing-row-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px 24px;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    .android-editorial-and-updates .devsite-landing-row-group {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .android-editorial-and-updates .devsite-landing-row-header-text h2 {
+        font-size: 26px;
+        line-height: 34px;
+    }
+}
+
+.android-editorial-and-updates .devsite-landing-row-item {
+    background-color: transparent !important;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: visible;
+    position: relative;
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-item {
+    background-color: transparent !important;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-media {
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-image {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 24px 24px 0 0;
+    aspect-ratio: 16 / 9;
+    background-color: #f1f3f4;
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-item-image {
+    background-color: #1f2937;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item:hover .devsite-landing-row-item-image img {
+    transform: none;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item::before {
+    display: none !important;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-description {
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-labels {
+    margin-bottom: 8px;
+}
+
+.android-editorial-and-updates .devsite-label {
+    font-family: 'Google Sans DevSite', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item h3 {
+    font-family: 'Google Sans DevSite', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 32px;
+    letter-spacing: normal;
+    margin: 0 0 16px 0;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item h3 a {
+    color: var(--devsite-card-title-light);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-item h3 a {
+    color: var(--devsite-card-title-dark);
+}
+
+.android-editorial-and-updates .devsite-landing-row-item:hover h3 a {
+    color: var(--devsite-card-hover-title-light) !important;
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-item:hover h3 a {
+    color: var(--devsite-card-hover-title-dark) !important;
+}
+
+.android-editorial-and-updates .devsite-landing-row-item-description-content {
+    font-family: 'Google Sans Text DevSite', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--devsite-card-desc-light);
+}
+
+.dark .android-editorial-and-updates .devsite-landing-row-item-description-content {
+    color: var(--devsite-card-desc-dark);
+}
+
+/* Pagination (More button from element/index.html) */
+devsite-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    font-family: 'Google Sans DevSite', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+}
+
+devsite-pagination .devsite-pagination-more-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0 16px;
+    height: 48px;
+    color: #174ea6;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+devsite-pagination .devsite-pagination-more-button:hover {
+    text-decoration: underline;
+}
+
+.dark devsite-pagination .devsite-pagination-more-button {
+    color: #8ab4f8;
+}
+
+devsite-pagination .button-with-icon > .icon-after {
+    margin-inline: 8px -4px;
+    display: inline-flex;
+    align-items: center;
+}
+
+devsite-pagination button[hidden] {
+    display: none !important;
+}
+
+/* Articles Hero Header (from element (2)/index.html) */
+.devsite-landing-row.dac-articles-hero {
+    padding: 40px 0 8px;
+}
+
+.dac-articles-hero .devsite-landing-row-header {
+    margin: 0;
+}
+
+.dac-articles-hero .devsite-landing-row-description {
+    max-width: 856px;
+}
+
+.dac-articles-hero .devsite-landing-row-description h1 {
+    font-family: 'Google Sans DevSite', sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 48px;
+    letter-spacing: -0.5px;
+    color: #000000;
+    margin: 0 0 16px 0;
+}
+
+.dark .dac-articles-hero .devsite-landing-row-description h1 {
+    color: #ffffff;
+}
+
+.dac-articles-hero .devsite-landing-row-description p {
+    font-family: 'Google Sans Text DevSite', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #5f6368;
+    margin: 0;
+}
+
+.dark .dac-articles-hero .devsite-landing-row-description p {
+    color: #bdc1c6;
+}
+
+@media screen and (max-width: 640px) {
+    .dac-articles-hero .devsite-landing-row-description h1 {
+        font-size: 32px;
+        line-height: 40px;
+    }
+    .dac-articles-hero .devsite-landing-row-description p {
+        font-size: 16px;
+        line-height: 24px;
+    }
+}
+
+.dac-articles-hero + .android-editorial-and-updates {
+    padding-top: 32px;
+}
+
+.devsite-landing-row-description p {
+    font-family: var(--font-text, 'Google Sans Text', 'Roboto', sans-serif) !important;
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    color: var(--devsite-card-desc-light);
+    margin: 0;
+}
+
+.dark .devsite-landing-row-description p {
+    color: var(--devsite-card-desc-dark) !important;
 }

@@ -553,7 +553,7 @@ function initOverviewCounters() {
     }
 }
 
-// 11. Maintenance Banner Management (On-demand Warning Button + 5s Circular Countdown)
+// 11. Maintenance Banner Management (On-demand Warning Button + 10s Circular Countdown)
 let maintenanceTimer = null;
 
 function initMaintenanceBanner() {
@@ -599,7 +599,7 @@ window.toggleMaintenanceBanner = function() {
         return;
     }
 
-    const totalSeconds = 5;
+    const totalSeconds = 10;
     let remaining = totalSeconds;
 
     if (countdownEl) countdownEl.textContent = String(remaining);
@@ -639,7 +639,9 @@ window.toggleMaintenanceBanner = function() {
 // ==========================================
 // 13. Project Reviews & Interactive Rating Modal
 // ==========================================
+const REVIEWS_COUNTER_KEY = 'hb-site-reviews-users';
 let currentSelectedRating = 0;
+let liveReviewsCount = null;
 
 const ratingLabelsMap = {
     en: ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent!'],
@@ -655,14 +657,15 @@ const ratingLabelsMap = {
 };
 
 function getReviewsCount() {
+    if (liveReviewsCount !== null) return liveReviewsCount;
     try {
-        const stored = localStorage.getItem('hb_reviews_count');
-        if (stored) {
-            const parsed = parseInt(stored, 10);
-            if (!isNaN(parsed) && parsed >= 400) return parsed;
+        const cached = localStorage.getItem('hb_cache_' + REVIEWS_COUNTER_KEY);
+        if (cached !== null) {
+            const parsed = parseInt(cached, 10);
+            if (!isNaN(parsed) && parsed >= 0) return parsed;
         }
     } catch (e) {}
-    return 400;
+    return null;
 }
 
 function getUserRating() {
@@ -702,8 +705,9 @@ function renderReviewsCapsule() {
         const lang = currentLang || localStorage.getItem('lang') || 'en';
         let baseText = (typeof translations !== 'undefined' && translations[lang] && translations[lang].reviews)
             ? translations[lang].reviews
-            : '+400 user reviews - Excellent!';
-        reviewsText.textContent = baseText.replace('+400', `+${count}`).replace('400', `${count}`);
+            : '{count} user reviews';
+        const countDisplay = count !== null ? formatCounterNumber(count) : '...';
+        reviewsText.textContent = baseText.replace('{count}', countDisplay);
     }
 }
 
@@ -816,17 +820,26 @@ function selectProjectRating(starIndex) {
 function submitProjectRating() {
     if (!currentSelectedRating || currentSelectedRating < 1) return;
 
+    let isNewReviewer = false;
     try {
         const hasRated = localStorage.getItem('hb_user_has_rated') === 'true';
         if (!hasRated) {
-            const currentCount = getReviewsCount();
-            localStorage.setItem('hb_reviews_count', String(currentCount + 1));
+            isNewReviewer = true;
             localStorage.setItem('hb_user_has_rated', 'true');
         }
         localStorage.setItem('hb_user_rating', String(currentSelectedRating));
     } catch (e) {}
 
-    renderReviewsCapsule();
+    if (isNewReviewer) {
+        liveReviewsCount = (liveReviewsCount !== null ? liveReviewsCount : 0) + 1;
+        renderReviewsCapsule();
+        incrementCounterValue(REVIEWS_COUNTER_KEY).then(newCount => {
+            liveReviewsCount = newCount;
+            renderReviewsCapsule();
+        });
+    } else {
+        renderReviewsCapsule();
+    }
 
     // Animate capsule badge on home page
     const capsuleBtn = document.getElementById('reviews-capsule-btn');
@@ -850,7 +863,15 @@ function submitProjectRating() {
 }
 
 function initReviewsModal() {
+    liveReviewsCount = getReviewsCount();
     renderReviewsCapsule();
+
+    if (document.getElementById('reviews-text')) {
+        fetchCounterValue(REVIEWS_COUNTER_KEY).then(val => {
+            liveReviewsCount = val;
+            renderReviewsCapsule();
+        });
+    }
 
     // Attach star button hover & click listeners
     const starBtns = document.querySelectorAll('.modal-star-btn');
@@ -881,7 +902,7 @@ function initReviewsModal() {
 // 12. Story Viewer System (Global across all pages)
 function initStorySystem() {
     const stories = [
-        { image: '/assets/Image/web-marker.jpg', timestamp: 'Just now' }
+        { image: '/assets/Image/web-marker.jpg' }
     ];
 
     const hasStories = stories.length > 0;
@@ -895,16 +916,10 @@ function initStorySystem() {
         modal.className = 'story-modal';
         modal.innerHTML = `
             <div class="story-modal-content">
-                <div class="story-progress-bar">
-                    <div class="story-progress-track">
-                        <div id="storyProgressFill" class="story-progress-fill"></div>
-                    </div>
-                </div>
                 <div class="story-header">
                     <div class="story-header-left">
                         <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-header-avatar">
                         <span class="story-header-name">Hamza Bellouch</span>
-                        <span id="storyTimestamp" class="story-header-time">Just now</span>
                     </div>
                     <button type="button" class="story-close-btn" aria-label="Close Story">
                         <i class="fa-solid fa-xmark"></i>
@@ -924,13 +939,7 @@ function initStorySystem() {
         modal.addEventListener('click', (e) => window.closeStoryViewer(e));
     }
 
-    const progressFill = document.getElementById('storyProgressFill');
     const storyImage = document.getElementById('storyImage');
-    const storyTimestamp = document.getElementById('storyTimestamp');
-
-    let storyTimer = null;
-    let currentStoryIndex = 0;
-    const STORY_DURATION = 6000;
 
     if (hasStories) {
         wrapper.classList.add('has-story');
@@ -950,29 +959,11 @@ function initStorySystem() {
         }
         const story = stories[index];
         if (storyImage) storyImage.src = story.image;
-        if (storyTimestamp) storyTimestamp.textContent = story.timestamp;
-
-        clearInterval(storyTimer);
-        if (progressFill) progressFill.style.width = '0%';
-
-        let elapsed = 0;
-        const interval = 30;
-        storyTimer = setInterval(() => {
-            elapsed += interval;
-            const pct = Math.min((elapsed / STORY_DURATION) * 100, 100);
-            if (progressFill) progressFill.style.width = pct + '%';
-            if (elapsed >= STORY_DURATION) {
-                clearInterval(storyTimer);
-                currentStoryIndex++;
-                showStory(currentStoryIndex);
-            }
-        }, interval);
     }
 
     window.openStoryViewer = function() {
         if (!hasStories || !modal) return;
-        currentStoryIndex = 0;
-        showStory(currentStoryIndex);
+        showStory(0);
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
     };
@@ -982,8 +973,6 @@ function initStorySystem() {
         if (!modal) return;
         modal.classList.remove('active');
         document.body.style.overflow = '';
-        clearInterval(storyTimer);
-        if (progressFill) progressFill.style.width = '0%';
     };
 
     if (!wrapper.dataset.storyBound) {
@@ -1007,19 +996,133 @@ function initStorySystem() {
         if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
             modal.classList.remove('active');
             document.body.style.overflow = '';
-            clearInterval(storyTimer);
-            if (progressFill) progressFill.style.width = '0%';
         }
     });
 }
 
-// 13. Initialize on DOM Load
+// 13. New Interface Floating Notice Card (Bottom-Right)
+function initNewInterfaceNotice() {
+    const STORAGE_KEY = 'hb_new_ui_notice_dismissed';
+    try {
+        if (localStorage.getItem(STORAGE_KEY) === '1') return;
+    } catch (e) {}
+
+    if (document.getElementById('newUiNoticeCard')) return;
+
+    const card = document.createElement('aside');
+    card.id = 'newUiNoticeCard';
+    card.className = 'new-ui-notice';
+    card.setAttribute('role', 'region');
+    card.setAttribute('aria-label', 'New Interface Notice');
+    card.innerHTML = `
+        <div class="new-ui-notice-inner">
+            <div class="new-ui-notice-icon" aria-hidden="true">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <div class="new-ui-notice-body">
+                <p class="new-ui-notice-text" data-i18n="newUiNoticeText">We've updated to a brand-new interface. We hope you enjoy the new look!</p>
+                <div class="new-ui-notice-actions">
+                    <button type="button" id="newUiNoticeBtn" class="new-ui-notice-btn" data-i18n="newUiNoticeBtn">Thanks</button>
+                </div>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(card);
+
+    const btn = document.getElementById('newUiNoticeBtn');
+    if (btn) {
+        btn.addEventListener('click', () => {
+            try {
+                localStorage.setItem(STORAGE_KEY, '1');
+            } catch (e) {}
+            card.classList.add('is-hidden');
+            setTimeout(() => {
+                card.remove();
+            }, 260);
+        });
+    }
+}
+
+function initActiveNavHighlight() {
+    const path = window.location.pathname;
+    const isDark = document.documentElement.classList.contains('dark');
+    const activeColor = isDark ? '#60a5fa' : '#2563eb';
+    const activeBg = isDark ? 'rgba(96, 165, 250, 0.15)' : 'rgba(37, 99, 235, 0.1)';
+
+    const desktopNav = document.querySelector('nav .hidden.md\\:flex.rounded-full');
+    if (desktopNav) {
+        desktopNav.style.position = 'relative';
+        const links = desktopNav.querySelectorAll('a[href]');
+        let activeLink = null;
+
+        links.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href !== '/' && path.startsWith(href)) {
+                activeLink = link;
+            }
+            link.addEventListener('click', () => {
+                if (activeLink) {
+                    sessionStorage.setItem('hb_nav_prev_rect', JSON.stringify({
+                        left: activeLink.offsetLeft,
+                        width: activeLink.offsetWidth,
+                        height: activeLink.offsetHeight,
+                        top: activeLink.offsetTop
+                    }));
+                }
+            });
+        });
+
+        if (activeLink) {
+            activeLink.style.color = activeColor;
+            activeLink.style.fontWeight = '700';
+
+            const prevRaw = sessionStorage.getItem('hb_nav_prev_rect');
+            sessionStorage.removeItem('hb_nav_prev_rect');
+
+            if (prevRaw) {
+                try {
+                    const prev = JSON.parse(prevRaw);
+                    const pill = document.createElement('span');
+                    pill.style.cssText = `position:absolute;left:${prev.left}px;top:${prev.top}px;width:${prev.width}px;height:${prev.height}px;border-radius:9999px;background:${activeBg};pointer-events:none;transition:left 0.35s cubic-bezier(0.4,0,0.2,1),width 0.35s cubic-bezier(0.4,0,0.2,1);z-index:0;`;
+                    desktopNav.insertBefore(pill, desktopNav.firstChild);
+                    activeLink.style.position = 'relative';
+                    activeLink.style.zIndex = '1';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            pill.style.left = activeLink.offsetLeft + 'px';
+                            pill.style.width = activeLink.offsetWidth + 'px';
+                        });
+                    });
+                } catch (e) {
+                    activeLink.style.backgroundColor = activeBg;
+                }
+            } else {
+                activeLink.style.backgroundColor = activeBg;
+            }
+        }
+    }
+
+    if (path && path !== '/') {
+        document.querySelectorAll('#mobileMenu a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && href !== '/' && path.startsWith(href)) {
+                link.style.color = activeColor;
+                link.style.backgroundColor = activeBg;
+                link.style.fontWeight = '700';
+            }
+        });
+    }
+}
+
+// 14. Initialize on DOM Load
 document.addEventListener('DOMContentLoaded', () => {
+    initActiveNavHighlight();
     initMaintenanceBanner();
     initBlogShareAndStats();
     initProjectViewsBadge();
     initHomeViewsCounter();
     initNewsCardsStats();
+    initNewInterfaceNotice();
     setLanguage(currentLang);
     initOverviewCounters();
     initReviewsModal();

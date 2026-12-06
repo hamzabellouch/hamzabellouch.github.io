@@ -33,13 +33,23 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=10">
+        <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css?v=15">
+    <style>
+        body, body *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
+            font-family: 'Google Sans', 'Google Sans DevSite', sans-serif !important;
+        }
+        [title="Project Views"] {
+            display: none !important;
+        }
+    </style>
     
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: { sans: ['"Google Sans"', '"Google Sans DevSite"', 'sans-serif'] },
                     colors: {
                         adguard: '#2563eb',
                         adguardDark: '#1d4ed8',
@@ -59,57 +69,63 @@
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md">
+    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-transparent">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4">
             <div class="flex items-center gap-2 sm:gap-3">
-                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu">
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
                 </button>
-                <a href="/" class="flex items-center gap-3">
+                <a href="/" class="h-[46px] inline-flex items-center gap-2.5 pl-[1px] pr-4 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
                     <!-- Profile Picture with Story Ring -->
-                    <div id="storyRingWrapper" class="story-ring has-story" title="Hamza Bellouch">
+                    <div id="storyRingWrapper" class="story-ring has-story" onclick="event.preventDefault(); openStoryViewer();" title="View Story" role="button" tabindex="0">
                         <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-avatar">
                     </div>
-                    <span class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
                 </a>
             </div>
             
-            <div class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
-                <a href="/projects/" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-gray-900 text-adguard font-bold shadow-sm transition-all duration-200" data-i18n="navProducts">Projects</a>
-                <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navLabs">Labs</a>
-                <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navBlog">News</a>
-                <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navResearch">Research</a>
-                <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navArticles">Articles</a>
-                <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navSupport">Support</a>
-            </div>
-            
-            <div class="flex items-center gap-2 sm:gap-4">
-                <!-- Maintenance Warning Button -->
-                <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
-                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                </button>
-
-                <button onclick="toggleTheme()" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon hidden dark:block"></i>
-                    <i class="fa-solid fa-sun dark:hidden block"></i>
-                </button>
-
-                <!-- Language Dropdown -->
-                <div class="relative group z-50">
-                    <button class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-semibold py-2 px-3 sm:px-4 rounded-full transition-colors flex items-center gap-2">
-                        <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex h-[46px] items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navProducts">Projects</a>
+                    <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navLabs">Labs</a>
+                    <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navBlog">News</a>
+                    <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navResearch">Research</a>
+                    <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navArticles">Articles</a>
+                    <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navSupport">Support</a>
+                </div>
+                
+                <!-- 3-in-1 Tools Capsule (Maintenance + Theme + Language) -->
+                <div class="h-[46px] flex items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Maintenance Warning Button -->
+                    <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative w-8 h-8 flex items-center justify-center text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                        <i class="fa-solid fa-triangle-exclamation text-base"></i>
                     </button>
-                    <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 focus:outline-none rounded-full text-sm transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                        <i class="fa-solid fa-sun dark:hidden block"></i>
+                    </button>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative group z-50">
+                        <button class="hover:bg-gray-100/80 dark:hover:bg-gray-800/80 text-gray-800 dark:text-gray-200 text-sm font-semibold py-1.5 px-3 rounded-full transition-colors flex items-center gap-1.5">
+                            <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -160,7 +176,7 @@
                             stroke-dasharray="100 100" stroke-linecap="round"
                             style="transition: stroke-dasharray 0.9s linear;"/>
                 </svg>
-                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">5</span>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">10</span>
             </div>
         </div>
     </div>
@@ -174,16 +190,7 @@
         </a>
 
         <!-- Project Header -->
-        <div class="space-y-4 mb-10 pb-8 border-b border-gray-200 dark:border-gray-800">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-semibold">
-                    <span data-i18n="proj_ext_tags">Productivity · Privacy · Customization</span>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-gray-800 text-adguard text-xs font-semibold">
-                    <span data-i18n="proj_ext_badge">25 Browser Extensions</span>
-                </div>
-            </div>
-            
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="proj_ext_h1">
+        <div class="space-y-4 mb-10 pb-8"><h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="proj_ext_h1">
                 Browser Extensions Suite (25)
             </h1>
             
@@ -191,99 +198,15 @@
                 A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.
             </p>
         </div>
+        <!-- Hero Preview Banner -->
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-800 bg-gray-900 aspect-[16/9] relative mb-10">
+            <img src="/assets/Image/browser-extensions.jpg" alt="extensions" class="w-full h-full object-cover">
+        </div>
 
         <!-- 25 Extension Cards Grid -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
 
-            <!-- 1. RTL -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">RTL</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">RTL</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/rtl-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="RTL" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 2. PDF Extractor -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">PDF Extractor</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">PDF Extractor</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/pdf-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="PDF Extractor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 3. User Agent X -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">User Agent X</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">User Agent X</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/user-agent-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="User Agent X" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 4. Translate -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Translate</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Translate</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/translate-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Translate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 5. AdBlocker -->
+            <!-- 1. AdBlocker -->
             <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
                 <div class="flex-1 flex flex-col justify-between self-stretch">
                     <div>
@@ -292,7 +215,7 @@
                             <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">AdBlocker</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">AdBlocker</p>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtAdblocker">A lightweight browser extension designed to block intrusive ads and online trackers across Chromium and Firefox.</p>
                     </div>
                     <div class="pt-1">
                         <a href="https://github.com/hamzabellouch/adblocker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
@@ -301,392 +224,11 @@
                     </div>
                 </div>
                 <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="AdBlocker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <!-- Image placeholder -->
                 </div>
             </div>
 
-            <!-- 6. Captcha Solver -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Captcha Solver</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Captcha Solver</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/captcha-solver-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Captcha Solver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 7. Color Picker -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Color Picker</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Color Picker</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/color-picker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Color Picker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 8. Copy Text -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Copy Text</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Copy Text</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/copy-text-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Copy Text" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-
-            <!-- 9. DUB -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">DUB</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">DUB</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/dub-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="DUB" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 10. Dark Theme -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Dark Theme</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Dark Theme</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/dark-theme-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Dark Theme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 11. Font Picker -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Font Picker</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Font Picker</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/font-picker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Font Picker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 12. Image Saver -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Image Saver</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Image Saver</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/image-saver-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Image Saver" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 13. My Chess Assistant -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">My Chess Assistant</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">My Chess Assistant</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/my-chess-assistant-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="My Chess Assistant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 14. New Tab -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">New Tab</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">New Tab</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/new-tab-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="New Tab" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 15. Page to PDF -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Page to PDF</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Page to PDF</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/page-to-pdf-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Page to PDF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 16. Picture in Picture -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Picture in Picture</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Picture in Picture</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/picture-in-picture-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Picture in Picture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 17. Preview -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Preview</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Preview</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/preview-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 18. SUB -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">SUB</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">SUB</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/sub-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="SUB" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 19. Scan QR -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Scan QR</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Scan QR</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/scan-qr-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Scan QR" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 20. Site Extractor -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Site Extractor</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Site Extractor</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/site-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Site Extractor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 21. Userscript -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Userscript</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Userscript</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/userscript-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Userscript" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 22. Web Marker -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Web Marker</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Web Marker</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/web-marker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Web Marker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 23. YouTube Advanced Features -->
-            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
-                <div class="flex-1 flex flex-col justify-between self-stretch">
-                    <div>
-                        <div class="h-7 mb-3 flex items-center gap-2.5">
-                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
-                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">YouTube Advanced Features</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">YouTube Advanced Features</p>
-                    </div>
-                    <div class="pt-1">
-                        <a href="https://github.com/hamzabellouch/youtube-advanced-features-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
-                            <span data-i18n="learnMore">Learn more</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="YouTube Advanced Features" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                </div>
-            </div>
-            <!-- 24. API -->
+            <!-- 2. API -->
             <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
                 <div class="flex-1 flex flex-col justify-between self-stretch">
                     <div>
@@ -695,7 +237,7 @@
                             <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">API</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">API</p>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtApi">A developer-focused browser extension for testing, debugging, and inspecting REST API requests in real time. Send requests, view responses, and analyze network traffic directly from your browser.</p>
                     </div>
                     <div class="pt-1">
                         <a href="https://github.com/hamzabellouch/api-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
@@ -704,10 +246,341 @@
                     </div>
                 </div>
                 <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="API" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <!-- Image placeholder -->
                 </div>
             </div>
-            <!-- 25. Screenshot -->
+
+            <!-- 3. Captcha Solver -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Captcha Solver</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtCaptchaSolver">Privacy-first browser extension (Chromium &amp; Firefox) that transcribes audio reCAPTCHAs 100% locally on your device using Whisper AI (WebGPU/WASM). Zero external APIs, zero tracking.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/captcha-solver-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 4. Color Picker -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Color Picker</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtColorPicker">A modern, high-precision eyedropper browser extension for Chromium &amp; Firefox with live cursor preview, vertical shades bar, and 15 color formats.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/color-picker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/color-picker.jpg" alt="Color Picker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 5. Copy Text -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Copy Text</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtCopyText">Bypass copy protection and re-enable text selection &amp; right-click menus on any website. Fast, local, and Manifest V3 compliant.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/copy-text-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 6. Dark Theme -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Dark Theme</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtDarkTheme">Enable dark mode on any website with smart native-first detection, system scheme sync, and an Apple-inspired draggable settings modal.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/dark-theme-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/dark-theme.jpg" alt="Dark Theme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 7. DUB -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">DUB</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtDub">A lightweight browser extension for instant URL shortening and link management using the dub.co platform. Create, track, and share shortened links directly from your toolbar with one click.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/dub-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 8. Font Picker -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Font Picker</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtFontPicker">A fast, lightweight browser extension to inspect, identify, and analyze web typography and font families directly on any webpage.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/font-picker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 9. Image Saver -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Image Saver</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtImageSaver">Save and convert any web image on the fly into 10+ formats (PNG, JPG, WebP, PDF, ICO, and more) directly from your right-click menu.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/image-saver-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 10. My Chess Assistant -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">My Chess Assistant</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtChess">Real-time Stockfish 16 NNUE evaluation and visual move arrows for Chess.com (Play vs Computer). Lightweight WebAssembly extension for Chrome and Firefox.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/my-chess-assistant-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 11. New Tab -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">New Tab</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtNewTab">A clean, lightweight, privacy-focused custom New Tab browser extension for Chromium and Firefox.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/new-tab-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 12. Page to PDF -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Page to PDF</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtPageToPdf">A high-performance browser extension to convert any webpage into clean vector PDF documents, supporting dual modes (&quot;As on screen&quot; vs custom paper), full-page or visible viewport pagination, pre-conversion lazy loading, dynamic theme syncing, and 100% client-side privacy.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/page-to-pdf-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/page-to-pdf.jpg" alt="Page to PDF" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 13. PDF Extractor -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">PDF Extractor</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtPdfExtractor">Quickly discover and export document previews from Google Drive as PDF, ZIP, or PNG images. Fast, simple, and efficient.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/pdf-extractor-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 14. Picture in Picture -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Picture in Picture</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtPip">A lightweight browser extension to watch any video in a floating Picture-in-Picture window, featuring one-click activation, keyboard shortcuts (Alt+P), Shadow DOM traversal, restriction bypass, and automatic Auto-PiP mode.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/picture-in-picture-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 15. Preview -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Preview</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtPreview">A lightweight browser extension to preview any link before clicking, featuring floating popup modals, sidebar integration, keyboard shortcuts, reader mode, and iframe restriction bypass.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/preview-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/preview.jpg" alt="Preview" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 16. RTL -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">RTL</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtRtl">Easily toggle webpage direction (RTL/LTR) on any website with a single click. Compatible with all Chromium browsers and Firefox.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/rtl-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 17. Scan QR -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Scan QR</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtScanQr">A fast, privacy-focused browser extension to snip, scan, and decode QR codes on any webpage with dual-engine decoding and VirusTotal link safety checks.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/scan-qr-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 18. Screenshot -->
             <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
                 <div class="flex-1 flex flex-col justify-between self-stretch">
                     <div>
@@ -716,7 +589,7 @@
                             <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Screenshot</h2>
-                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed">Screenshot</p>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtScreenshot">A lightweight, high-performance browser extension to capture pixel-perfect screenshots of selected areas, visible viewports, or full pages at up to 4× resolution, featuring a Figma-style draggable toolbar, PDF export, sticky element suppression, and floating preview card.</p>
                     </div>
                     <div class="pt-1">
                         <a href="https://github.com/hamzabellouch/screenshot-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
@@ -725,7 +598,161 @@
                     </div>
                 </div>
                 <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
-                    <img src="/assets/Image/browser-extensions.jpg" alt="Screenshot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 19. Site Ex -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Site Ex</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descSiteEx">Site Ex is a modern, high-performance browser extension to extract live web pages, crawl linked pages, or isolate any element (HTML, CSS, JS) into clean code and self-contained offline ZIP packages.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="/projects/site-ex/" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="/projects/site-ex/" class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Site Ex.jpg" alt="Site Ex" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </a>
+            </div>
+
+            <!-- 20. SUB -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">SUB</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtSub">A lightweight browser extension for real-time live video subtitle translation across YouTube, LinkedIn, Facebook, and HTML5 video players.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/sub-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 21. Translate -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Translate</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtTranslate">Full webpage translator powered by Google Translate with sleek UI, and live language swapping.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/translate-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Translate.jpg" alt="Translate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 22. User Agent X -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">User Agent X</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtUserAgent">A lightweight and secure browser extension that protects your privacy by spoofing your User-Agent string and hiding Client Hints.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/user-agent-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <!-- Image placeholder -->
+                </div>
+            </div>
+
+            <!-- 23. Userscript -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Userscript</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtUserscript">A lightweight, privacy-first MV3 browser extension for Chromium and Firefox to install, create, edit, and manage Userscripts (.user.js) with full GM_* API support.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/userscript-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/userscript.jpg" alt="Userscript" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 24. Web Marker -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">Web Marker</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtWebMarker">A lightweight, privacy-first browser extension to highlight, organize, and export web text locally with vibrant palettes &amp; pen mode.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/web-marker-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/web-marker.jpg" alt="Web Marker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+
+            <!-- 25. YouTube Advanced Features -->
+            <div class="p-6 sm:p-8 border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8 group">
+                <div class="flex-1 flex flex-col justify-between self-stretch">
+                    <div>
+                        <div class="h-7 mb-3 flex items-center gap-2.5">
+                            <img src="/assets/Logo/Chromium.svg" alt="Chromium" class="h-5 w-5 object-contain">
+                            <img src="/assets/Logo/Firefox.svg" alt="Firefox" class="h-5 w-5 object-contain">
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-3 text-gray-900 dark:text-white leading-tight group-hover:text-adguard transition-colors">YouTube Advanced Features</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm sm:text-base leading-relaxed" data-i18n="descExtYoutubeAdv">Enhance YouTube with 1-click frame capture, speed up to 5x, vivid Ambient Mode Pro, and built-in on-device ad blocking.</p>
+                    </div>
+                    <div class="pt-1">
+                        <a href="https://github.com/hamzabellouch/youtube-advanced-features-ex" target="_blank" rel="noopener noreferrer" class="button inline-flex items-center justify-center h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]">
+                            <span data-i18n="learnMore">Learn more</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="w-full sm:w-44 lg:w-48 aspect-[16/10] sm:aspect-square rounded-3xl overflow-hidden bg-gray-100 dark:bg-gray-700/50 shrink-0 shadow-sm block">
+                    <img src="/assets/Image/Extensions/youtube-advanced-features.jpg" alt="YouTube Advanced Features" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                 </div>
             </div>
 
@@ -734,19 +761,419 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full py-6 px-4 flex flex-wrap justify-center items-center gap-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50">
-        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 shadow-sm">
-            <span dir="ltr">hamzabellouch © 2016–2026</span>
-            <span>-</span>
-            <span data-i18n="allRightsReserved">All Rights Reserved</span>
+    <div class="gweb-footer-outer">
+<div class="gweb-footer__border-top"></div>
+  <footer class="gweb-footer" role="contentinfo">
+    
+      <div class="gweb-footer-wrapper-main">
+        
+          <div class="gweb-footer-social_links">
+            
+
+
+  <section class="glue-social">
+    <div class="glue-social__group glue-social--monochrome">
+      <h2 class="glue-social__title glue-social__title--inline caption">
+        Follow us
+      </h2>
+      <nav class="js-gt-follow-us-wrapper" aria-label="Social media links">
+        <ul class="glue-social__list" role="list">
+            
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://x.com/hamzabellouch0" aria-label="x" title="Follow us on x" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="x">
+                      <svg id="icon-x" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/x.svg#x"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.linkedin.com/in/hamzabellouch" aria-label="linkedin" title="Follow us on linkedin" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="linkedin">
+                      <svg id="icon-linkedin" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/linkedin.svg#linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.youtube.com/c/GoogleResearch" aria-label="youtube" title="Follow us on youtube" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="youtube">
+                      <svg id="icon-youtube" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/youtube.svg#youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://github.com/hamzabellouch" aria-label="github" title="Follow us on github" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="github">
+                      <svg id="icon-github" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/github.svg#github"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://facebook.com/hamzabellouch0" aria-label="facebook" title="Follow us on facebook" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="facebook">
+                      <svg id="icon-facebook" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/facebook.svg#facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://instagram.com/hamzabellouch0" aria-label="instagram" title="Follow us on instagram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="instagram">
+                      <svg id="icon-instagram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/instagram.svg#instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://t.me/hamzabellouch" aria-label="telegram" title="Follow us on telegram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="telegram">
+                      <svg id="icon-telegram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/telegram.svg#telegram"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+            
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+
+          </div>
+        
+        <div class="gweb-footer-main_links">
+          
+
+
+  <div class="gweb-footer-main-links__wrapper">
+    <div class="gweb-footer-main-links__title-wrapper">
+      
+        <h2 class="headline">Explore our other initiatives</h2>
+      
+    </div>
+    <div class="gweb-footer-main-links__content-wrapper">
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Programs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Overview">
+      <div class="link__label">
+        
+          Overview
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Build">
+                    <div class="link__label">
+                      Build
+                    </div>
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Solutions">
+      <div class="link__label">
+        
+          Solutions
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Resources">
+      <div class="link__label">
+        
+          Resources
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              </ul>
+          
         </div>
-        <a href="/privacy/" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-adguard dark:hover:border-adguard text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-adguard dark:hover:text-adguard shadow-sm transition-all duration-300">
-            <span data-i18n="privacyPolicy">Privacy Policy</span>
-        </a>
-    </footer>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Research</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Security research, vulnerability disclosures, and technical deep-dives to help make software safer.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Models">
+      <div class="link__label">
+        
+          Models
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Research">
+      <div class="link__label">
+        
+          Research
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Science">
+      <div class="link__label">
+        
+          Science
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Labs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Experimental prototypes, early-stage AI tools, and upcoming projects in active development.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Experiments">
+      <div class="link__label">
+        
+          Experiments
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Stay connected">
+      <div class="link__label">
+        
+          Stay connected
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Community &amp; Support</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Help resources, partner collaborations, and direct support for our apps and developer tools.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Help Center">
+                    <div class="link__label">
+                      Help Center
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="FAQ">
+                    <div class="link__label">
+                      FAQ
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Guides">
+                    <div class="link__label">
+                      Guides
+                    </div>
+                  </a>
+                </li>
+              </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+    
+    <div class="gweb-footer-wrapper-legal">
+      <div class="gweb-footer-google_links">
+        
+
+
+  <div class="gweb-footer-google-links__wrapper">
+    <div class="gweb-footer-google-links__title-wrapper">
+      <a class="gweb-footer-google-links__brand" aria-label="Hamza Bellouch" title="Hamza Bellouch" href="/" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Hamza Bellouch" style="font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--glue-grey-700);">
+        Hamza Bellouch
+      </a>
+    </div>
+    <div class="gweb-footer-google-links__content-wrapper">
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="About" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="About">
+            <span>About</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="Terms" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Terms">
+            <span>Terms</span>
+          </a>
+        </div>
+      
+      
+      <div class="gweb-footer-google-links__link">
+        <span class="not-glue" style="font-weight:450;white-space:nowrap;">All Rights Reserved © 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </footer>
+    </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=6"></script>
-    <script src="/assets/js/main.js?v=7"></script>
+    <script src="/assets/js/translations.js?v=9"></script>
+    <script src="/assets/js/main.js?v=16"></script>
 </body>
 </html>

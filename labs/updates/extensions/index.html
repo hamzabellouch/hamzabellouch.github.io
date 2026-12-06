@@ -1,0 +1,992 @@
+﻿<!DOCTYPE html>
+<html lang="en" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extensions (25) | Labs Updates</title>
+    <!-- Open Graph / Social Preview -->
+    <meta name="description" content="A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.">
+    <link rel="canonical" href="https://hamzabellouch.github.io/labs/updates/extensions/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hamza Bellouch">
+    <meta property="og:title" content="Extensions (25) | Labs Updates">
+    <meta property="og:description" content="A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.">
+    <meta property="og:url" content="https://hamzabellouch.github.io/labs/updates/extensions/">
+    <meta property="og:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Extensions (25) | Labs Updates">
+    <meta name="twitter:description" content="A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.">
+    <meta name="twitter:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
+    <!-- /Open Graph / Social Preview -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/Image/favicon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/Image/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/Image/favicon-16x16.png?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="/assets/Image/hamzabellouch.jpg">
+    
+    <!-- Tailwind & Fonts -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css?v=15">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        adguard: '#2563eb',
+                        adguardDark: '#1d4ed8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <a href="/" class="h-[46px] inline-flex items-center gap-2.5 pl-[1px] pr-4 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Profile Picture with Story Ring -->
+                    <div id="storyRingWrapper" class="story-ring has-story" onclick="event.preventDefault(); openStoryViewer();" title="View Story" role="button" tabindex="0">
+                        <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-avatar">
+                    </div>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex h-[46px] items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navProducts">Projects</a>
+                    <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navLabs">Labs</a>
+                    <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navBlog">News</a>
+                    <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navResearch">Research</a>
+                    <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navArticles">Articles</a>
+                    <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navSupport">Support</a>
+                </div>
+                
+                <!-- 3-in-1 Tools Capsule (Maintenance + Theme + Language) -->
+                <div class="h-[46px] flex items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Maintenance Warning Button -->
+                    <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative w-8 h-8 flex items-center justify-center text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                        <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 focus:outline-none rounded-full text-sm transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                        <i class="fa-solid fa-sun dark:hidden block"></i>
+                    </button>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative group z-50">
+                        <button class="hover:bg-gray-100/80 dark:hover:bg-gray-800/80 text-gray-800 dark:text-gray-200 text-sm font-semibold py-1.5 px-3 rounded-full transition-colors flex items-center gap-1.5">
+                            <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 sm:px-8 pt-2 pb-4 border-t border-gray-100 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur transition-all duration-300 space-y-1 shadow-lg">
+            <a href="/projects/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-cubes w-5 text-center text-adguard"></i>
+                <span data-i18n="navProducts">Projects</span>
+            </a>
+            <a href="/labs/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-adguard bg-blue-50 dark:bg-gray-800 transition-colors">
+                <i class="fa-solid fa-vial w-5 text-center text-adguard"></i>
+                <span data-i18n="navLabs">Labs</span>
+            </a>
+            <a href="/news/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-newspaper w-5 text-center text-adguard"></i>
+                <span data-i18n="navBlog">News</span>
+            </a>
+            <a href="/research/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-flask w-5 text-center text-adguard"></i>
+                <span data-i18n="navResearch">Research</span>
+            </a>
+                        <a href="/articles/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-file-lines w-5 text-center text-adguard"></i>
+                <span data-i18n="navArticles">Articles</span>
+            </a>
+            <a href="/support/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-circle-question w-5 text-center text-adguard"></i>
+                <span data-i18n="navSupport">Support</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
+    <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-4">
+            <div class="shrink-0 w-9 h-9 rounded-full bg-[#a8dab5]/60 dark:bg-[#1e5235]/70 flex items-center justify-center text-[#137333] dark:text-[#81c995] text-base">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <p class="flex-1 font-semibold text-[#202124] dark:text-[#e8f5e9] text-sm sm:text-base leading-snug">
+                This website is currently undergoing scheduled maintenance.
+            </p>
+            <!-- Countdown ring -->
+            <div class="shrink-0 relative w-10 h-10 flex items-center justify-center">
+                <svg class="absolute inset-0 w-10 h-10 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#81c995" stroke-width="2.5" stroke-opacity="0.3"/>
+                    <circle id="maintenanceRing" cx="18" cy="18" r="15.9" fill="none" stroke="#1e8e3e" stroke-width="2.5"
+                            stroke-dasharray="100 100" stroke-linecap="round"
+                            style="transition: stroke-dasharray 0.9s linear;"/>
+                </svg>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">10</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Platform Updates Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-12 md:py-16 flex-1 w-full">
+        <a href="/labs/updates/" class="inline-flex items-center gap-2 text-sm font-medium text-adguard hover:text-adguardDark transition-colors mb-6">
+            <i class="fa-solid fa-arrow-left rtl:rotate-180 text-xs"></i> <span data-i18n="labs_updates_back">Back to Updates</span>
+        </a>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+            <div class="flex items-center gap-4">
+                <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 30L6 39L24 48L42 39L24 30Z" fill="#4285F4"/>
+                    <path d="M24 19L6 28L24 37L42 28L24 19Z" fill="#1967D2"/>
+                    <path d="M24 8L6 17L24 26L42 17L24 8Z" fill="#4285F4"/>
+                </svg>
+                <h1 data-i18n="labs_extensions_title" class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
+                    Extensions (25)
+                </h1>
+            </div>
+        </div>
+
+        <p data-i18n="labs_extensions_desc" class="text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-10">
+            A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- AdBlocker -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    AdBlocker
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtAdblocker" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight browser extension designed to block intrusive ads and online trackers across Chromium and Firefox.
+                </p>
+            </div>
+            <!-- API -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    API
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtApi" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A developer-focused browser extension for testing, debugging, and inspecting REST API requests in real time. Send requests, view responses, and analyze network traffic directly from your browser.
+                </p>
+            </div>
+            <!-- Captcha Solver -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Captcha Solver
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtCaptchaSolver" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Privacy-first browser extension (Chromium &amp; Firefox) that transcribes audio reCAPTCHAs 100% locally on your device using Whisper AI (WebGPU/WASM). Zero external APIs, zero tracking.
+                </p>
+            </div>
+            <!-- Color Picker -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Color Picker
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtColorPicker" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A modern, high-precision eyedropper browser extension for Chromium &amp; Firefox with live cursor preview, vertical shades bar, and 15 color formats.
+                </p>
+            </div>
+            <!-- Copy Text -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Copy Text
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtCopyText" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Bypass copy protection and re-enable text selection &amp; right-click menus on any website. Fast, local, and Manifest V3 compliant.
+                </p>
+            </div>
+            <!-- Dark Theme -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Dark Theme
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtDarkTheme" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Enable dark mode on any website with smart native-first detection, system scheme sync, and an Apple-inspired draggable settings modal.
+                </p>
+            </div>
+            <!-- DUB -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    DUB
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtDub" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight browser extension for instant URL shortening and link management using the dub.co platform. Create, track, and share shortened links directly from your toolbar with one click.
+                </p>
+            </div>
+            <!-- Font Picker -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Font Picker
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtFontPicker" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A fast, lightweight browser extension to inspect, identify, and analyze web typography and font families directly on any webpage.
+                </p>
+            </div>
+            <!-- Image Saver -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Image Saver
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtImageSaver" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Save and convert any web image on the fly into 10+ formats (PNG, JPG, WebP, PDF, ICO, and more) directly from your right-click menu.
+                </p>
+            </div>
+            <!-- My Chess Assistant -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    My Chess Assistant
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtChess" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Real-time Stockfish 16 NNUE evaluation and visual move arrows for Chess.com (Play vs Computer). Lightweight WebAssembly extension for Chrome and Firefox.
+                </p>
+            </div>
+            <!-- New Tab -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    New Tab
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtNewTab" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A clean, lightweight, privacy-focused custom New Tab browser extension for Chromium and Firefox.
+                </p>
+            </div>
+            <!-- Page to PDF -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Page to PDF
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtPageToPdf" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A high-performance browser extension to convert any webpage into clean vector PDF documents, supporting dual modes (&quot;As on screen&quot; vs custom paper), full-page or visible viewport pagination, pre-conversion lazy loading, dynamic theme syncing, and 100% client-side privacy.
+                </p>
+            </div>
+            <!-- PDF Extractor -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    PDF Extractor
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtPdfExtractor" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Quickly discover and export document previews from Google Drive as PDF, ZIP, or PNG images. Fast, simple, and efficient.
+                </p>
+            </div>
+            <!-- Picture in Picture -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Picture in Picture
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtPip" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight browser extension to watch any video in a floating Picture-in-Picture window, featuring one-click activation, keyboard shortcuts (Alt+P), Shadow DOM traversal, restriction bypass, and automatic Auto-PiP mode.
+                </p>
+            </div>
+            <!-- Preview -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Preview
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtPreview" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight browser extension to preview any link before clicking, featuring floating popup modals, sidebar integration, keyboard shortcuts, reader mode, and iframe restriction bypass.
+                </p>
+            </div>
+            <!-- RTL -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    RTL
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtRtl" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Easily toggle webpage direction (RTL/LTR) on any website with a single click. Compatible with all Chromium browsers and Firefox.
+                </p>
+            </div>
+            <!-- Scan QR -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Scan QR
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtScanQr" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A fast, privacy-focused browser extension to snip, scan, and decode QR codes on any webpage with dual-engine decoding and VirusTotal link safety checks.
+                </p>
+            </div>
+            <!-- Screenshot -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Screenshot
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtScreenshot" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight, high-performance browser extension to capture pixel-perfect screenshots of selected areas, visible viewports, or full pages at up to 4× resolution, featuring a Figma-style draggable toolbar, PDF export, sticky element suppression, and floating preview card.
+                </p>
+            </div>
+            <!-- Site Ex -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Site Ex
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descSiteEx" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Site Ex is a modern, high-performance browser extension to extract live web pages, crawl linked pages, or isolate any element (HTML, CSS, JS) into clean code and self-contained offline ZIP packages.
+                </p>
+            </div>
+            <!-- SUB -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    SUB
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtSub" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight browser extension for real-time live video subtitle translation across YouTube, LinkedIn, Facebook, and HTML5 video players.
+                </p>
+            </div>
+            <!-- Translate -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Translate
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtTranslate" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Full webpage translator powered by Google Translate with sleek UI, and live language swapping.
+                </p>
+            </div>
+            <!-- User Agent X -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    User Agent X
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtUserAgent" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight and secure browser extension that protects your privacy by spoofing your User-Agent string and hiding Client Hints.
+                </p>
+            </div>
+            <!-- Userscript -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Userscript
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtUserscript" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight, privacy-first MV3 browser extension for Chromium and Firefox to install, create, edit, and manage Userscripts (.user.js) with full GM_* API support.
+                </p>
+            </div>
+            <!-- Web Marker -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    Web Marker
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtWebMarker" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    A lightweight, privacy-first browser extension to highlight, organize, and export web text locally with vibrant palettes &amp; pen mode.
+                </p>
+            </div>
+            <!-- YouTube Advanced Features -->
+            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900 mb-6">
+                    Beta
+                </span>
+                <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
+                    YouTube Advanced Features
+                </h2>
+                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 30, 2026
+                </div>
+                <p data-i18n="descExtYoutubeAdv" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    Enhance YouTube with 1-click frame capture, speed up to 5x, vivid Ambient Mode Pro, and built-in on-device ad blocking.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div class="gweb-footer-outer">
+<div class="gweb-footer__border-top"></div>
+  <footer class="gweb-footer" role="contentinfo">
+    
+      <div class="gweb-footer-wrapper-main">
+        
+          <div class="gweb-footer-social_links">
+            
+
+
+  <section class="glue-social">
+    <div class="glue-social__group glue-social--monochrome">
+      <h2 class="glue-social__title glue-social__title--inline caption">
+        Follow us
+      </h2>
+      <nav class="js-gt-follow-us-wrapper" aria-label="Social media links">
+        <ul class="glue-social__list" role="list">
+            
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://x.com/hamzabellouch0" aria-label="x" title="Follow us on x" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="x">
+                      <svg id="icon-x" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/x.svg#x"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.linkedin.com/in/hamzabellouch" aria-label="linkedin" title="Follow us on linkedin" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="linkedin">
+                      <svg id="icon-linkedin" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/linkedin.svg#linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.youtube.com/c/GoogleResearch" aria-label="youtube" title="Follow us on youtube" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="youtube">
+                      <svg id="icon-youtube" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/youtube.svg#youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://github.com/hamzabellouch" aria-label="github" title="Follow us on github" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="github">
+                      <svg id="icon-github" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/github.svg#github"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://facebook.com/hamzabellouch0" aria-label="facebook" title="Follow us on facebook" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="facebook">
+                      <svg id="icon-facebook" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/facebook.svg#facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://instagram.com/hamzabellouch0" aria-label="instagram" title="Follow us on instagram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="instagram">
+                      <svg id="icon-instagram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/instagram.svg#instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://t.me/hamzabellouch" aria-label="telegram" title="Follow us on telegram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="telegram">
+                      <svg id="icon-telegram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/telegram.svg#telegram"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+            
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+
+          </div>
+        
+        <div class="gweb-footer-main_links">
+          
+
+
+  <div class="gweb-footer-main-links__wrapper">
+    <div class="gweb-footer-main-links__title-wrapper">
+      
+        <h2 class="headline">Explore our other initiatives</h2>
+      
+    </div>
+    <div class="gweb-footer-main-links__content-wrapper">
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Programs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Overview">
+      <div class="link__label">
+        
+          Overview
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Build">
+                    <div class="link__label">
+                      Build
+                    </div>
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Solutions">
+      <div class="link__label">
+        
+          Solutions
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Resources">
+      <div class="link__label">
+        
+          Resources
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Research</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Security research, vulnerability disclosures, and technical deep-dives to help make software safer.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Models">
+      <div class="link__label">
+        
+          Models
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Research">
+      <div class="link__label">
+        
+          Research
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Science">
+      <div class="link__label">
+        
+          Science
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Labs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Experimental prototypes, early-stage AI tools, and upcoming projects in active development.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Experiments">
+      <div class="link__label">
+        
+          Experiments
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Stay connected">
+      <div class="link__label">
+        
+          Stay connected
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Community &amp; Support</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Help resources, partner collaborations, and direct support for our apps and developer tools.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Help Center">
+                    <div class="link__label">
+                      Help Center
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="FAQ">
+                    <div class="link__label">
+                      FAQ
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Guides">
+                    <div class="link__label">
+                      Guides
+                    </div>
+                  </a>
+                </li>
+              </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+    
+    <div class="gweb-footer-wrapper-legal">
+      <div class="gweb-footer-google_links">
+        
+
+
+  <div class="gweb-footer-google-links__wrapper">
+    <div class="gweb-footer-google-links__title-wrapper">
+      <a class="gweb-footer-google-links__brand" aria-label="Hamza Bellouch" title="Hamza Bellouch" href="/" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Hamza Bellouch" style="font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--glue-grey-700);">
+        Hamza Bellouch
+      </a>
+    </div>
+    <div class="gweb-footer-google-links__content-wrapper">
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="About" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="About">
+            <span>About</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="Terms" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Terms">
+            <span>Terms</span>
+          </a>
+        </div>
+      
+      
+      <div class="gweb-footer-google-links__link">
+        <span class="not-glue" style="font-weight:450;white-space:nowrap;">All Rights Reserved © 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/translations.js?v=9"></script>
+    <script src="/assets/js/main.js?v=16"></script>
+</body>
+</html>

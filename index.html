@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" id="htmlTag">
 <head>
     <meta charset="UTF-8">
@@ -33,7 +33,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=10">
+    <link rel="stylesheet" href="/assets/css/style.css?v=15">
+    <link rel="stylesheet" href="/assets/css/android-ai.css?v=2">
+    <link rel="stylesheet" href="/assets/css/android-ai-overrides.css?v=14">
     
     <script>
         tailwind.config = {
@@ -69,60 +71,63 @@
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md">
+    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-transparent">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4">
             <div class="flex items-center gap-2 sm:gap-3">
                 <!-- Mobile Hamburger Button -->
-                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
                 </button>
-                <a href="/" class="flex items-center gap-3">
+                <a href="/" class="h-[46px] inline-flex items-center gap-2.5 pl-[1px] pr-4 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
                     <!-- Profile Picture with Story Ring -->
                     <div id="storyRingWrapper" class="story-ring has-story" onclick="event.preventDefault(); openStoryViewer();" title="View Story" role="button" tabindex="0">
                         <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-avatar">
                     </div>
-                    <span class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
                 </a>
             </div>
             
-            <!-- Desktop Nav Links -->
-            <div class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
-                <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navProducts">Projects</a>
-                <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navLabs">Labs</a>
-                <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navBlog">News</a>
-                <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navResearch">Research</a>
-                <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navArticles">Articles</a>
-                <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navSupport">Support</a>
-            </div>
-            
-            <div class="flex items-center gap-2 sm:gap-4">
-                <!-- Maintenance Warning Button -->
-                <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
-                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                </button>
-
-                <!-- Theme Toggle -->
-                <button onclick="toggleTheme()" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon hidden dark:block"></i>
-                    <i class="fa-solid fa-sun dark:hidden block"></i>
-                </button>
-
-                <!-- Language Dropdown -->
-                <div class="relative group z-50">
-                    <button class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-semibold py-2 px-3 sm:px-4 rounded-full transition-colors flex items-center gap-2">
-                        <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex h-[46px] items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navProducts">Projects</a>
+                    <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navLabs">Labs</a>
+                    <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navBlog">News</a>
+                    <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navResearch">Research</a>
+                    <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navArticles">Articles</a>
+                    <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navSupport">Support</a>
+                </div>
+                
+                <!-- 3-in-1 Tools Capsule (Maintenance + Theme + Language) -->
+                <div class="h-[46px] flex items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Maintenance Warning Button -->
+                    <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative w-8 h-8 flex items-center justify-center text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                        <i class="fa-solid fa-triangle-exclamation text-base"></i>
                     </button>
-                    <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 focus:outline-none rounded-full text-sm transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                        <i class="fa-solid fa-sun dark:hidden block"></i>
+                    </button>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative group z-50">
+                        <button class="hover:bg-gray-100/80 dark:hover:bg-gray-800/80 text-gray-800 dark:text-gray-200 text-sm font-semibold py-1.5 px-3 rounded-full transition-colors flex items-center gap-1.5">
+                            <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -173,7 +178,7 @@
                             stroke-dasharray="100 100" stroke-linecap="round"
                             style="transition: stroke-dasharray 0.9s linear;"/>
                 </svg>
-                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">5</span>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">10</span>
             </div>
         </div>
     </div>
@@ -210,12 +215,12 @@
     </div>
 
     <!-- Main Home Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-16 md:pt-16 md:pb-20 flex-1 w-full space-y-16 md:space-y-24">
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-0 md:pt-16 md:pb-0 flex-1 w-full space-y-8 md:space-y-10">
         
-        <!-- Hero: Two Columns -->
-        <div class="flex flex-col md:flex-row items-center gap-12">
-            <!-- Left Content -->
-            <div class="flex-1 space-y-8">
+        <!-- Hero Section -->
+        <div class="space-y-8">
+            <!-- Top Full-Width Header: Badges + Big Heading -->
+            <div class="space-y-6">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <div id="reviews-capsule-btn" onclick="openReviewsModal()" role="button" tabindex="0" class="inline-flex items-center gap-2 bg-blue-50 hover:bg-blue-100/90 dark:bg-gray-800/50 dark:hover:bg-gray-800 text-adguard px-3 py-1 rounded-full text-sm font-semibold border border-blue-100 dark:border-gray-700 transition-all duration-200 active:scale-95 shadow-xs cursor-pointer group select-none" title="Rate our projects">
                         <span id="capsule-stars-container" class="inline-flex items-center gap-0.5 text-yellow-400 text-xs sm:text-sm">
@@ -225,7 +230,7 @@
                             <i class="fa-regular fa-star text-yellow-400/50"></i>
                             <i class="fa-regular fa-star text-yellow-400/50"></i>
                         </span>
-                        <span id="reviews-text" data-i18n="reviews">+400 user reviews - Excellent!</span>
+                        <span id="reviews-text" data-i18n="reviews">... user reviews</span>
                     </div>
                     <div id="site-views-badge" class="inline-flex items-center gap-2 bg-gray-100/90 dark:bg-gray-800/80 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full text-sm font-medium border border-gray-200/80 dark:border-gray-700/80 shadow-sm" title="Total Website Visits">
                         <i class="fa-solid fa-eye text-adguard"></i>
@@ -235,42 +240,44 @@
                 </div>
                 
                 <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-gray-900 dark:text-white">
-                    <span data-i18n="heading1">Smart tools & advanced solutions for all your needs. </span><br/>
+                    <span data-i18n="heading1">Smart tools & advanced solutions for all your needs. </span>
                     <span class="text-adguard" data-i18n="heading2">Zero tracking. Zero ads!</span>
                 </h1>
-                
-                <ul class="space-y-4 text-base sm:text-lg text-gray-600 dark:text-gray-400">
-                    <li class="flex items-center gap-3">
-                        <i class="fa-solid fa-check text-adguard"></i>
-                        <span data-i18n="feat1">High-performance, open-source tools & engines</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fa-solid fa-check text-adguard"></i>
-                        <span data-i18n="feat2">100% Private, zero data collection & no tracking</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fa-solid fa-check text-adguard"></i>
-                        <span data-i18n="feat3">Cross-platform support (Linux, Android, Windows, Web)</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fa-solid fa-check text-adguard"></i>
-                        <span data-i18n="feat4">Lightweight & fast solutions to solve complex everyday tasks</span>
-                    </li>
-                </ul>
-
-                <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <a href="https://www.whatsapp.com/channel/0029Vb7MArw0LKZMpjjqOk2P" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 border-2 border-gray-200 dark:border-gray-700 text-lg font-bold py-4 px-8 rounded-full transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow">
-                        <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>
-                        <span data-i18n="btnInstall">WhatsApp Channel</span>
-                    </a>
-                </div>
-                <p class="text-xs text-gray-400 mt-2">
-                    <a href="/privacy/" class="hover:underline hover:text-adguard transition-colors" data-i18n="disclaimer">By downloading the programs you accept the terms of the Privacy Policy agreement.</a>
-                </p>
             </div>
 
-            <!-- Right Graphic / Mockup -->
-            <div class="flex-1 flex justify-center relative w-full">
+            <!-- Two Columns: 4 Points + CTA on Left, Overview Card on Right -->
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-12">
+                <!-- Left Content -->
+                <div class="flex-1 space-y-8">
+                    <ul class="space-y-4 text-base sm:text-lg text-gray-600 dark:text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-adguard"></i>
+                            <span data-i18n="feat1">High-performance, open-source tools & engines</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-adguard"></i>
+                            <span data-i18n="feat2">100% Private, zero data collection & no tracking</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-adguard"></i>
+                            <span data-i18n="feat3">Cross-platform support (Linux, Android, Windows, Web)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-check text-adguard"></i>
+                            <span data-i18n="feat4">Lightweight & fast solutions to solve complex everyday tasks</span>
+                        </li>
+                    </ul>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="https://www.whatsapp.com/channel/0029Vb7MArw0LKZMpjjqOk2P" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 border-2 border-gray-200 dark:border-gray-700 text-lg font-bold py-4 px-8 rounded-full transition-all flex items-center justify-center gap-3 shadow-sm hover:shadow">
+                            <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>
+                            <span data-i18n="btnInstall">WhatsApp Channel</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Graphic / Mockup -->
+                <div class="flex-1 flex justify-center relative w-full">
                 <div class="absolute inset-0 bg-blue-100 dark:bg-adguard/20 rounded-full blur-3xl opacity-50 transform -translate-x-10 translate-y-10 transition-colors duration-500"></div>
                 <div id="overviewCard" class="relative bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-2xl rounded-2xl p-7 w-full max-w-md z-10 transform rotate-2 hover:rotate-0 transition-all duration-500">
                     <div class="mb-5 border-b dark:border-gray-700 pb-4">
@@ -278,175 +285,673 @@
                     </div>
                     <div class="space-y-3.5">
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2.5">
-                                <i class="fa-solid fa-code-branch text-adguard text-sm w-4 text-center"></i>
+                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-adguard flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-code-branch text-sm"></i>
+                                </span>
                                 <span data-i18n="stat1">Public Repositories</span>
                             </span>
                             <span class="font-bold text-adguard text-lg" data-counter data-target="50">50</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2.5">
-                                <i class="fa-solid fa-cubes text-adguard text-sm w-4 text-center"></i>
+                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-adguard flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-cubes text-sm"></i>
+                                </span>
                                 <span data-i18n="stat2">Released Projects</span>
                             </span>
                             <span class="font-bold text-adguard text-lg" data-counter data-target="70">70</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2.5">
-                                <i class="fa-solid fa-code text-adguard text-sm w-4 text-center"></i>
+                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-adguard flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-code text-sm"></i>
+                                </span>
                                 <span data-i18n="stat3">Technical Skills</span>
                             </span>
                             <span class="font-bold text-adguard text-lg" data-counter data-target="250" data-prefix="+">+250</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2.5">
-                                <i class="fa-solid fa-rocket text-adguard text-sm w-4 text-center"></i>
+                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-adguard flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-rocket text-sm"></i>
+                                </span>
                                 <span data-i18n="stat4">Upcoming Projects</span>
                             </span>
                             <span class="font-bold text-adguard text-lg">-</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-2.5">
-                                <i class="fa-solid fa-award text-yellow-500 text-sm w-4 text-center"></i>
+                            <span class="text-gray-600 dark:text-gray-400 flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-500 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-award text-sm"></i>
+                                </span>
                                 <span data-i18n="stat5">Honors & Awards</span>
                             </span>
                             <span class="font-bold text-adguard text-lg" data-counter data-target="7">7</span>
                         </div>
                     </div>
-                    
-                    <!-- Social Media Circles -->
-                    <div class="mt-6 pt-5 border-t dark:border-gray-700 flex items-center justify-center gap-3">
-                        <a href="https://www.linkedin.com/in/hamzabellouch" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 dark:hover:text-white flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <i class="fa-brands fa-linkedin-in text-base"></i>
-                        </a>
-                        <a href="https://whatsapp.com/channel/0029Vb7MArw0LKZMpjjqOk2P" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-green-600 dark:text-green-400 hover:bg-[#25D366] hover:text-white dark:hover:bg-[#25D366] dark:hover:text-white flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <i class="fa-brands fa-whatsapp text-lg"></i>
-                        </a>
-                        <a href="https://facebook.com/hamzabellouch0" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-blue-700 dark:text-blue-400 hover:bg-[#1877F2] hover:text-white dark:hover:bg-[#1877F2] dark:hover:text-white flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <i class="fa-brands fa-facebook-f text-base"></i>
-                        </a>
-                        <a href="https://instagram.com/hamzabellouch0" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-pink-600 dark:text-pink-400 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white dark:hover:text-white flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <i class="fa-brands fa-instagram text-lg"></i>
-                        </a>
-                        <a href="https://x.com/hamzabellouch0" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-gray-800 dark:text-gray-200 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                            </svg>
-                        </a>
-                        <a href="https://t.me/hamzabellouch" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="w-10 h-10 rounded-full bg-gray-50 dark:bg-gray-900 border border-gray-200/80 dark:border-gray-700/80 text-sky-500 dark:text-sky-400 hover:bg-[#229ED9] hover:text-white dark:hover:bg-[#229ED9] dark:hover:text-white flex items-center justify-center transition-all duration-300 transform hover:scale-110 shadow-sm">
-                            <i class="fa-brands fa-telegram text-lg"></i>
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>
-
-        <!-- Explore More Section (from Android Developers) -->
-        <section class="devsite-landing-row-inner pt-8 border-t border-gray-100 dark:border-gray-800">
-            <header class="devsite-landing-row-header mb-8">
-                <div class="devsite-landing-row-header-text">
-                    <h2 id="explore-more" data-text="Explore more" class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white" data-i18n="exploreMore">
-                        Explore more
-                    </h2>
-                </div>
-            </header>
-            <div class="devsite-landing-row-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                <!-- 1. Developer guides -->
-                <a href="https://developer.android.com/guide" target="_blank" rel="noopener noreferrer" data-category="illustrated-resource" data-label="developer-guides" data-value="0" class="devsite-landing-row-item devsite-landing-row-item-no-media android-fully-clickable p-6 sm:p-7 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block" description-position="bottom">
-                    <div class="devsite-landing-row-item-description flex flex-col justify-between h-full" icon-position="bottom-right">
-                        <div class="devsite-landing-row-item-body mb-8">
-                            <h3 id="developer-guides" data-text="Developer guides" class="text-xl font-bold text-gray-900 dark:text-white mb-2.5 group-hover:text-adguard transition-colors hide-from-toc no-link" data-i18n="cardDevGuides">
-                                Developer guides
-                            </h3>
-                            <div class="devsite-landing-row-item-description-content text-gray-600 dark:text-gray-400 text-base leading-6" data-i18n="descDevGuides">
-                                Find training classes that describe how to accomplish a specific task with code samples you can re-use in your app.
-                            </div>
-                        </div>
-                        <div class="devsite-landing-row-item-icon-container ms-auto mt-auto flex items-end justify-end" size="xlarge">
-                            <picture>
-                                <img class="devsite-landing-row-item-icon w-16 h-16 dark:hidden object-contain" alt="" src="/assets/Image/cluster-illustrations/developer-guidance.svg" loading="lazy">
-                                <img class="devsite-landing-row-item-icon w-16 h-16 hidden dark:block object-contain" alt="" src="/assets/Image/cluster-illustrations/developer-guidance_dt.svg" loading="lazy">
-                            </picture>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 2. Sample code -->
-                <a href="https://developer.android.com/samples" target="_blank" rel="noopener noreferrer" data-category="illustrated-resource" data-label="sample-code" data-value="0" class="devsite-landing-row-item devsite-landing-row-item-no-media android-fully-clickable p-6 sm:p-7 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block" description-position="bottom">
-                    <div class="devsite-landing-row-item-description flex flex-col justify-between h-full" icon-position="bottom-right">
-                        <div class="devsite-landing-row-item-body mb-8">
-                            <h3 id="sample-code" data-text="Sample code" class="text-xl font-bold text-gray-900 dark:text-white mb-2.5 group-hover:text-adguard transition-colors hide-from-toc no-link" data-i18n="cardSampleCode">
-                                Sample code
-                            </h3>
-                            <div class="devsite-landing-row-item-description-content text-gray-600 dark:text-gray-400 text-base leading-6" data-i18n="descSampleCode">
-                                Jump-start your development using these sample projects.
-                            </div>
-                        </div>
-                        <div class="devsite-landing-row-item-icon-container ms-auto mt-auto flex items-end justify-end" size="xlarge">
-                            <picture>
-                                <img class="devsite-landing-row-item-icon w-16 h-16 dark:hidden object-contain" alt="" src="/assets/Image/cluster-illustrations/samples.svg" loading="lazy">
-                                <img class="devsite-landing-row-item-icon w-16 h-16 hidden dark:block object-contain" alt="" src="/assets/Image/cluster-illustrations/samples_dt.svg" loading="lazy">
-                            </picture>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 3. Quality guidelines -->
-                <a href="https://developer.android.com/quality" target="_blank" rel="noopener noreferrer" data-category="illustrated-resource" data-label="quality-guidelines" data-value="0" class="devsite-landing-row-item devsite-landing-row-item-no-media android-fully-clickable p-6 sm:p-7 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block" description-position="bottom">
-                    <div class="devsite-landing-row-item-description flex flex-col justify-between h-full" icon-position="bottom-right">
-                        <div class="devsite-landing-row-item-body mb-8">
-                            <h3 id="quality-guidelines" data-text="Quality guidelines" class="text-xl font-bold text-gray-900 dark:text-white mb-2.5 group-hover:text-adguard transition-colors hide-from-toc no-link" data-i18n="cardQuality">
-                                Quality guidelines
-                            </h3>
-                            <div class="devsite-landing-row-item-description-content text-gray-600 dark:text-gray-400 text-base leading-6" data-i18n="descQuality">
-                                Build a high quality app with these design and behavior guidelines.
-                            </div>
-                        </div>
-                        <div class="devsite-landing-row-item-icon-container ms-auto mt-auto flex items-end justify-end" size="xlarge">
-                            <picture>
-                                <img class="devsite-landing-row-item-icon w-16 h-16 dark:hidden object-contain" alt="" src="/assets/Image/cluster-illustrations/quality-guidelines.svg" loading="lazy">
-                                <img class="devsite-landing-row-item-icon w-16 h-16 hidden dark:block object-contain" alt="" src="/assets/Image/cluster-illustrations/quality-guidelines_dt.svg" loading="lazy">
-                            </picture>
-                        </div>
-                    </div>
-                </a>
-
-                <!-- 4. Distribute your app -->
-                <a href="https://developer.android.com/distribute" target="_blank" rel="noopener noreferrer" data-category="illustrated-resource" data-label="distribute-your-app" data-value="0" class="devsite-landing-row-item devsite-landing-row-item-no-media android-fully-clickable p-6 sm:p-7 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group block" description-position="bottom">
-                    <div class="devsite-landing-row-item-description flex flex-col justify-between h-full" icon-position="bottom-right">
-                        <div class="devsite-landing-row-item-body mb-8">
-                            <h3 id="distribute-your-app" data-text="Distribute your app" class="text-xl font-bold text-gray-900 dark:text-white mb-2.5 group-hover:text-adguard transition-colors hide-from-toc no-link" data-i18n="cardDistribute">
-                                Distribute your app
-                            </h3>
-                            <div class="devsite-landing-row-item-description-content text-gray-600 dark:text-gray-400 text-base leading-6" data-i18n="descDistribute">
-                                Learn how to launch and distribute your apps and games successfully.
-                            </div>
-                        </div>
-                        <div class="devsite-landing-row-item-icon-container ms-auto mt-auto flex items-end justify-end" size="xlarge">
-                            <picture>
-                                <img class="devsite-landing-row-item-icon w-16 h-16 dark:hidden object-contain" alt="" src="/assets/Image/cluster-illustrations/launch-app.svg" loading="lazy">
-                                <img class="devsite-landing-row-item-icon w-16 h-16 hidden dark:block object-contain" alt="" src="/assets/Image/cluster-illustrations/launch-app_dt.svg" loading="lazy">
-                            </picture>
-                        </div>
-                    </div>
-                </a>
-
-            </div>
-        </section>
+        </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="w-full py-6 px-4 flex flex-wrap justify-center items-center gap-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50">
-        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 shadow-sm">
-            <span dir="ltr">hamzabellouch © 2016–2026</span>
-            <span>-</span>
-            <span data-i18n="allRightsReserved">All Rights Reserved</span>
+    <div class="android-ai-wrapper">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+<symbol id="arrow-forward" viewBox="0 0 24 24">
+        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"></path>
+      </symbol>
+<symbol id="check" viewBox="0 0 32 32">
+        <path d="M12 21.6L6.39999 16L4.53333 17.8667L12 25.3333L28 9.33334L26.1333 7.46667L12 21.6Z"></path>
+      </symbol>
+<symbol id="chevron-left" viewBox="0 0 24 24">
+        <path d="M16.41 5.41L15 4l-8 8 8 8 1.41-1.41L9.83 12"></path>
+      </symbol>
+<symbol id="chevron-right" viewBox="0 0 24 24">
+        <path d="M7.59 18.59L9 20l8-8-8-8-1.41 1.41L14.17 12"></path>
+      </symbol>
+<symbol id="pause-button" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M10 19H6V5H10V19ZM14 19V5H18V19H14Z"></path>
+      </symbol>
+<symbol id="play-button" viewBox="0 0 24 24">
+        <path d="M8 5V19L19 12L8 5Z"></path>
+      </symbol>
+</svg>
+          </div>
         </div>
-        <a href="/privacy/" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-adguard dark:hover:border-adguard text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-adguard dark:hover:text-adguard shadow-sm transition-all duration-300">
-            <span data-i18n="privacyPolicy">Privacy Policy</span>
-        </a>
-    </footer>
+        <section class="glue-carousel-list-container glue-carousel-list glue-page" data-section-header="ai on android" data-module-name="carousel" data-cy="carousel-list-container" data-bsp-module-name="Carousel List Container" data-cta-alignment="center">
+          <div class="glue-carousel-list-container--inner-wrapper bsp-spacer-0-bottom" id="ai-on-android">
+            <div class="glue-grid__col glue-grid__col--span-10 glue-grid__col--span-12-md glue-text-center" style="margin-bottom: 128px;">
+              <h2 class="voyager-signup__title glue-headline glue-headline--headline-2 glue-spacer-3-bottom" style="margin-bottom: 16px;"><b>Build faster with</b>
+                <br>
+                <b>open source privacy tools.</b></h2>
+              <div class="voyager-signup__description glue-body glue-spacer-4-bottom" style="max-width: 580px; margin: 0 auto 24px;">
+                <p>Explore Android apps, privacy browser, penetration testing tools, and CLI utilities crafted by Hamza Bellouch — all open source on GitHub.</p>
+              </div>
+              <div class="glue-list-cta" style="text-align: center;">
+                <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white dark:hover:bg-white dark:hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" href="https://github.com/hamzabellouch" target="_blank" rel="noopener noreferrer">
+                  <span>Go to GitHub</span>
+                  <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                    <use xlink:href="#arrow-forward"></use>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div style="margin: 0 0 36px 0;">
+              <h2 class="text-gray-900 dark:text-white" data-i18n="homeTopUsed" style="font-family: 'Google Sans DevSite', sans-serif; font-size: 40px; font-weight: 600; line-height: 48px; letter-spacing: -0.5px; margin: 0;">Top Used</h2>
+            </div>
+            <div class="glue-carousel__wrapper">
+              <div class="android-carousel bsp-carousel glue-carousel glue-carousel--cards glue-grid__col glue-grid__col--span-12 glue-grid__col--span-12-md" aria-label="[{fontWeight=regular, fontColor=#4285f4, hasStyle=true, _styledTemplate=null, tooltip=[], otherStyles=[], classAttribute=null, fontStyle=, anchorId=null, text=[{items=[AI]}], dataAttributes=[], _template=/textwithattributes/TextWithAttributesRichTextElement.hbs, highlightColor=null, fontSmooth=false, leftBorderColor=null}, {items=[ on Android]}]" data-glue-carousel-peek-out="true" data-glue-carousel-navigation="false" data-android-carousel-navigation="true" data-glue-carousel-animation="true" data-glue-carousel-cards-per-page="3" data-glue-carousel-dragging="true">
+                <!-- Prev -->
+                <button class="glue-carousel__button glue-carousel__button--prev" aria-label="Go to the previous page"> 
+                  <svg role="presentation" aria-hidden="true" class="glue-icon glue-icon--32px">
+                    <use xlink:href="#chevron-left"></use>
+                  </svg> 
+                </button> <!-- Next -->
+                <button class="glue-carousel__button glue-carousel__button--next" aria-label="Go to the next page"> 
+                  <svg role="presentation" aria-hidden="true" class="glue-icon glue-icon--32px">
+                    <use xlink:href="#chevron-right"></use>
+                  </svg> 
+                </button> <!-- List -->
+                <div class="glue-carousel__viewport">
+                  <div class="glue-carousel__list">
+                    <div class="glue-page page-promo-container bsp-spacer-5-top bsp-spacer-5-bottom glue-carousel__item" data-in-list="true" data-bsp-carousel-slide-index="1">
+                      <div class="group page-promo-container-wrapper glue-card image-media-full-bleed image-alignment-right mobile-aspect-ratio-1x1 tablet-aspect-ratio-1x1 aspect-ratio-1x1 image-mobile-bottom" style="" data-module-name="gemini" data-card-fill="grey-50" data-content-alignment="center" data-cy="promo" id="your-ai-assistant-from-google">
+                        <div class="glue-media">
+                          <div data-cy="promo-img" class="phone-cover-stage">
+                            <div class="phone-cover-glow phone-cover-glow--omicron" aria-hidden="true"></div>
+                            <div class="phone-cover-frame">
+                              <div class="phone-cover-screen">
+                                <img class="phone-cover-img block dark:hidden" alt="Omicron Android app interface showing media search and download queue." src="/assets/android-ai/omicron-screen-light.jpg" width="503" height="1024" loading="lazy">
+                                <img class="phone-cover-img hidden dark:block" alt="Omicron Android app interface showing media search and download queue." src="/assets/android-ai/omicron-screen.jpg" width="503" height="1024" loading="lazy">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="glue-content-well">
+                          <div class="glue-content">
+                            <div class="glue-eyebrow-wrapper glue-spacer-2-bottom">
+                              <div class="glue-eyebrow" data-cy="promo-category">
+                              <span>Omicron</span>
+                              </div>
+                            </div>
+                            <h3 class="glue-headline glue-font-weight-bold" data-cy="promo-title"><b>Next-gen media downloader for Android.</b></h3>
+                            <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
+                              <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="download now" href="https://github.com/hamzabellouch/omicron" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Download now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/omicron&quot;}}" data-cy="button">
+                                <span>Download now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                  <use xlink:href="#arrow-forward"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="glue-page page-promo-container bsp-spacer-5-top bsp-spacer-5-bottom glue-carousel__item" data-in-list="true" data-bsp-carousel-slide-index="2">
+                      <div class="group page-promo-container-wrapper glue-card image-media-full-bleed image-alignment-right mobile-aspect-ratio-1x1 tablet-aspect-ratio-1x1 aspect-ratio-1x1 image-mobile-bottom" style="" data-section-header="circle to search" data-card-fill="grey-50" data-content-alignment="center" data-cy="promo" id="one-gesture-many-possibilities">
+                        <div class="glue-media">
+                          <div data-cy="promo-img" class="phone-cover-stage">
+                            <div class="phone-cover-glow phone-cover-glow--links" aria-hidden="true"></div>
+                            <div class="phone-cover-frame">
+                              <div class="phone-cover-screen">
+                                <img class="phone-cover-img block dark:hidden" alt="Links Android app interface showing short URL, security, and QR code tools." src="/assets/android-ai/links-screen-light.jpg" width="502" height="1024" loading="lazy">
+                                <img class="phone-cover-img hidden dark:block" alt="Links Android app interface showing short URL, security, and QR code tools." src="/assets/android-ai/links-screen.jpg" width="502" height="1024" loading="lazy">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="glue-content-well">
+                          <div class="glue-content">
+                            <div class="glue-eyebrow-wrapper glue-spacer-2-bottom">
+                              <div class="glue-eyebrow" data-cy="promo-category">
+                              <span>Links</span>
+                              </div>
+                            </div>
+                            <h3 class="glue-headline glue-font-weight-bold" data-cy="promo-title"><b>Smart QR codes and safe links.</b></h3>
+                            <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
+                              <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="download now" href="https://github.com/hamzabellouch/links" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Download now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/links&quot;}}" data-cy="button">
+                                <span>Download now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                  <use xlink:href="#arrow-forward"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="glue-page page-promo-container bsp-spacer-5-top bsp-spacer-5-bottom glue-carousel__item" data-in-list="true" data-bsp-carousel-slide-index="3">
+                      <div class="group page-promo-container-wrapper glue-card image-media-full-bleed image-alignment-right mobile-aspect-ratio-1x1 tablet-aspect-ratio-1x1 aspect-ratio-1x1 image-mobile-bottom" style="" data-section-header="more ai" data-card-fill="grey-50" data-content-alignment="center" data-cy="promo" id="making-ai-helpful-for-everyone">
+                        <div class="glue-media">
+                          <div data-cy="promo-img" class="phone-cover-stage">
+                            <div class="phone-cover-glow phone-cover-glow--apex" aria-hidden="true"></div>
+                            <div class="phone-cover-frame">
+                              <div class="phone-cover-screen">
+                                <img class="phone-cover-img block dark:hidden" alt="Apex Android app interface showing background apps monitor and RAM usage." src="/assets/android-ai/apex-screen-light.jpg" width="502" height="1024" loading="lazy">
+                                <img class="phone-cover-img hidden dark:block" alt="Apex Android app interface showing background apps monitor and RAM usage." src="/assets/android-ai/apex-screen.jpg" width="502" height="1024" loading="lazy">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="glue-content-well">
+                          <div class="glue-content">
+                            <div class="glue-eyebrow-wrapper glue-spacer-2-bottom">
+                              <div class="glue-eyebrow" data-cy="promo-category">
+                              <span>Apex</span>
+                              </div>
+                            </div>
+                            <h3 class="glue-headline glue-font-weight-bold" data-cy="promo-title"><b>Smarter storage and cache cleanup.</b></h3>
+                            <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
+                              <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="download now" href="https://github.com/hamzabellouch/apex" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Download now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/apex&quot;}}" data-cy="button">
+                                <span>Download now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                  <use xlink:href="#arrow-forward"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="video-modals"></div>
+                </div>
+                <!--  Navigation dots -->
+                <div class="glue-carousel__navigation" role="group" aria-label="Choose a page"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+</div>
+
+<script>
+(function() {
+  var carousel = document.querySelector('.android-ai-wrapper .glue-carousel');
+  if (carousel) {
+    var list = carousel.querySelector('.glue-carousel__list');
+    var prevBtn = carousel.querySelector('.glue-carousel__button--prev');
+    var nextBtn = carousel.querySelector('.glue-carousel__button--next');
+    var items = carousel.querySelectorAll('.glue-carousel__item');
+    var idx = 0;
+    if (list && items.length) {
+      list.style.display = 'flex';
+      list.style.transition = 'transform 0.4s ease';
+      function updateCarousel() {
+        var cardW = items[0].getBoundingClientRect().width || 360;
+        var gap = 24;
+        var maxIdx = Math.max(0, items.length - (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 600 ? 2 : 1));
+        if (idx > maxIdx) idx = maxIdx;
+        if (idx < 0) idx = 0;
+        list.style.transform = 'translateX(-' + (idx * (cardW + gap)) + 'px)';
+      }
+      if (prevBtn) prevBtn.addEventListener('click', function() { idx = Math.max(0, idx - 1); updateCarousel(); });
+      if (nextBtn) nextBtn.addEventListener('click', function() { idx++; updateCarousel(); });
+      window.addEventListener('resize', updateCarousel);
+    }
+  }
+  var pauseBtn = document.querySelector('.android-ai-wrapper .voyager-signup__pause');
+  var playBtn = document.querySelector('.android-ai-wrapper .voyager-signup__play');
+  var vid = document.querySelector('.android-ai-wrapper .voyager-signup video');
+  if (vid && pauseBtn && playBtn) {
+    pauseBtn.addEventListener('click', function() { vid.pause(); pauseBtn.style.display='none'; playBtn.style.display='inline-flex'; });
+    playBtn.addEventListener('click', function() { vid.play(); playBtn.style.display='none'; pauseBtn.style.display='inline-flex'; });
+  }
+})();
+</script>
+
+
+    <!-- Footer -->
+    <div class="gweb-footer-outer">
+<div class="gweb-footer__border-top"></div>
+  <footer class="gweb-footer" role="contentinfo">
+    
+      <div class="gweb-footer-wrapper-main">
+        
+          <div class="gweb-footer-social_links">
+            
+
+
+  <section class="glue-social">
+    <div class="glue-social__group glue-social--monochrome">
+      <h2 class="glue-social__title glue-social__title--inline caption">
+        Follow us
+      </h2>
+      <nav class="js-gt-follow-us-wrapper" aria-label="Social media links">
+        <ul class="glue-social__list" role="list">
+            
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://x.com/hamzabellouch0" aria-label="x" title="Follow us on x" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="x">
+                      <svg id="icon-x" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/x.svg#x"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.linkedin.com/in/hamzabellouch" aria-label="linkedin" title="Follow us on linkedin" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="linkedin">
+                      <svg id="icon-linkedin" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/linkedin.svg#linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.youtube.com/c/GoogleResearch" aria-label="youtube" title="Follow us on youtube" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="youtube">
+                      <svg id="icon-youtube" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/youtube.svg#youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://github.com/hamzabellouch" aria-label="github" title="Follow us on github" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="github">
+                      <svg id="icon-github" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/github.svg#github"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://facebook.com/hamzabellouch0" aria-label="facebook" title="Follow us on facebook" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="facebook">
+                      <svg id="icon-facebook" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/facebook.svg#facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://instagram.com/hamzabellouch0" aria-label="instagram" title="Follow us on instagram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="instagram">
+                      <svg id="icon-instagram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/instagram.svg#instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://t.me/hamzabellouch" aria-label="telegram" title="Follow us on telegram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="telegram">
+                      <svg id="icon-telegram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/telegram.svg#telegram"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+            
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+
+          </div>
+        
+        <div class="gweb-footer-main_links">
+          
+
+
+  <div class="gweb-footer-main-links__wrapper">
+    <div class="gweb-footer-main-links__title-wrapper">
+      
+        <h2 class="headline">Explore our other initiatives</h2>
+      
+    </div>
+    <div class="gweb-footer-main-links__content-wrapper">
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Programs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Overview">
+      <div class="link__label">
+        
+          Overview
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Build">
+                    <div class="link__label">
+                      Build
+                    </div>
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Solutions">
+      <div class="link__label">
+        
+          Solutions
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Research</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Security research, vulnerability disclosures, and technical deep-dives to help make software safer.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Research">
+      <div class="link__label">
+        
+          Research
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Science">
+      <div class="link__label">
+        
+          Science
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Math">
+      <div class="link__label">
+        
+          Math
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Physics">
+      <div class="link__label">
+        
+          Physics
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Labs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Experimental prototypes, early-stage AI tools, and upcoming projects in active development.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Experiments">
+      <div class="link__label">
+        
+          Experiments
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Beta Program">
+      <div class="link__label">
+        
+          Beta Program
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Community &amp; Support</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Help resources, partner collaborations, and direct support for our apps and developer tools.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+                <li>
+                  <a href="/support/hs/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Help Center">
+                    <div class="link__label">
+                      Help Center
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="FAQ">
+                    <div class="link__label">
+                      FAQ
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Guides">
+                    <div class="link__label">
+                      Guides
+                    </div>
+                  </a>
+                </li>
+              </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+    
+    <div class="gweb-footer-wrapper-legal">
+      <div class="gweb-footer-google_links">
+        
+
+
+  <div class="gweb-footer-google-links__wrapper">
+    <div class="gweb-footer-google-links__title-wrapper">
+      <a class="gweb-footer-google-links__brand" aria-label="Hamza Bellouch" title="Hamza Bellouch" href="/" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Hamza Bellouch" style="font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--glue-grey-700);">
+        Hamza Bellouch
+      </a>
+    </div>
+    <div class="gweb-footer-google-links__content-wrapper">
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="About" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="About">
+            <span>About</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="Terms" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Terms">
+            <span>Terms</span>
+          </a>
+        </div>
+      
+      
+      <div class="gweb-footer-google-links__link">
+        <span class="not-glue" style="font-weight:450;white-space:nowrap;">All Rights Reserved © 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </footer>
+    </div>
 
     <!-- Reviews / Rating Modal -->
     <div id="reviews-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300" role="dialog" aria-modal="true" aria-labelledby="modal-rate-title">
@@ -516,18 +1021,11 @@
     <!-- Story Viewer Modal -->
     <div id="storyViewerModal" class="story-modal" onclick="closeStoryViewer(event)">
         <div class="story-modal-content" onclick="event.stopPropagation()">
-            <!-- Progress Bar -->
-            <div class="story-progress-bar">
-                <div class="story-progress-track">
-                    <div id="storyProgressFill" class="story-progress-fill"></div>
-                </div>
-            </div>
             <!-- Header -->
             <div class="story-header">
                 <div class="story-header-left">
                     <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-header-avatar">
                     <span class="story-header-name">Hamza Bellouch</span>
-                    <span id="storyTimestamp" class="story-header-time">Just now</span>
                 </div>
                 <button onclick="closeStoryViewer()" class="story-close-btn" aria-label="Close Story">
                     <i class="fa-solid fa-xmark"></i>
@@ -541,26 +1039,20 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=7"></script>
-    <script src="/assets/js/main.js?v=7"></script>
+    <script src="/assets/js/translations.js?v=9"></script>
+    <script src="/assets/js/main.js?v=16"></script>
 
     <!-- Story System Script -->
     <script>
     (function() {
         const stories = [
-            { image: '/assets/Image/web-marker.jpg', timestamp: 'Just now' }
+            { image: '/assets/Image/web-marker.jpg' }
         ];
 
         const hasStories = stories.length > 0;
         const wrapper = document.getElementById('storyRingWrapper');
         const modal = document.getElementById('storyViewerModal');
-        const progressFill = document.getElementById('storyProgressFill');
         const storyImage = document.getElementById('storyImage');
-        const storyTimestamp = document.getElementById('storyTimestamp');
-
-        let storyTimer = null;
-        let currentStoryIndex = 0;
-        const STORY_DURATION = 6000;
 
         if (wrapper) {
             if (hasStories) {
@@ -574,8 +1066,7 @@
 
         window.openStoryViewer = function() {
             if (!hasStories || !modal) return;
-            currentStoryIndex = 0;
-            showStory(currentStoryIndex);
+            showStory(0);
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         };
@@ -585,8 +1076,6 @@
             if (!modal) return;
             modal.classList.remove('active');
             document.body.style.overflow = '';
-            clearInterval(storyTimer);
-            if (progressFill) progressFill.style.width = '0%';
         };
 
         function showStory(index) {
@@ -596,30 +1085,12 @@
             }
             const story = stories[index];
             if (storyImage) storyImage.src = story.image;
-            if (storyTimestamp) storyTimestamp.textContent = story.timestamp;
-
-            clearInterval(storyTimer);
-            if (progressFill) progressFill.style.width = '0%';
-
-            let elapsed = 0;
-            const interval = 30;
-            storyTimer = setInterval(function() {
-                elapsed += interval;
-                const pct = Math.min((elapsed / STORY_DURATION) * 100, 100);
-                if (progressFill) progressFill.style.width = pct + '%';
-                if (elapsed >= STORY_DURATION) {
-                    clearInterval(storyTimer);
-                    currentStoryIndex++;
-                    showStory(currentStoryIndex);
-                }
-            }, interval);
         }
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
                 modal.classList.remove('active');
                 document.body.style.overflow = '';
-                clearInterval(storyTimer);
             }
         });
     })();

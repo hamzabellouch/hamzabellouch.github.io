@@ -33,13 +33,25 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=10">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css?v=15">
+    <style>
+        body, body *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
+            font-family: 'Google Sans', 'Google Sans DevSite', sans-serif !important;
+        }
+        [title="Project Views"] {
+            display: none !important;
+        }
+    </style>
     
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['"Google Sans"', '"Google Sans DevSite"', 'sans-serif'],
+                    },
                     colors: {
                         adguard: '#2563eb',
                         adguardDark: '#1d4ed8',
@@ -59,57 +71,63 @@
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
     <!-- Navigation -->
-    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md">
+    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-transparent">
         <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4">
             <div class="flex items-center gap-2 sm:gap-3">
-                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu">
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
                     <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
                 </button>
-                <a href="/" class="flex items-center gap-3">
+                <a href="/" class="h-[46px] inline-flex items-center gap-2.5 pl-[1px] pr-4 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
                     <!-- Profile Picture with Story Ring -->
-                    <div id="storyRingWrapper" class="story-ring has-story" title="Hamza Bellouch">
+                    <div id="storyRingWrapper" class="story-ring has-story" onclick="event.preventDefault(); openStoryViewer();" title="View Story" role="button" tabindex="0">
                         <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-avatar">
                     </div>
-                    <span class="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
                 </a>
             </div>
             
-            <div class="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-gray-100/80 dark:bg-gray-800/80 border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
-                <a href="/projects/" class="px-3.5 py-1.5 rounded-full bg-white dark:bg-gray-900 text-adguard font-bold shadow-sm transition-all duration-200" data-i18n="navProducts">Projects</a>
-                <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navLabs">Labs</a>
-                <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navBlog">News</a>
-                <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navResearch">Research</a>
-                <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navArticles">Articles</a>
-                <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-white dark:hover:bg-gray-900/60 hover:text-adguard dark:hover:text-adguard hover:shadow-sm transition-all duration-200" data-i18n="navSupport">Support</a>
-            </div>
-            
-            <div class="flex items-center gap-2 sm:gap-4">
-                <!-- Maintenance Warning Button -->
-                <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
-                    <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                </button>
-
-                <button onclick="toggleTheme()" class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none rounded-full text-sm p-2.5 transition-colors" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon hidden dark:block"></i>
-                    <i class="fa-solid fa-sun dark:hidden block"></i>
-                </button>
-
-                <!-- Language Dropdown -->
-                <div class="relative group z-50">
-                    <button class="bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-semibold py-2 px-3 sm:px-4 rounded-full transition-colors flex items-center gap-2">
-                        <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex h-[46px] items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navProducts">Projects</a>
+                    <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navLabs">Labs</a>
+                    <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navBlog">News</a>
+                    <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navResearch">Research</a>
+                    <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navArticles">Articles</a>
+                    <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navSupport">Support</a>
+                </div>
+                
+                <!-- 3-in-1 Tools Capsule (Maintenance + Theme + Language) -->
+                <div class="h-[46px] flex items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Maintenance Warning Button -->
+                    <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative w-8 h-8 flex items-center justify-center text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                        <i class="fa-solid fa-triangle-exclamation text-base"></i>
                     </button>
-                    <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                        <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
-                        <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 focus:outline-none rounded-full text-sm transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                        <i class="fa-solid fa-sun dark:hidden block"></i>
+                    </button>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative group z-50">
+                        <button class="hover:bg-gray-100/80 dark:hover:bg-gray-800/80 text-gray-800 dark:text-gray-200 text-sm font-semibold py-1.5 px-3 rounded-full transition-colors flex items-center gap-1.5">
+                            <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -160,7 +178,7 @@
                             stroke-dasharray="100 100" stroke-linecap="round"
                             style="transition: stroke-dasharray 0.9s linear;"/>
                 </svg>
-                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">5</span>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">10</span>
             </div>
         </div>
     </div>
@@ -175,23 +193,7 @@
         </a>
 
         <!-- Project Header -->
-        <div class="space-y-4 pb-8 border-b border-gray-200 dark:border-gray-800">
-            <div class="flex flex-wrap items-center gap-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-gray-800 border border-blue-200 dark:border-gray-700 text-adguard text-xs font-bold">
-                    <img src="/assets/Logo/windows.svg" alt="Windows" class="w-4 h-4 object-contain">
-                    <img src="/assets/Logo/macos.png" alt="macOS" class="w-4 h-4 object-contain">
-                    <img src="/assets/Logo/linux.svg" alt="Linux" class="w-4 h-4 object-contain">
-                    <span data-i18n="proj_aispark_badge1">Cross-Platform (Windows, macOS, Linux)</span>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
-                    <i class="fa-solid fa-bolt text-xs"></i>
-                    <span data-i18n="proj_aispark_badge2">FastAPI + Async Python 3.11+</span>
-                </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 text-xs font-semibold">
-                    <span data-i18n="proj_aispark_tags">Zero API Fees · Multi-LLM Broadcast · Chrome Extension Bridge</span>
-                </div>
-            </div>
-            
+        <div class="space-y-4 pb-8">
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="proj_aispark_h1">
                 AI Spark — Local Multi-LLM Broadcast, Comparison & Synthesis Suite
             </h1>
@@ -202,8 +204,8 @@
         </div>
 
         <!-- Hero Preview Banner -->
-        <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-800 bg-gray-900 aspect-[16/9] group relative">
-            <img src="/assets/Image/AI Spark.jpg" alt="AI Spark - Multi-Model AI Orchestrator" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-gray-200 dark:border-gray-800 bg-gray-900 aspect-[16/9] group relative mb-10">
+            <img src="/assets/Image/AI Spark.jpg" alt="AI Spark - Multi-Model AI Orchestrator" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none flex items-end p-6 md:p-8">
                 <div class="text-white">
                     <div class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-1" data-i18n="proj_common_arch_showcase">Architecture Showcase</div>
@@ -214,73 +216,54 @@
 
         <!-- Core Architectural Pillars -->
         <div class="space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                <i class="fa-solid fa-microchip text-adguard"></i>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                 <span data-i18n="proj_common_arch_highlights">Architectural & Engineering Highlights</span>
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <!-- Pillar 1 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-adguard flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-satellite-dish"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p1_title">Concurrent Multi-LLM Broadcast Engine</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p1_title">Concurrent Multi-LLM Broadcast Engine</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p1_desc">
                         High-speed asynchronous <code class="text-adguard font-mono text-xs">asyncio</code> pipeline broadcasting your single query simultaneously across <strong>ChatGPT</strong>, <strong>Gemini</strong>, and <strong>DeepSeek</strong> browser tabs with zero serial queuing latency.
                     </p>
                 </div>
 
                 <!-- Pillar 2 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p2_title">Claude Neural Synthesis Core</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p2_title">Claude Neural Synthesis Core</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p2_desc">
                         Gathers generated responses from all three AI models in real time, parses AST Markdown and code blocks, and prompts <strong>Claude</strong> to formulate a structured, exhaustive, and unified answer without contradictions.
                     </p>
                 </div>
 
                 <!-- Pillar 3 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-sliders"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p3_title">Dual Modes: Instant & Spark DeepThink</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p3_title">Dual Modes: Instant & Spark DeepThink</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p3_desc">
                         Switch seamlessly between <strong>Instant Mode</strong> (1-on-1 direct conversation with a single model for rapid prototyping) and <strong>Spark Mode</strong> (full parallel 3-way multi-model broadcast with automatic Claude synthesis).
                     </p>
                 </div>
 
                 <!-- Pillar 4 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-window-restore"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p4_title">Universal Multi-Browser CDP Driver</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p4_title">Universal Multi-Browser CDP Driver</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p4_desc">
                         Native support for <strong>Brave</strong>, <strong>Chrome</strong>, <strong>Edge</strong>, <strong>Firefox</strong>, and <strong>Opera</strong>. Connects via Chrome DevTools Protocol (<code class="font-mono text-xs">CDP :9222</code>) directly to your default browser profile—preserving existing logins, cookies, and extensions.
                     </p>
                 </div>
 
                 <!-- Pillar 5 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-900/50 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-puzzle-piece"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p5_title">Chrome Extension Bridge (Manifest V3)</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p5_title">Chrome Extension Bridge (Manifest V3)</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p5_desc">
                         Features a dedicated WebSocket bridge server (<code class="font-mono text-xs">ws://127.0.0.1:41243</code>) connecting an unpackable Chrome Extension for setups where direct profile locking is restricted, enabling zero-restart browser attachment.
                     </p>
                 </div>
 
                 <!-- Pillar 6 -->
-                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
-                    <div class="w-10 h-10 rounded-xl bg-red-100 dark:bg-red-900/50 text-red-600 dark:text-red-400 flex items-center justify-center text-lg font-bold">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p6_title">100% Local Privacy & Multi-Modal Staging</h3>
+                <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_aispark_p6_title">100% Local Privacy & Multi-Modal Staging</h3>
                     <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_p6_desc">
                         Zero third-party cloud telemetry. Sessions are saved locally in SQLite (<code class="font-mono text-xs">chat_history.db</code>) with full search. Multi-modal files (PDFs, images, docs) are automatically distributed to all active model tabs.
                     </p>
@@ -292,8 +275,7 @@
         <div class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                        <i class="fa-solid fa-table-columns text-adguard"></i>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                         <span data-i18n="proj_aispark_matrix_title">Technical Comparison & Efficiency Matrix</span>
                     </h2>
                     <p class="text-sm text-gray-500 dark:text-gray-400 mt-1" data-i18n="proj_aispark_matrix_sub">
@@ -356,19 +338,15 @@
 
         <!-- Supported AI Models & Roles -->
         <div class="space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                <i class="fa-solid fa-network-wired text-adguard"></i>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                 <span data-i18n="proj_aispark_eco_title">Supported AI Ecosystem & Model Roles</span>
             </h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- ChatGPT -->
-                <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
                     <div class="space-y-2">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-comments"></i>
-                        </div>
-                        <h3 class="font-bold text-gray-900 dark:text-white">OpenAI ChatGPT</h3>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">OpenAI ChatGPT</h3>
                         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_m1_desc">
                             Excels at logical reasoning, conversational nuance, coding boilerplate, and creative problem solving.
                         </p>
@@ -379,12 +357,9 @@
                 </div>
 
                 <!-- Gemini -->
-                <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
                     <div class="space-y-2">
-                        <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-globe"></i>
-                        </div>
-                        <h3 class="font-bold text-gray-900 dark:text-white">Google Gemini</h3>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Google Gemini</h3>
                         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_m2_desc">
                             Massive context window processing, live web grounding, research synthesis, and multi-modal understanding.
                         </p>
@@ -395,12 +370,9 @@
                 </div>
 
                 <!-- DeepSeek -->
-                <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
                     <div class="space-y-2">
-                        <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-code"></i>
-                        </div>
-                        <h3 class="font-bold text-gray-900 dark:text-white">DeepSeek</h3>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">DeepSeek</h3>
                         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_m3_desc">
                             Deep chain-of-thought mathematical reasoning, competitive programming logic, and algorithm design.
                         </p>
@@ -411,12 +383,9 @@
                 </div>
 
                 <!-- Claude -->
-                <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/60 border border-gray-200 dark:border-gray-700 space-y-3 flex flex-col justify-between">
                     <div class="space-y-2">
-                        <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 flex items-center justify-center text-xl font-bold">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-                        <h3 class="font-bold text-gray-900 dark:text-white">Anthropic Claude</h3>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Anthropic Claude</h3>
                         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed" data-i18n="proj_aispark_m4_desc">
                             Master synthesis engine reconciling contradictions, merging code solutions, and outputting clean Markdown reports.
                         </p>
@@ -430,14 +399,13 @@
 
         <!-- Multi-Platform Quick Start & Setup -->
         <div class="space-y-6">
-            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
-                <i class="fa-solid fa-terminal text-adguard"></i>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
                 <span data-i18n="proj_aispark_setup_title">Cross-Platform Setup & Execution</span>
             </h2>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- Windows -->
-                <div class="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/50 space-y-3">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 space-y-3">
                     <div class="flex items-center gap-2 text-adguard font-bold text-sm">
                         <img src="/assets/Logo/windows.svg" alt="Windows" class="w-4 h-4 object-contain">
                         <span>Windows 10 / 11</span>
@@ -451,7 +419,7 @@
                 </div>
 
                 <!-- Linux -->
-                <div class="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/50 space-y-3">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 space-y-3">
                     <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
                         <img src="/assets/Logo/linux.svg" alt="Linux" class="w-4 h-4 object-contain">
                         <span data-i18n="proj_aispark_lin_title">Linux (Ubuntu / Arch / Fedora)</span>
@@ -466,7 +434,7 @@
                 </div>
 
                 <!-- macOS -->
-                <div class="p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50/70 dark:bg-gray-800/50 space-y-3">
+                <div class="p-5 rounded-2xl bg-white dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 space-y-3">
                     <div class="flex items-center gap-2 text-gray-900 dark:text-white font-bold text-sm">
                         <img src="/assets/Logo/macos.png" alt="macOS" class="w-4 h-4 object-contain">
                         <span data-i18n="proj_aispark_mac_title">macOS (Intel & Apple Silicon)</span>
@@ -489,11 +457,11 @@
                 <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="proj_aispark_cta_desc">Download the latest release or explore the open-source repository on GitHub.</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <a href="https://github.com/hamzabellouch/ai-spark/releases" target="_blank" rel="noopener noreferrer" class="bg-adguard hover:bg-adguardDark text-white font-bold py-3 px-6 rounded-full transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow hover:-translate-y-0.5">
+                <a href="https://github.com/hamzabellouch/ai-spark/releases" target="_blank" rel="noopener noreferrer" class="bg-adguard hover:bg-adguardDark text-white font-bold py-3 px-6 rounded-full flex items-center gap-2 shadow-sm">
                     <i class="fa-solid fa-download text-base"></i>
-                    <span data-i18n="proj_common_download_releases">Download / Releases</span>
+                    <span>Download</span>
                 </a>
-                <a href="https://github.com/hamzabellouch/ai-spark" target="_blank" rel="noopener noreferrer" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-full transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow hover:-translate-y-0.5">
+                <a href="https://github.com/hamzabellouch/ai-spark" target="_blank" rel="noopener noreferrer" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-full flex items-center gap-2 shadow-sm">
                     <i class="fa-brands fa-github text-lg"></i>
                     <span data-i18n="proj_common_github_repo">GitHub Repository</span>
                 </a>
@@ -502,19 +470,419 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full py-6 px-4 flex flex-wrap justify-center items-center gap-3 border-t border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/50">
-        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 shadow-sm">
-            <span dir="ltr">hamzabellouch © 2016–2026</span>
-            <span>-</span>
-            <span data-i18n="allRightsReserved">All Rights Reserved</span>
+    <div class="gweb-footer-outer">
+<div class="gweb-footer__border-top"></div>
+  <footer class="gweb-footer" role="contentinfo">
+    
+      <div class="gweb-footer-wrapper-main">
+        
+          <div class="gweb-footer-social_links">
+            
+
+
+  <section class="glue-social">
+    <div class="glue-social__group glue-social--monochrome">
+      <h2 class="glue-social__title glue-social__title--inline caption">
+        Follow us
+      </h2>
+      <nav class="js-gt-follow-us-wrapper" aria-label="Social media links">
+        <ul class="glue-social__list" role="list">
+            
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://x.com/hamzabellouch0" aria-label="x" title="Follow us on x" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="x">
+                      <svg id="icon-x" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/x.svg#x"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.linkedin.com/in/hamzabellouch" aria-label="linkedin" title="Follow us on linkedin" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="linkedin">
+                      <svg id="icon-linkedin" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/linkedin.svg#linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.youtube.com/c/GoogleResearch" aria-label="youtube" title="Follow us on youtube" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="youtube">
+                      <svg id="icon-youtube" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/youtube.svg#youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://github.com/hamzabellouch" aria-label="github" title="Follow us on github" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="github">
+                      <svg id="icon-github" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/github.svg#github"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://facebook.com/hamzabellouch0" aria-label="facebook" title="Follow us on facebook" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="facebook">
+                      <svg id="icon-facebook" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/facebook.svg#facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://instagram.com/hamzabellouch0" aria-label="instagram" title="Follow us on instagram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="instagram">
+                      <svg id="icon-instagram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/instagram.svg#instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://t.me/hamzabellouch" aria-label="telegram" title="Follow us on telegram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="telegram">
+                      <svg id="icon-telegram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/telegram.svg#telegram"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+            
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+
+          </div>
+        
+        <div class="gweb-footer-main_links">
+          
+
+
+  <div class="gweb-footer-main-links__wrapper">
+    <div class="gweb-footer-main-links__title-wrapper">
+      
+        <h2 class="headline">Explore our other initiatives</h2>
+      
+    </div>
+    <div class="gweb-footer-main-links__content-wrapper">
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Programs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Overview">
+      <div class="link__label">
+        
+          Overview
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Build">
+                    <div class="link__label">
+                      Build
+                    </div>
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Solutions">
+      <div class="link__label">
+        
+          Solutions
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Resources">
+      <div class="link__label">
+        
+          Resources
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              </ul>
+          
         </div>
-        <a href="/privacy/" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-adguard dark:hover:border-adguard text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-adguard dark:hover:text-adguard shadow-sm transition-all duration-300">
-            <span data-i18n="privacyPolicy">Privacy Policy</span>
-        </a>
-    </footer>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Research</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Security research, vulnerability disclosures, and technical deep-dives to help make software safer.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Models">
+      <div class="link__label">
+        
+          Models
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Research">
+      <div class="link__label">
+        
+          Research
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Science">
+      <div class="link__label">
+        
+          Science
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Labs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Experimental prototypes, early-stage AI tools, and upcoming projects in active development.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Experiments">
+      <div class="link__label">
+        
+          Experiments
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Stay connected">
+      <div class="link__label">
+        
+          Stay connected
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Community &amp; Support</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Help resources, partner collaborations, and direct support for our apps and developer tools.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Help Center">
+                    <div class="link__label">
+                      Help Center
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="FAQ">
+                    <div class="link__label">
+                      FAQ
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Guides">
+                    <div class="link__label">
+                      Guides
+                    </div>
+                  </a>
+                </li>
+              </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+    
+    <div class="gweb-footer-wrapper-legal">
+      <div class="gweb-footer-google_links">
+        
+
+
+  <div class="gweb-footer-google-links__wrapper">
+    <div class="gweb-footer-google-links__title-wrapper">
+      <a class="gweb-footer-google-links__brand" aria-label="Hamza Bellouch" title="Hamza Bellouch" href="/" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Hamza Bellouch" style="font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--glue-grey-700);">
+        Hamza Bellouch
+      </a>
+    </div>
+    <div class="gweb-footer-google-links__content-wrapper">
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="About" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="About">
+            <span>About</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="Terms" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Terms">
+            <span>Terms</span>
+          </a>
+        </div>
+      
+      
+      <div class="gweb-footer-google-links__link">
+        <span class="not-glue" style="font-weight:450;white-space:nowrap;">All Rights Reserved © 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </footer>
+    </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=6"></script>
-    <script src="/assets/js/main.js?v=7"></script>
+    <script src="/assets/js/translations.js?v=9"></script>
+    <script src="/assets/js/main.js?v=16"></script>
 </body>
 </html>

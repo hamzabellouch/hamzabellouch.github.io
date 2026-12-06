@@ -31,9 +31,9 @@
                     return;
                 }
 
-                // Show banner, reset countdown to 5
+                // Show banner, reset countdown to 10
                 banner.classList.remove('hidden');
-                var timeLeft = 5;
+                var timeLeft = 10;
                 var CIRCUMFERENCE = 100;
                 if (countdown) countdown.textContent = timeLeft;
                 if (ring) ring.style.strokeDasharray = CIRCUMFERENCE + ' ' + CIRCUMFERENCE;
@@ -41,7 +41,7 @@
                 if (_timer) { clearInterval(_timer); _timer = null; }
                 _timer = setInterval(function() {
                     timeLeft--;
-                    var fraction = timeLeft / 5;
+                    var fraction = timeLeft / 10;
                     if (countdown) countdown.textContent = timeLeft;
                     if (ring) ring.style.strokeDasharray = (CIRCUMFERENCE * fraction) + ' ' + CIRCUMFERENCE;
                     if (timeLeft <= 0) {

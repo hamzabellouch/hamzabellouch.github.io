@@ -1,0 +1,327 @@
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-600.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans DevSite';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-400.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-500.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans Text DevSite';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/devsite/google-sans-text-700.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Layout & Media Overrides for Android AI & Signup Sections */
+.glue-carousel-list-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 128px 32px 64px;
+  box-sizing: border-box;
+}
+
+.glue-carousel-list-container--inner-wrapper {
+  width: 100%;
+}
+
+.glue-carousel__wrapper {
+  width: 100%;
+  position: relative;
+  margin-top: 0;
+}
+
+.glue-carousel__viewport {
+  width: 100%;
+  overflow: visible;
+}
+
+.glue-carousel__list {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  transform: none !important;
+}
+
+@media (max-width: 1023px) {
+  .glue-carousel__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .glue-carousel__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glue-carousel__item {
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.glue-carousel__button--prev,
+.glue-carousel__button--next {
+  display: none !important;
+}
+
+.page-promo-container-wrapper.glue-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #f8f9fa;
+}
+
+.dark .page-promo-container-wrapper.glue-card {
+  background-color: #1f2937;
+}
+
+.page-promo-container-wrapper.glue-card .glue-media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.page-promo-container-wrapper.glue-card .glue-media picture,
+.page-promo-container-wrapper.glue-card .glue-media img:not(.phone-cover-img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Phone Mockup Covers with Ambient Glow */
+.phone-cover-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 10%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.phone-cover-glow {
+  position: absolute;
+  inset: 8% 12% -10% 12%;
+  border-radius: 50%;
+  filter: blur(34px);
+  opacity: 0.78;
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.dark .phone-cover-glow {
+  opacity: 0.58;
+}
+
+.glue-card:hover .phone-cover-glow {
+  opacity: 0.95;
+  transform: scale(1.04);
+}
+
+.phone-cover-glow--omicron {
+  background:
+    radial-gradient(circle at 28% 42%, rgba(56, 189, 248, 0.58), transparent 60%),
+    radial-gradient(circle at 75% 58%, rgba(59, 130, 246, 0.5), transparent 60%),
+    radial-gradient(circle at 50% 22%, rgba(168, 85, 247, 0.28), transparent 55%);
+}
+
+.phone-cover-glow--links {
+  background:
+    radial-gradient(circle at 26% 45%, rgba(59, 130, 246, 0.48), transparent 58%),
+    radial-gradient(circle at 74% 34%, rgba(52, 211, 153, 0.42), transparent 58%),
+    radial-gradient(circle at 68% 76%, rgba(251, 146, 60, 0.36), transparent 60%);
+}
+
+.phone-cover-glow--apex {
+  background:
+    radial-gradient(circle at 34% 35%, rgba(249, 115, 22, 0.55), transparent 58%),
+    radial-gradient(circle at 74% 62%, rgba(251, 191, 36, 0.44), transparent 58%),
+    radial-gradient(circle at 24% 76%, rgba(16, 185, 129, 0.32), transparent 58%);
+}
+
+.phone-cover-frame {
+  position: relative;
+  z-index: 1;
+  width: 54%;
+  padding: 6px;
+  border-radius: 30px;
+  background: linear-gradient(160deg, #4b5563 0%, #1f2937 42%, #111827 100%);
+  box-shadow:
+    0 18px 40px -10px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  transform-origin: top center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+.glue-card:hover .phone-cover-frame,
+.glue-card:focus-within .phone-cover-frame {
+  transform: translateY(-6%) scale(0.86);
+}
+
+.phone-cover-frame::before {
+  content: '';
+  position: absolute;
+  right: -2.5px;
+  top: 22%;
+  width: 2.5px;
+  height: 9%;
+  background: #374151;
+  border-radius: 0 2px 2px 0;
+}
+
+.phone-cover-frame::after {
+  content: '';
+  position: absolute;
+  right: -2.5px;
+  top: 35%;
+  width: 2.5px;
+  height: 16%;
+  background: #374151;
+  border-radius: 0 2px 2px 0;
+}
+
+.phone-cover-screen {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0c1319;
+}
+
+.phone-cover-img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  object-fit: initial !important;
+}
+
+.page-promo-container-wrapper.glue-card .glue-content-well {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.page-promo-container-wrapper.glue-card .glue-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.page-promo-container-wrapper.glue-card .glue-cta {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* Voyager Signup & Ambient Video Poster Fixes */
+.voyager-signup {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 32px 64px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.voyager-signup__media {
+  max-width: 616px;
+  margin: 24px auto 0;
+  position: relative;
+}
+
+.bsp-ambient-video__poster,
+.bsp-ambient-video__poster img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+stacked-alpha-video,
+.ambient-video-buttons,
+.glue-ambient-video__tooltip {
+  display: none !important;
+}
+
+.voyager-signup .hidden {
+  display: none !important;
+}
+
+
+.glue-carousel-list-container,
+.glue-carousel-list-container h2,
+.glue-carousel-list-container h3,
+.glue-carousel-list-container .glue-headline,
+.glue-carousel-list-container .glue-eyebrow,
+.glue-carousel-list-container .glue-list-cta,
+.glue-carousel-list-container .cta-container a {
+  font-family: 'Google Sans DevSite', sans-serif !important;
+}
+
+.glue-carousel-list-container .voyager-signup__description p {
+  font-family: 'Google Sans Text DevSite', sans-serif !important;
+}
