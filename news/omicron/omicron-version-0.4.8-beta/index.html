@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omicron v0.4.8-beta</title>
+    <!-- Open Graph / Social Preview -->
+    <meta name="description" content="We are excited to announce Omicron v0.4.8-beta! This release brings resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with a Portrait cards option, Compact Resolution Labels, smoother capsule menu animations, Material 3 bottom sheets, and startup crash fixes.">
+    <link rel="canonical" href="https://hamzabellouch.github.io/news/omicron/omicron-version-0.4.8-beta/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Hamza Bellouch">
+    <meta property="og:title" content="Omicron v0.4.8-beta">
+    <meta property="og:description" content="We are excited to announce Omicron v0.4.8-beta! This release brings resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with a Portrait cards option, Compact Resolution Labels, smoother capsule menu animations, Material 3 bottom sheets, and startup crash fixes.">
+    <meta property="og:url" content="https://hamzabellouch.github.io/news/omicron/omicron-version-0.4.8-beta/">
+    <meta property="og:image" content="https://hamzabellouch.github.io/assets/Image/og/omicron.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="676">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Omicron v0.4.8-beta">
+    <meta name="twitter:description" content="We are excited to announce Omicron v0.4.8-beta! This release brings resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with a Portrait cards option, Compact Resolution Labels, smoother capsule menu animations, Material 3 bottom sheets, and startup crash fixes.">
+    <meta name="twitter:image" content="https://hamzabellouch.github.io/assets/Image/og/omicron.jpg">
+    <!-- /Open Graph / Social Preview -->
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/Image/favicon.png?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/Image/favicon-32x32.png?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/Image/favicon-16x16.png?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" href="/assets/Image/hamzabellouch.jpg">
+    
+    <!-- Tailwind & Fonts -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css?v=15">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        adguard: '#2563eb',
+                        adguardDark: '#1d4ed8',
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 transition-colors duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-4">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none transition-colors" aria-label="Toggle navigation menu" title="Menu">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <a href="/" class="h-[46px] inline-flex items-center gap-2.5 pl-[1px] pr-4 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Profile Picture with Story Ring -->
+                    <div id="storyRingWrapper" class="story-ring has-story" onclick="event.preventDefault(); openStoryViewer();" title="View Story" role="button" tabindex="0">
+                        <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="story-avatar">
+                    </div>
+                    <span class="text-base sm:text-lg font-bold tracking-tight text-gray-900 dark:text-white hover:text-adguard transition-colors">Hamza Bellouch</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex h-[46px] items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm text-sm font-semibold text-gray-600 dark:text-gray-400">
+                    <a href="/projects/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navProducts">Projects</a>
+                    <a href="/labs/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navLabs">Labs</a>
+                    <a href="/news/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navBlog">News</a>
+                    <a href="/research/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navResearch">Research</a>
+                    <a href="/articles/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navArticles">Articles</a>
+                    <a href="/support/" class="px-3.5 py-1.5 rounded-full hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-adguard dark:hover:text-adguard transition-all duration-200" data-i18n="navSupport">Support</a>
+                </div>
+                
+                <!-- 3-in-1 Tools Capsule (Maintenance + Theme + Language) -->
+                <div class="h-[46px] flex items-center gap-1 p-1.5 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/80 dark:border-gray-700/80 shadow-sm">
+                    <!-- Maintenance Warning Button -->
+                    <button onclick="toggleMaintenanceBanner()" id="maintenanceWarningBtn" class="relative w-8 h-8 flex items-center justify-center text-[#1e8e3e] dark:text-[#81c995] hover:bg-[#ceead6]/60 dark:hover:bg-[#134229]/60 focus:outline-none rounded-full text-sm transition-colors" aria-label="Maintenance Notice" title="Maintenance Notice">
+                        <i class="fa-solid fa-triangle-exclamation text-base"></i>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button onclick="toggleTheme()" class="w-8 h-8 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 focus:outline-none rounded-full text-sm transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon hidden dark:block"></i>
+                        <i class="fa-solid fa-sun dark:hidden block"></i>
+                    </button>
+
+                    <!-- Language Dropdown -->
+                    <div class="relative group z-50">
+                        <button class="hover:bg-gray-100/80 dark:hover:bg-gray-800/80 text-gray-800 dark:text-gray-200 text-sm font-semibold py-1.5 px-3 rounded-full transition-colors flex items-center gap-1.5">
+                            <span id="currentLangText">EN </span> <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                        </button>
+                        <div id="langDropdownMenu" class="absolute right-0 mt-1 w-44 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-100 dark:border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="javascript:void(0)" onclick="setLanguage('ar')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-t-xl transition-colors">العربية (AR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('en')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">English (EN)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('fr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Français (FR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('es')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Español (ES)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('de')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Deutsch (DE)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('tr')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Türkçe (TR)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ru')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">Русский (RU)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('zh')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">中文 (ZH)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ja')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">日本語 (JA)</a>
+                            <a href="javascript:void(0)" onclick="setLanguage('ko')" class="block px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard rounded-b-xl transition-colors">한국어 (KO)</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 sm:px-8 pt-2 pb-4 border-t border-gray-100 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur transition-all duration-300 space-y-1 shadow-lg">
+            <a href="/projects/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-cubes w-5 text-center text-adguard"></i>
+                <span data-i18n="navProducts">Projects</span>
+            </a>
+            <a href="/labs/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-vial w-5 text-center text-adguard"></i>
+                <span data-i18n="navLabs">Labs</span>
+            </a>
+            <a href="/news/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-adguard bg-blue-50 dark:bg-gray-800 transition-colors">
+                <i class="fa-solid fa-newspaper w-5 text-center text-adguard"></i>
+                <span data-i18n="navBlog">News</span>
+            </a>
+            <a href="/research/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-flask w-5 text-center text-adguard"></i>
+                <span data-i18n="navResearch">Research</span>
+            </a>
+            <a href="/articles/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-file-lines w-5 text-center text-adguard"></i>
+                <span data-i18n="navArticles">Articles</span>
+            </a>
+            <a href="/support/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 hover:text-adguard dark:hover:text-adguard transition-colors">
+                <i class="fa-solid fa-circle-question w-5 text-center text-adguard"></i>
+                <span data-i18n="navSupport">Support</span>
+            </a>
+        </div>
+    </nav>
+    <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
+    <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-4">
+            <div class="shrink-0 w-9 h-9 rounded-full bg-[#a8dab5]/60 dark:bg-[#1e5235]/70 flex items-center justify-center text-[#137333] dark:text-[#81c995] text-base">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <p class="flex-1 font-semibold text-[#202124] dark:text-[#e8f5e9] text-sm sm:text-base leading-snug">
+                This website is currently undergoing scheduled maintenance.
+            </p>
+            <!-- Countdown ring -->
+            <div class="shrink-0 relative w-10 h-10 flex items-center justify-center">
+                <svg class="absolute inset-0 w-10 h-10 -rotate-90" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#81c995" stroke-width="2.5" stroke-opacity="0.3"/>
+                    <circle id="maintenanceRing" cx="18" cy="18" r="15.9" fill="none" stroke="#1e8e3e" stroke-width="2.5"
+                            stroke-dasharray="100 100" stroke-linecap="round"
+                            style="transition: stroke-dasharray 0.9s linear;"/>
+                </svg>
+                <span id="maintenanceCountdown" class="relative z-10 text-[#137333] dark:text-[#c4eed0] font-bold text-sm">10</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Blog Article Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16 flex-1 w-full">
+        <!-- Back Button -->
+        <a href="/news/" class="inline-flex items-center gap-2 text-sm font-bold text-adguard hover:text-adguardDark mb-8 transition-colors group">
+            <i class="fa-solid fa-arrow-left rtl:rotate-180 group-hover:-translate-x-1 rtl:group-hover:translate-x-1 transition-transform"></i>
+            <span data-i18n="backToBlog">Back to News</span>
+        </a>
+
+        <!-- Article Header -->
+        <div class="space-y-4 mb-8">
+            <div class="text-xs md:text-sm text-gray-500 dark:text-gray-400 font-medium" data-i18n="blog39Meta">
+                December 08, 2026 &middot; Omicron &middot; New version &middot; Release notes
+            </div>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="blog39Title">
+                Omicron v0.4.8-beta
+            </h1>
+            <div class="flex items-center gap-3 pt-2">
+                <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-10 h-10 rounded-full object-cover border border-gray-200 dark:border-gray-700">
+                <div>
+                    <div class="font-bold text-sm text-gray-900 dark:text-white" data-i18n="blog39Author">Hamza Bellouch</div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400" data-i18n="authorRole39">CEO &amp; Founder of tknoglobal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="rounded-3xl overflow-hidden mb-10 shadow-lg bg-gray-100 dark:bg-gray-800 aspect-[16/9]">
+            <img src="/assets/Image/Omicron.png" alt="Omicron v0.4.8-beta" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Article Body -->
+        <article class="prose prose-lg dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-6 leading-relaxed">
+            <p class="text-lg md:text-xl font-medium text-gray-800 dark:text-gray-200 leading-relaxed" data-i18n="blog39Intro">
+                We are excited to announce Omicron v0.4.8-beta! This release brings resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with a Portrait cards option, Compact Resolution Labels, smoother capsule menu animations, redesigned Material 3 bottom sheets, an offline &quot;No internet&quot; badge, and numerous UI polish and stability fixes including a startup crash fix.
+            </p>
+
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white pt-4" data-i18n="blog39Subhead1">
+                Changes — December 08, 2026
+            </h2>
+            <ul class="space-y-3 list-none pl-0">
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat1">Separated the image fetching screen from video and audio fetching, showing only a centered extractor capsule without any video count box.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat2">Styled the extractor and format count badges on loading screens as centered, borderless capsules on a single line.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat3">Removed the Audio Dub toggle button and enabled audio dubbing automatically in Custom mode for YouTube while keeping it off in Preset mode.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat4">Changed Video Quality and codec section headers to blue and matched video format card colors to audio cards with smoother rounded corners.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat5">Placed the duration and media icon in their own bottom row inside format cards so they never overlap the format text.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat6">Showed only the video icon on video cards and the audio icon on audio-only cards.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat7">Added the frame rate below the resolution on video format cards and separated file size and bitrate with a bullet.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat8">Formatted audio-only cards to show Audio only with its quality level on the first line and the audio language on the second line.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat9">Added a Compact Resolution Label option in Format settings to switch between full dimensions with a separate FPS line and compact labels with FPS included.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat10">Added Best Compatibility next to the H.264 / AVC header in video format selection.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat11">Updated the Rename and Audio Languages popups to use standard dialog width and adaptive rounded corners.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat12">Matched the Download button in format selection to the home screen button with the same rounded corners and flat style.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat13">Removed the duplicate small loading circle next to the progress text on download cards.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat14">Fixed the press and selection highlight on download cards so it follows the card&#x27;s rounded corners.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat15">Resolved a duplicate icon conflict so the project compiles cleanly.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat16">Rounded the corners of the Issue Trackers card in Troubleshooting to match the large download cards.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat17">Rounded the corners of the developer message card in Sponsor to match the large download cards.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat18">Rounded the corners of the color theme boxes in Look &amp; Feel to match the New download task box.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat19">Rounded the corners of video and image thumbnails in Downloads and compact download lists.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat20">Changed the video duration and file size badges to a pill-shaped capsule style.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat21">Updated Status cards to use a 4:3 aspect ratio by default.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat22">Added a Portrait cards option in Interface and Interaction settings to switch back to the classic 3:4 card size.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat23">Matched the status viewer background to the app theme background when Blur is turned off.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat24">Updated the top back and counter pill in the status viewer to match the app navigation bar style.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat25">Centered the Open, Share, and Delete buttons with tighter spacing in the Saved status viewer and swapped Share and Delete positions.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat26">Removed circular backgrounds from Share and Delete in the Saved selection bar and tightened the spacing next to the selected count.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat27">Paused status videos automatically when leaving or minimizing the app.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat28">Fixed a brief green line appearing on the side when switching from a video to another status.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat29">Resuming paused or network-failed downloads continues from where they stopped instead of starting over.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat30">Re-pasting the same video link with the same quality also resumes from the saved progress.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat31">Paused or failed download cards stay on the home screen until you remove them manually.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat32">Removing a download card manually deletes its temporary files right away.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat33">Added an Incomplete download retention option in General Advanced settings below Download playlist.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat34">Enabled by default with a 7-day retention period that you can customize in minutes, days, or years.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat35">Turning the option off deletes temporary files immediately when a download is paused or fails.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat36">Expired temporary files are cleaned up automatically once every 24 hours when opening the app.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat37">Menu item selection now plays the full capsule expansion and color animation before the menu closes and opens the new page.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat38">Removed the touch halo effect on menu items for both normal taps and long presses.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat39">Slowed and smoothed the capsule animation so the full expansion is clearly visible to the user.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat40">Updated the Change Folder icon in the Status page menu.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat41">Replaced Edit icons across the app with the new edit icon.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat42">Changed the Reload Thumbnail icon in the Downloads item details.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat43">Replaced Copy icons across the app with the new copy icon.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat44">Updated Select All in the Downloads page to toggle between Select All and Deselect and exit selection mode like in Status.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat45">Fixed the Export and Import dialog colors in Downloads to match the Sort dialog.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat46">Fixed an alignment issue so cards stay centered when switching between WhatsApp tabs.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat47">Added a smooth size animation to the bottom action button when switching between refresh and folder selection.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat48">Fixed the Rate Limit value in Network settings so it updates immediately after pressing Confirm without needing to leave the page.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat49">Made the Command Template input field keep a capsule shape on a single line just like the Label field.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat50">Updated the paste icon in text fields to appear inside a compact circular button with balanced spacing.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat51">Added a checkmark icon to the Done button in the template editor with centered alignment and clean spacing.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat52">Matched the New Template title size to the Custom Command header size.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat53">Replaced the bottom Paste URL button in the New Download Task dialog with the circular paste button inside the URL field whenever a link is copied.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat54">Replaced all delete icons across the app with the new outlined delete icon.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat55">Converted the Downloads selection bar into a floating capsule with a red delete button that replaces the bottom taskbar smoothly.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat56">Fixed the Downloads selection capsule so media items scroll cleanly behind it without a solid background block.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat57">Updated the Status selection bar into a matching floating capsule that takes the place of the bottom taskbar.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat58">Aligned the Home queue selection capsule to match the exact size, position, and look of the bottom taskbar.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat59">Saved your Home card view choice (large or compact) so it stays remembered after switching tabs or restarting the app.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat60">Added an &quot;Unknown&quot; placeholder for the creator name on Home cards while link details are still loading.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat61">Enabled long-press selection on all Home cards and hid the three-dot menu on compact cards while selecting.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat62">Fixed the blue selection border on large Home cards so it fits tightly around the card without extra bottom spacing.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat63">Reordered the Saved status viewer buttons to Open first, followed by a circular Delete button and a circular Share button.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat64">Added long-press multi-selection to the Saved statuses tab with circular Share and Delete buttons in the floating capsule.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat65">Added a delete confirmation dialog for Saved statuses with an option to remove from the list only or delete files from storage.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat66">Moved the validation error message in Edit Display Name and Edit Username from a floating popup to a persistent message below the input field until the issue is fixed.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat67">Added an error indicator icon inside the Rate Limit input field that appears whenever an invalid input is entered.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat68">Updated the Edit Username error message to clearly show &quot;&#x27;Space&#x27; cannot be used here&quot; when a space is entered.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat69">Updated the Archive and Unarchive icons across the app so archived items clearly display an Unarchive icon instead of the Archive icon.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat70">Redesigned the media options bottom sheet container to match the modern Material 3 style used in the Profile menu.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat71">Increased the corner roundness of large download cards on the Home screen.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat72">Fixed an issue where tapping a completed download on the Home screen could fail to open the video player.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat73">Added &quot;New&quot; badges next to the newly introduced settings options.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat74">Added a &quot;No internet&quot; badge at the top of the Home screen when the device is offline.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat75">Shortened the saved status confirmation message to &quot;Status saved&quot;.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat76">Added an option under Download Type to show or hide Omicron alongside Quick Download in the share menu.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat77">Updated the Crop Profile Picture dialog to match the app&#x27;s standard dialog layout and header icon.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
+                    <span data-i18n="blog39Feat78">Fixed a startup crash when launching the app.</span>
+                </li>
+            </ul>
+
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white pt-4" data-i18n="blog39Subhead2">
+                Downloads &amp; Release Availability
+            </h2>
+            <p data-i18n="blog39Body1">
+                Omicron v0.4.8-beta is available now on GitHub Releases. Download the latest APK build for your device or explore the open-source repository.
+            </p>
+
+            <!-- Actions / Feedback Box -->
+            <div class="mt-10 p-6 md:p-8 bg-blue-50 dark:bg-gray-800/80 rounded-2xl border border-blue-100 dark:border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1" data-i18n="feedbackTitle39">Ready to test Omicron v0.4.8-beta?</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="feedbackDesc39">Download the APK release directly or explore the open-source repository on GitHub.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <a href="https://github.com/hamzabellouch/omicron/releases/tag/v0.4.8-beta" target="_blank" rel="noopener noreferrer" class="bg-adguard hover:bg-adguardDark text-white font-bold py-3 px-6 rounded-full transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow hover:-translate-y-0.5">
+                        <i class="fa-solid fa-download text-lg"></i>
+                        <span data-i18n="btnDownloadReleases">Download</span>
+                    </a>
+                    <a href="https://github.com/hamzabellouch/omicron" target="_blank" rel="noopener noreferrer" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-full transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow hover:-translate-y-0.5">
+                        <i class="fa-brands fa-github text-xl"></i>
+                        <span data-i18n="btnGithubBeta">View on GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <div class="gweb-footer-outer">
+<div class="gweb-footer__border-top"></div>
+  <footer class="gweb-footer" role="contentinfo">
+    
+      <div class="gweb-footer-wrapper-main">
+        
+          <div class="gweb-footer-social_links">
+            
+
+
+  <section class="glue-social">
+    <div class="glue-social__group glue-social--monochrome">
+      <h2 class="glue-social__title glue-social__title--inline caption">
+        Follow us
+      </h2>
+      <nav class="js-gt-follow-us-wrapper" aria-label="Social media links">
+        <ul class="glue-social__list" role="list">
+            
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://x.com/hamzabellouch0" aria-label="x" title="Follow us on x" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="x">
+                      <svg id="icon-x" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/x.svg#x"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.linkedin.com/in/hamzabellouch" aria-label="linkedin" title="Follow us on linkedin" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="linkedin">
+                      <svg id="icon-linkedin" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/linkedin.svg#linkedin"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://www.youtube.com/c/GoogleResearch" aria-label="youtube" title="Follow us on youtube" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="youtube">
+                      <svg id="icon-youtube" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/youtube.svg#youtube"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://github.com/hamzabellouch" aria-label="github" title="Follow us on github" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="github">
+                      <svg id="icon-github" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/github.svg#github"></use>
+                      </svg>
+                    </a>
+                  </li>
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://facebook.com/hamzabellouch0" aria-label="facebook" title="Follow us on facebook" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="facebook">
+                      <svg id="icon-facebook" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/facebook.svg#facebook"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://instagram.com/hamzabellouch0" aria-label="instagram" title="Follow us on instagram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="instagram">
+                      <svg id="icon-instagram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/instagram.svg#instagram"></use>
+                      </svg>
+                    </a>
+                  </li>
+
+                  <li class="glue-social__item">
+                    <a class="glue-social__link" href="https://t.me/hamzabellouch" aria-label="telegram" title="Follow us on telegram" target="_blank" rel="noopener" data-gtm-event="social" data-gt-method="telegram">
+                      <svg id="icon-telegram" role="presentation" aria-hidden="true" class="glue-icon glue-icon--social glue-icon--24px">
+                        <use href="/assets/icons/telegram.svg#telegram"></use>
+                      </svg>
+                    </a>
+                  </li>
+              
+            
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+
+          </div>
+        
+        <div class="gweb-footer-main_links">
+          
+
+
+  <div class="gweb-footer-main-links__wrapper">
+    <div class="gweb-footer-main-links__title-wrapper">
+      
+        <h2 class="headline">Explore our other initiatives</h2>
+      
+    </div>
+    <div class="gweb-footer-main-links__content-wrapper">
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Programs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Overview">
+      <div class="link__label">
+        
+          Overview
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Build">
+                    <div class="link__label">
+                      Build
+                    </div>
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Solutions">
+      <div class="link__label">
+        
+          Solutions
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Resources">
+      <div class="link__label">
+        
+          Resources
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Research</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Security research, vulnerability disclosures, and technical deep-dives to help make software safer.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Models">
+      <div class="link__label">
+        
+          Models
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Research">
+      <div class="link__label">
+        
+          Research
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Science">
+      <div class="link__label">
+        
+          Science
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Labs</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Experimental prototypes, early-stage AI tools, and upcoming projects in active development.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Experiments">
+      <div class="link__label">
+        
+          Experiments
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+              
+                <li>
+                  
+
+
+
+  
+  
+    <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Stay connected">
+      <div class="link__label">
+        
+          Stay connected
+        
+      </div>
+    </a>
+  
+
+
+                </li>
+              
+            
+          </ul>
+          
+        </div>
+      
+        <div class="gweb-footer-main-links__link-group align-auto">
+          <div class="gweb-footer-main-links__group-heading-wrapper">
+            
+              <h3 class="gweb-footer-main-links__group-title headline-6">Community &amp; Support</h3>
+            
+            
+              <div class="gweb-footer-main-links__group-description text-body">
+                <span>Help resources, partner collaborations, and direct support for our apps and developer tools.</span>
+              </div>
+            
+          </div>
+          <ul class="gweb-footer-main-links__group-links-wrapper" role="list">
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Help Center">
+                    <div class="link__label">
+                      Help Center
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="FAQ">
+                    <div class="link__label">
+                      FAQ
+                    </div>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="/" class="not-glue" data-gtm-event="select_content" data-event-content-type="internal" data-event-content-name="Guides">
+                    <div class="link__label">
+                      Guides
+                    </div>
+                  </a>
+                </li>
+              </ul>
+          
+        </div>
+      
+    </div>
+  </div>
+
+
+        </div>
+      </div>
+    
+    <div class="gweb-footer-wrapper-legal">
+      <div class="gweb-footer-google_links">
+        
+
+
+  <div class="gweb-footer-google-links__wrapper">
+    <div class="gweb-footer-google-links__title-wrapper">
+      <a class="gweb-footer-google-links__brand" aria-label="Hamza Bellouch" title="Hamza Bellouch" href="/" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Hamza Bellouch" style="font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; color: var(--glue-grey-700);">
+        Hamza Bellouch
+      </a>
+    </div>
+    <div class="gweb-footer-google-links__content-wrapper">
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="About" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="About">
+            <span>About</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+            <span>Privacy Policy</span>
+          </a>
+        </div>
+      
+        <div class="gweb-footer-google-links__link">
+          <a class="not-glue" href="/" aria-label="Terms" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Terms">
+            <span>Terms</span>
+          </a>
+        </div>
+      
+      
+      <div class="gweb-footer-google-links__link">
+        <span class="not-glue" style="font-weight:450;white-space:nowrap;">All Rights Reserved © 2026</span>
+      </div>
+    </div>
+  </div>
+
+
+      </div>
+    </div>
+  </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/translations.js?v=9"></script>
+    <script src="/assets/js/main.js?v=16"></script>
+</body>
+</html>
