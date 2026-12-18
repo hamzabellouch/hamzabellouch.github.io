@@ -1,6 +1,6 @@
 # GitHub.io
 
-<h3 align="center">New. Fast. Modern website.</h3>
+<h3 align="center">New. Fast & Modern website.</h3>
 
 <p align="center">
 Welcome to my personal GitHub.io platform!
