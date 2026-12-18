@@ -1,0 +1,81 @@
+name: Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'sitemap.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate sitemap.xml
+        run: |
+          python3 - <<'EOF'
+          import os
+          import subprocess
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          BASE_URL = "https://hamzabellouch.github.io"
+          root = Path(".")
+
+          pages = []
+          for path in sorted(root.rglob("index.html")):
+              rel = path.as_posix()
+              if rel.startswith(".git/") or rel.startswith(".github/"):
+                  continue
+              if rel == "index.html":
+                  url = f"{BASE_URL}/"
+                  priority = "1.0"
+              else:
+                  folder = rel[:-len("index.html")]
+                  url = f"{BASE_URL}/{folder}"
+                  priority = "0.8" if folder.count("/") == 1 else "0.6"
+
+              lastmod = subprocess.check_output(
+                  ["git", "log", "-1", "--format=%cs", "--", rel],
+                  text=True,
+              ).strip()
+
+              pages.append((url, lastmod, priority))
+
+          urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+          for url, lastmod, priority in pages:
+              url_el = ET.SubElement(urlset, "url")
+              ET.SubElement(url_el, "loc").text = url
+              if lastmod:
+                  ET.SubElement(url_el, "lastmod").text = lastmod
+              ET.SubElement(url_el, "priority").text = priority
+
+          ET.indent(urlset, space="  ")
+          tree = ET.ElementTree(urlset)
+          tree.write("sitemap.xml", encoding="utf-8", xml_declaration=True)
+          with open("sitemap.xml", "a", encoding="utf-8") as f:
+              f.write("\n")
+
+          print(f"Generated sitemap.xml with {len(pages)} URLs")
+          EOF
+
+      - name: Commit and push sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(seo): update sitemap.xml [skip ci]"
+            git push
+          else
+            echo "No sitemap changes detected."
+          fi
