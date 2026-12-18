@@ -66,6 +66,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://hamzabellouch.github.io/news/apex/apex-version-0.2.0-beta/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://hamzabellouch.github.io/news/arut/arut-version-0.0.1-beta/</loc>
     <lastmod>2026-12-06</lastmod>
     <priority>0.6</priority>
@@ -118,6 +123,11 @@
   <url>
     <loc>https://hamzabellouch.github.io/news/links/links-version-0.0.6-beta/</loc>
     <lastmod>2026-12-06</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/news/links/links-version-0.1.0-beta/</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
