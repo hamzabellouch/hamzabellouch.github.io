@@ -2987,7 +2987,6 @@ html.why-android-page .page-header__buttons .glue-button, html.why-android-page 
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
-  transform: none !important;
 }
 
 @media (max-width: 1023px) {
@@ -3034,7 +3033,7 @@ html.why-android-page .page-header__buttons .glue-button, html.why-android-page 
 }
 
 .android-ai-wrapper .page-promo-container-wrapper.glue-card .glue-media picture,
-.android-ai-wrapper .page-promo-container-wrapper.glue-card .glue-media img {
+.android-ai-wrapper .page-promo-container-wrapper.glue-card .glue-media img:not(.phone-cover-img) {
   width: 100%;
   height: 100%;
   object-fit: cover;

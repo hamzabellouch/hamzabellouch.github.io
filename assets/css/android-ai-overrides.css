@@ -81,41 +81,144 @@
   margin-top: 0;
 }
 
-.glue-carousel__viewport {
-  width: 100%;
+.android-ai-wrapper .glue-carousel {
+  position: relative;
   overflow: visible;
 }
 
-.glue-carousel__list {
-  display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+.android-ai-wrapper .glue-carousel__viewport {
   width: 100%;
-  transform: none !important;
+  overflow: hidden;
+}
+
+.android-ai-wrapper .glue-carousel__list {
+  --carousel-visible: 3;
+  --carousel-gap: 24px;
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: var(--carousel-gap);
+  width: 100%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 @media (max-width: 1023px) {
-  .glue-carousel__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .android-ai-wrapper .glue-carousel__list {
+    --carousel-visible: 2;
   }
 }
 
 @media (max-width: 639px) {
-  .glue-carousel__list {
-    grid-template-columns: 1fr;
+  .android-ai-wrapper .glue-carousel__list {
+    --carousel-visible: 1;
   }
 }
 
-.glue-carousel__item {
-  width: 100% !important;
+.android-ai-wrapper .glue-carousel__item {
+  flex: 0 0 calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)) !important;
+  width: calc((100% - (var(--carousel-visible) - 1) * var(--carousel-gap)) / var(--carousel-visible)) !important;
   min-width: 0;
   margin: 0 !important;
   padding: 0 !important;
 }
 
-.glue-carousel__button--prev,
-.glue-carousel__button--next {
-  display: none !important;
+.android-ai-wrapper .glue-carousel__button--prev,
+.android-ai-wrapper .glue-carousel__button--next {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  max-height: 48px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid rgba(32, 33, 36, 0.14);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #202124;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 1;
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dark .android-ai-wrapper .glue-carousel__button--prev,
+.dark .android-ai-wrapper .glue-carousel__button--next {
+  background-color: rgba(31, 41, 55, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f9fafb;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.android-ai-wrapper .glue-carousel__button--prev {
+  inset-inline-start: -24px;
+}
+
+.android-ai-wrapper .glue-carousel__button--next {
+  inset-inline-end: -24px;
+}
+
+@media (max-width: 1023px) {
+  .android-ai-wrapper .glue-carousel__button--prev,
+  .android-ai-wrapper .glue-carousel__button--next {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    max-height: 42px;
+  }
+
+  .android-ai-wrapper .glue-carousel__button--prev {
+    inset-inline-start: 10px;
+  }
+
+  .android-ai-wrapper .glue-carousel__button--next {
+    inset-inline-end: 10px;
+  }
+}
+
+.android-ai-wrapper .glue-carousel__button--prev:hover:not(.glue-is-inactive),
+.android-ai-wrapper .glue-carousel__button--next:hover:not(.glue-is-inactive) {
+  background-color: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dark .android-ai-wrapper .glue-carousel__button--prev:hover:not(.glue-is-inactive),
+.dark .android-ai-wrapper .glue-carousel__button--next:hover:not(.glue-is-inactive) {
+  background-color: #374151;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.android-ai-wrapper .glue-carousel__button--prev:active:not(.glue-is-inactive),
+.android-ai-wrapper .glue-carousel__button--next:active:not(.glue-is-inactive) {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.android-ai-wrapper .glue-carousel__button--prev.glue-is-inactive,
+.android-ai-wrapper .glue-carousel__button--next.glue-is-inactive {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.92);
+}
+
+.android-ai-wrapper .glue-carousel__button--prev .glue-icon,
+.android-ai-wrapper .glue-carousel__button--next .glue-icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.android-ai-wrapper .glue-carousel__button--prev:focus-visible,
+.android-ai-wrapper .glue-carousel__button--next:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), 0 4px 14px rgba(0, 0, 0, 0.14);
 }
 
 .page-promo-container-wrapper.glue-card {
@@ -129,6 +232,10 @@
 
 .dark .page-promo-container-wrapper.glue-card {
   background-color: #1f2937;
+}
+
+.dark .page-promo-container-wrapper.glue-card .glue-headline {
+  color: #f9fafb;
 }
 
 .page-promo-container-wrapper.glue-card .glue-media {
@@ -202,6 +309,13 @@
     radial-gradient(circle at 24% 76%, rgba(16, 185, 129, 0.32), transparent 58%);
 }
 
+.phone-cover-glow--gallery {
+  background:
+    radial-gradient(circle at 30% 38%, rgba(59, 130, 246, 0.54), transparent 58%),
+    radial-gradient(circle at 74% 34%, rgba(99, 102, 241, 0.44), transparent 58%),
+    radial-gradient(circle at 62% 76%, rgba(245, 158, 11, 0.34), transparent 60%);
+}
+
 .phone-cover-frame {
   position: relative;
   z-index: 1;
@@ -252,11 +366,27 @@
   background: #0c1319;
 }
 
-.phone-cover-img {
-  display: block;
+.phone-cover-img,
+.android-ai-wrapper .page-promo-container-wrapper.glue-card .glue-media img.phone-cover-img {
   width: 100%;
   height: auto !important;
   object-fit: initial !important;
+}
+
+.android-ai-wrapper .phone-cover-img.block {
+  display: block !important;
+}
+
+.android-ai-wrapper .phone-cover-img.hidden {
+  display: none !important;
+}
+
+.dark .android-ai-wrapper .phone-cover-img.dark\:hidden {
+  display: none !important;
+}
+
+.dark .android-ai-wrapper .phone-cover-img.dark\:block {
+  display: block !important;
 }
 
 .page-promo-container-wrapper.glue-card .glue-content-well {

@@ -34,8 +34,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="/assets/css/style.css?v=15">
-    <link rel="stylesheet" href="/assets/css/android-ai.css?v=2">
-    <link rel="stylesheet" href="/assets/css/android-ai-overrides.css?v=14">
+    <link rel="stylesheet" href="/assets/css/android-ai.css?v=4">
+    <link rel="stylesheet" href="/assets/css/android-ai-overrides.css?v=18">
     
     <script>
         tailwind.config = {
@@ -357,8 +357,6 @@
         <path d="M8 5V19L19 12L8 5Z"></path>
       </symbol>
 </svg>
-          </div>
-        </div>
         <section class="glue-carousel-list-container glue-carousel-list glue-page" data-section-header="ai on android" data-module-name="carousel" data-cy="carousel-list-container" data-bsp-module-name="Carousel List Container" data-cta-alignment="center">
           <div class="glue-carousel-list-container--inner-wrapper bsp-spacer-0-bottom" id="ai-on-android">
             <div class="glue-grid__col glue-grid__col--span-10 glue-grid__col--span-12-md glue-text-center" style="margin-bottom: 128px;">
@@ -494,6 +492,39 @@
                         </div>
                       </div>
                     </div>
+                    <div class="glue-page page-promo-container bsp-spacer-5-top bsp-spacer-5-bottom glue-carousel__item" data-in-list="true" data-bsp-carousel-slide-index="4">
+                      <div class="group page-promo-container-wrapper glue-card image-media-full-bleed image-alignment-right mobile-aspect-ratio-1x1 tablet-aspect-ratio-1x1 aspect-ratio-1x1 image-mobile-bottom" style="" data-section-header="gallery" data-card-fill="grey-50" data-content-alignment="center" data-cy="promo" id="fast-private-photo-video-gallery">
+                        <div class="glue-media">
+                          <div data-cy="promo-img" class="phone-cover-stage">
+                            <div class="phone-cover-glow phone-cover-glow--gallery" aria-hidden="true"></div>
+                            <div class="phone-cover-frame">
+                              <div class="phone-cover-screen">
+                                <img class="phone-cover-img block dark:hidden" alt="Gallery Android app interface showing media grid, videos, and albums." src="/assets/android-ai/gallery-screen-light.jpg" width="500" height="1024" loading="lazy">
+                                <img class="phone-cover-img hidden dark:block" alt="Gallery Android app interface showing media grid, videos, and albums." src="/assets/android-ai/gallery-screen.jpg" width="501" height="1024" loading="lazy">
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="glue-content-well">
+                          <div class="glue-content">
+                            <div class="glue-eyebrow-wrapper glue-spacer-2-bottom">
+                              <div class="glue-eyebrow" data-cy="promo-category">
+                              <span>Gallery</span>
+                              </div>
+                            </div>
+                            <h3 class="glue-headline glue-font-weight-bold" data-cy="promo-title"><b>Fast, private photo and video gallery.</b></h3>
+                            <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
+                              <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="download now" href="https://github.com/hamzabellouch/gallery" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Download now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/gallery&quot;}}" data-cy="button">
+                                <span>Download now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                  <use xlink:href="#arrow-forward"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div class="video-modals"></div>
                 </div>
@@ -509,25 +540,112 @@
 (function() {
   var carousel = document.querySelector('.android-ai-wrapper .glue-carousel');
   if (carousel) {
+    var viewport = carousel.querySelector('.glue-carousel__viewport');
     var list = carousel.querySelector('.glue-carousel__list');
     var prevBtn = carousel.querySelector('.glue-carousel__button--prev');
     var nextBtn = carousel.querySelector('.glue-carousel__button--next');
     var items = carousel.querySelectorAll('.glue-carousel__item');
     var idx = 0;
+
     if (list && items.length) {
-      list.style.display = 'flex';
-      list.style.transition = 'transform 0.4s ease';
+      function getVisibleCount() {
+        return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1;
+      }
+
+      function getIsRtl() {
+        return document.documentElement.dir === 'rtl' || window.getComputedStyle(carousel).direction === 'rtl';
+      }
+
+      function updateButtons(maxIdx) {
+        if (prevBtn) {
+          var prevInactive = idx <= 0;
+          prevBtn.classList.toggle('glue-is-inactive', prevInactive);
+          prevBtn.disabled = prevInactive;
+          prevBtn.setAttribute('aria-disabled', String(prevInactive));
+        }
+        if (nextBtn) {
+          var nextInactive = idx >= maxIdx;
+          nextBtn.classList.toggle('glue-is-inactive', nextInactive);
+          nextBtn.disabled = nextInactive;
+          nextBtn.setAttribute('aria-disabled', String(nextInactive));
+        }
+      }
+
       function updateCarousel() {
-        var cardW = items[0].getBoundingClientRect().width || 360;
-        var gap = 24;
-        var maxIdx = Math.max(0, items.length - (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 600 ? 2 : 1));
+        var visible = getVisibleCount();
+        var maxIdx = Math.max(0, items.length - visible);
         if (idx > maxIdx) idx = maxIdx;
         if (idx < 0) idx = 0;
-        list.style.transform = 'translateX(-' + (idx * (cardW + gap)) + 'px)';
+
+        var styles = window.getComputedStyle(list);
+        var gap = parseFloat(styles.columnGap || styles.gap) || 24;
+        var cardW = items[0].getBoundingClientRect().width || 360;
+        var offset = idx * (cardW + gap);
+        var sign = getIsRtl() ? 1 : -1;
+
+        list.style.transform = 'translate3d(' + (sign * offset) + 'px, 0, 0)';
+        updateButtons(maxIdx);
       }
-      if (prevBtn) prevBtn.addEventListener('click', function() { idx = Math.max(0, idx - 1); updateCarousel(); });
-      if (nextBtn) nextBtn.addEventListener('click', function() { idx++; updateCarousel(); });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function() {
+          idx = Math.max(0, idx - 1);
+          updateCarousel();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+          var maxIdx = Math.max(0, items.length - getVisibleCount());
+          idx = Math.min(maxIdx, idx + 1);
+          updateCarousel();
+        });
+      }
+
+      carousel.addEventListener('keydown', function(e) {
+        var isRtl = getIsRtl();
+        if (e.key === 'ArrowRight') {
+          idx += isRtl ? -1 : 1;
+          updateCarousel();
+        } else if (e.key === 'ArrowLeft') {
+          idx += isRtl ? 1 : -1;
+          updateCarousel();
+        }
+      });
+
+      if (viewport) {
+        var startX = 0;
+        var startY = 0;
+        var isTracking = false;
+
+        viewport.addEventListener('touchstart', function(e) {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          isTracking = true;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', function(e) {
+          if (!isTracking || !e.changedTouches.length) return;
+          isTracking = false;
+          var dx = e.changedTouches[0].clientX - startX;
+          var dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            var isRtl = getIsRtl();
+            var moveNext = isRtl ? dx > 0 : dx < 0;
+            idx += moveNext ? 1 : -1;
+            updateCarousel();
+          }
+        }, { passive: true });
+      }
+
       window.addEventListener('resize', updateCarousel);
+
+      if (window.MutationObserver) {
+        var dirObserver = new MutationObserver(updateCarousel);
+        dirObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+      }
+
+      updateCarousel();
     }
   }
   var pauseBtn = document.querySelector('.android-ai-wrapper .voyager-signup__pause');
