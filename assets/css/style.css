@@ -635,10 +635,18 @@ nav:has(#siteMaintenanceBanner) {
     box-sizing: content-box;
 }
 
-/* Blue ring when there IS a story */
+/* Match vertical top clearance (6px) on the start/left side of the avatar while the ring is hidden */
+a:has(> #storyRingWrapper) {
+    padding-inline-start: 6px;
+    padding-inline-end: 1rem;
+}
+
+/* Blue ring when there IS a story (temporarily hidden, not deleted) */
 .story-ring.has-story {
-    border: 2.8px solid #2563eb;
-    padding: 2px;
+    /* border: 2.8px solid #2563eb; */
+    /* padding: 2px; */
+    border: none;
+    padding: 0;
 }
 
 /* No ring when there is no story */
@@ -654,7 +662,7 @@ nav:has(#siteMaintenanceBanner) {
 }
 
 .dark .story-ring.has-story {
-    border-color: #3b82f6;
+    /* border-color: #3b82f6; */
 }
 
 /* ==========================================================================
