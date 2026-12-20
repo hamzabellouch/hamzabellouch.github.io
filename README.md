@@ -20,7 +20,7 @@ This website acts as a centralized directory designed to display and track my la
 > **Privacy Notice:** Please do not enter or submit any personal, confidential, or sensitive information into any input fields on this website. We assume no responsibility or liability for any personal data provided by users.
 
 
-### <a name="Copyright©2026"></a> Copyright © 2026
+### <a name="Copyright©2027"></a> Copyright © 2027
 
 Thank you for engaging with us. For inquiries or collaboration, please contact:  
 hamzabellouchcontact@gmail.com

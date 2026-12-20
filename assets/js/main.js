@@ -1157,8 +1157,43 @@ function initActiveNavHighlight() {
     }
 }
 
+// 13b. Mobile Floating Bottom Navigation Capsule (text-only)
+function initMobileBottomNav() {
+    if (document.getElementById('mobileBottomNav')) return;
+
+    const items = [
+        { href: '/projects/', i18n: 'navProducts', label: 'Projects' },
+        { href: '/labs/', i18n: 'navLabs', label: 'Labs' },
+        { href: '/news/', i18n: 'navBlog', label: 'News' },
+        { href: '/research/', i18n: 'navResearch', label: 'Research' },
+        { href: '/articles/', i18n: 'navArticles', label: 'Articles' }
+    ];
+
+    const nav = document.createElement('nav');
+    nav.id = 'mobileBottomNav';
+    nav.className = 'mobile-bottom-nav';
+    nav.setAttribute('aria-label', 'Mobile navigation');
+
+    const path = window.location.pathname;
+    items.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'mobile-bottom-nav-link';
+        a.setAttribute('data-i18n', item.i18n);
+        a.textContent = item.label;
+        if (path && path !== '/' && path.startsWith(item.href)) {
+            a.classList.add('is-active');
+            a.setAttribute('aria-current', 'page');
+        }
+        nav.appendChild(a);
+    });
+
+    document.body.appendChild(nav);
+}
+
 // 14. Initialize on DOM Load
 document.addEventListener('DOMContentLoaded', () => {
+    initMobileBottomNav();
     initActiveNavHighlight();
     initMaintenanceBanner();
     initBlogShareAndStats();
