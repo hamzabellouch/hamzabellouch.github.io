@@ -907,8 +907,14 @@ a:has(> #storyRingWrapper) {
 }
 
 /* ==========================================================================
-   Mobile Floating Bottom Navigation Capsule (Text Only)
+   Mobile Fixed Bottom Navigation Capsule (Matches Top Header Capsules)
    ========================================================================== */
+
+/* Hide top mobile hamburger menu button & dropdown (replaced by bottom capsule) */
+#mobileMenuBtn,
+#mobileMenu {
+    display: none !important;
+}
 
 .mobile-bottom-nav {
     display: none;
@@ -916,7 +922,7 @@ a:has(> #storyRingWrapper) {
 
 @media (max-width: 767px) {
     body {
-        padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
     }
 
     .new-ui-notice {
@@ -925,51 +931,49 @@ a:has(> #storyRingWrapper) {
 
     .mobile-bottom-nav {
         position: fixed;
-        left: 50%;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        transform: translateX(-50%);
-        z-index: 45;
-        display: inline-flex;
+        left: 16px;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+        display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: space-between;
         gap: 2px;
-        max-width: calc(100vw - 20px);
-        padding: 5px;
+        box-sizing: border-box;
+        height: 46px;
+        padding: 6px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(229, 231, 235, 0.9);
-        box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        overflow-x: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    .mobile-bottom-nav::-webkit-scrollbar {
-        display: none;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(229, 231, 235, 0.8);
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        overflow: hidden;
+        transform: none;
     }
 
     .dark .mobile-bottom-nav {
-        background: rgba(17, 24, 39, 0.88);
-        border-color: rgba(55, 65, 81, 0.85);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+        background: rgba(17, 24, 39, 0.8);
+        border-color: rgba(55, 65, 81, 0.8);
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
     }
 
     .mobile-bottom-nav-link {
-        display: inline-flex;
+        flex: 1 1 auto;
+        display: flex;
         align-items: center;
         justify-content: center;
-        padding: 8px 11px;
+        height: 100%;
+        padding: 0 8px;
         border-radius: 9999px;
-        font-size: 12.5px;
+        font-size: 0.875rem;
         font-weight: 600;
         line-height: 1;
         color: #4b5563;
         text-decoration: none;
         white-space: nowrap;
-        flex-shrink: 0;
-        transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        text-align: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .dark .mobile-bottom-nav-link {
@@ -977,39 +981,42 @@ a:has(> #storyRingWrapper) {
     }
 
     .mobile-bottom-nav-link:hover {
-        background-color: rgba(243, 244, 246, 0.85);
+        background-color: rgba(243, 244, 246, 0.8);
         color: #2563eb;
     }
 
     .dark .mobile-bottom-nav-link:hover {
-        background-color: rgba(31, 41, 55, 0.85);
+        background-color: rgba(31, 41, 55, 0.8);
         color: #60a5fa;
     }
 
-    .mobile-bottom-nav-link:active {
-        transform: scale(0.95);
-    }
-
     .mobile-bottom-nav-link.is-active {
-        background-color: rgba(37, 99, 235, 0.12);
+        background-color: rgba(37, 99, 235, 0.1);
         color: #2563eb;
         font-weight: 700;
     }
 
     .dark .mobile-bottom-nav-link.is-active {
-        background-color: rgba(59, 130, 246, 0.2);
+        background-color: rgba(96, 165, 250, 0.15);
         color: #60a5fa;
     }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 400px) {
     .mobile-bottom-nav {
-        padding: 4px;
-        gap: 1px;
+        left: 12px;
+        right: 12px;
     }
 
     .mobile-bottom-nav-link {
-        padding: 8px 8.5px;
-        font-size: 11.5px;
+        padding: 0 6px;
+        font-size: 0.8125rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .mobile-bottom-nav-link {
+        padding: 0 4px;
+        font-size: 0.72rem;
     }
 }
