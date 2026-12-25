@@ -92,7 +92,8 @@
 }
 
 .android-ai-wrapper .glue-carousel__list {
-  --carousel-visible: 3;
+  --carousel-visible: 4;
+  align-items: stretch;
   --carousel-gap: 24px;
   display: flex !important;
   flex-wrap: nowrap;
@@ -112,6 +113,18 @@
   .android-ai-wrapper .glue-carousel__list {
     --carousel-visible: 1;
   }
+}
+
+.android-ai-wrapper .glue-carousel__item.page-promo-container[data-in-list] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  align-self: stretch;
+}
+
+.android-ai-wrapper .glue-carousel__item.page-promo-container[data-in-list] > .page-promo-container-wrapper {
+  height: auto;
+  align-self: stretch;
 }
 
 .android-ai-wrapper .glue-carousel__item {
@@ -400,7 +413,7 @@
 .page-promo-container-wrapper.glue-card .glue-content {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1;
 }
 
 .page-promo-container-wrapper.glue-card .glue-cta {
@@ -454,4 +467,22 @@ stacked-alpha-video,
 
 .glue-carousel-list-container .voyager-signup__description p {
   font-family: 'Google Sans Text DevSite', sans-serif !important;
+}
+
+.page-promo-container-wrapper .glue-content [data-cy="promo-category"] {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.page-promo-container-wrapper .glue-content .glue-headline[data-cy="promo-title"] {
+  font-weight: 400;
+  font-size: .875rem;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.page-promo-container-wrapper .glue-content .cta-container:has(> a[data-link-text="try now"]) {
+  display: block;
+  width: 100%;
+  text-align: right;
 }

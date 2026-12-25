@@ -1020,3 +1020,17 @@ a:has(> #storyRingWrapper) {
         font-size: 0.72rem;
     }
 }
+
+#get-support {
+    -webkit-text-fill-color: currentColor;
+    -webkit-text-stroke-color: currentColor;
+}
+
+html.dark .voyager-signup__title.glue-headline,
+html.dark #get-support {
+    color: #f9fafb !important;
+}
+
+html .gweb-footer .glue-social__link .glue-icon--social {
+    fill: currentColor;
+}
