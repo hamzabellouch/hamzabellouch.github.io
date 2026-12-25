@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -27,32 +27,32 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/labs/updates/extensions/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamzabellouch.github.io/labs/updates/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamzabellouch.github.io/labs/updates/other/</loc>
-    <lastmod>2026-12-20</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://hamzabellouch.github.io/labs/updates/scripts/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/labs/updates/fable-5/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/labs/updates/google-ai-studio/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/labs/updates/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/labs/updates/other/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/labs/updates/scripts/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/support/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
