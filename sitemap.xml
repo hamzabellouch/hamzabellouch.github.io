@@ -97,7 +97,7 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/news/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -223,6 +223,11 @@
   <url>
     <loc>https://hamzabellouch.github.io/news/omicron/omicron-version-0.5.0-beta/</loc>
     <lastmod>2026-12-20</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/news/omicron/omicron-version-0.5.1-beta/</loc>
+    <lastmod>2026-12-25</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
