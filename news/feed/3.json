@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "October 18, 2026",
+      "dateKey": "blogDateOct18",
+      "key": "blog21",
+      "url": "/news/omicron/omicron-version-0.4.2-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.2-beta",
+      "meta": "October 18, 2026 Â· Omicron",
+      "title": "Omicron v0.4.2-beta",
+      "desc": "Announcing Omicron v0.4.2-beta! Full SD Card integration for WhatsApp status saving via Storage Access Framework, a revamped Profile screen with a Report Problem icon, updated Sponsors screen, and a sweeping capsule UI overhaul unifying 20dp rounded corners and flat button styling across the entire app.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 17, 2026",
+      "dateKey": "blogDateOct17",
+      "key": "blog20",
+      "url": "/news/site-ex/site-ex-version-1.0.0/",
+      "image": "/assets/Image/Site Ex.jpg",
+      "alt": "Site Ex version 1.0.0",
+      "meta": "October 17, 2026 Â· Site Ex",
+      "title": "Site Ex version 1.0.0",
+      "desc": "Announcing Site Ex v1.0.0! A modern browser extension engineered to extract live web pages, crawl linked pages, or isolate elements (HTML, CSS, JS) into clean, standalone offline ZIP packages with complete resource bundling.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 17, 2026",
+      "dateKey": "blogDateOct17",
+      "key": "blog19",
+      "url": "/news/zero/zero-version-0.0.1/",
+      "image": "/assets/Image/Zero.jpg",
+      "alt": "Zero version 0.0.1",
+      "meta": "October 17, 2026 Â· Zero",
+      "title": "Zero version 0.0.1",
+      "desc": "Announcing Zero v0.0.1! A modern, ultra-lightweight, cross-platform portable standalone uninstaller, deep residual cleaner, and real-time process manager built with C++17, native Win32, and Qt6 with zero bloat and 100% offline privacy.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 16, 2026",
+      "dateKey": "blogDateOct16",
+      "key": "blog18",
+      "url": "/news/agent-skills/agent-skills-version-2.2.0/",
+      "image": "/assets/Image/Agent-Skills.jpg",
+      "alt": "Agent Skills Version 2.2.0",
+      "meta": "October 16, 2026 Â· Agent Skills",
+      "title": "Agent Skills v2.2.0",
+      "desc": "Announcing Agent Skills v2.2.0! Surpassing 850+ production skills with 84 new additions: the complete OpenAI Codex Security suite (15 audit skills), Math Library (28 skills + math-master router), Physics Library (41 skills + physics-master router), runnable Python simulation tools, and standardized metadata.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 16, 2026",
+      "dateKey": "blogDateOct16",
+      "key": "blog17",
+      "url": "/news/links/links-version-0.0.6-beta/",
+      "image": "/assets/Image/Links.jpg",
+      "alt": "Links version 0.0.6-beta",
+      "meta": "October 16, 2026 Â· Links",
+      "title": "Links v0.0.6-beta",
+      "desc": "Announcing Links v0.0.6-beta! Featuring a brand-new logo, multi-format QR export (PNG, JPG, WebP, PDF), dedicated customization panels, full offline Noto Sans Arabic typography across all styles, and key Look & Feel dark theme fixes.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 16, 2026",
+      "dateKey": "blogDateOct16",
+      "key": "blog16",
+      "url": "/news/apex/apex-version-0.1.1-beta/",
+      "image": "/assets/Image/Apex.jpg",
+      "alt": "Apex version 0.1.1-beta",
+      "meta": "October 16, 2026 Â· Apex",
+      "title": "Apex v0.1.1-beta",
+      "desc": "Announcing Apex v0.1.1-beta! Dedicated Dark Theme page with pure AMOLED black support, overhauled App Details with circular quick action buttons, robust language switching architecture with dynamic JSON translations, 3-step onboarding, and essential system app protection.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

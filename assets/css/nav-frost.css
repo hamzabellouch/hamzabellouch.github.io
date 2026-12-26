@@ -1,0 +1,56 @@
+.nav-frost { --glue-grey-0: #fff; }
+.dark .nav-frost { --glue-grey-0: #111827; }
+
+.nav-frost {
+  height: 80px;
+  left: 0px;
+  pointer-events: none;
+  position: absolute;
+  right: 0px;
+  top: 0px;
+  z-index: -1;
+}
+
+.nav-frost::after {
+  --surface: var(--glue-grey-0);
+  background: linear-gradient(to bottom,color-mix(in srgb,var(--surface) 100%,transparent) 0,color-mix(in srgb,var(--surface) 85%,transparent) 20%,color-mix(in srgb,var(--surface) 55%,transparent) 45%,color-mix(in srgb,var(--surface) 30%,transparent) 70%,transparent 100%);
+  content: "";
+  filter: blur(12px);
+  inset: -20px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.nav-frost > span {
+  backdrop-filter: blur(var(--header-bar-blur));
+  background: none;
+  inset: 0px;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  position: absolute;
+}
+
+.nav-frost > span:nth-child(1) {
+  --header-bar-blur: 4px;
+  mask-image: linear-gradient(transparent 0px, transparent 40%, rgb(0, 0, 0) 60%, rgb(0, 0, 0) 80%, transparent);
+}
+
+.nav-frost > span:nth-child(2) {
+  --header-bar-blur: 6px;
+  mask-image: linear-gradient(transparent 0px, transparent 20%, rgb(0, 0, 0) 40%, rgb(0, 0, 0) 60%, transparent 80%, transparent);
+}
+
+.nav-frost > span:nth-child(3) {
+  --header-bar-blur: 10px;
+  mask-image: linear-gradient(transparent 0px, rgb(0, 0, 0) 20%, rgb(0, 0, 0) 40%, transparent 60%, transparent);
+}
+
+.nav-frost > span:nth-child(4) {
+  --header-bar-blur: 18px;
+  mask-image: linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 20%, transparent 40%, transparent);
+}
+
+.nav-frost > span:nth-child(5) {
+  --header-bar-blur: 34px;
+  mask-image: linear-gradient(rgb(0, 0, 0) 0px, transparent 20%, transparent);
+}

@@ -55,6 +55,7 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
+    <link rel="stylesheet" href="/assets/css/nav-frost.css">
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -148,6 +149,9 @@
                 <span data-i18n="navSupport">Support</span>
             </a>
         </div>
+        <div class="nav-frost" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
     </nav>
     <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
     <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
@@ -181,10 +185,6 @@
 
         <!-- Privacy Header -->
         <div class="space-y-4 mb-10 pb-8 border-b border-gray-200 dark:border-gray-800">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-gray-800 text-adguard text-xs font-semibold">
-                <i class="fa-solid fa-shield-halved text-sm"></i>
-                <span data-i18n="privBadge">Official Policy & Security Terms</span>
-            </div>
             <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="privTitle">
                 Privacy Policy
             </h1>
@@ -764,7 +764,7 @@
         </div>
       
         <div class="gweb-footer-google-links__link">
-          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+          <a class="not-glue" href="/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy">
             <span>Privacy Policy</span>
           </a>
         </div>

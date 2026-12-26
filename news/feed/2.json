@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "November 09, 2026",
+      "dateKey": "blogDateNov09",
+      "key": "blog38",
+      "url": "/news/zero/zero-version-0.0.2-beta/",
+      "image": "/assets/Image/Zero.jpg",
+      "alt": "Zero v0.0.2-beta",
+      "meta": "November 09, 2026 · Zero",
+      "title": "Zero v0.0.2-beta",
+      "desc": "Announcing Zero v0.0.2-beta! GitHub Releases auto-updater with live progress bar, Midnight Navy dark mode across all windows and menus, GDI+ anti-aliased capsule buttons, WindowsApps leftover cleaner, C++20 upgrade, dual-toolchain MSVC & GCC builds, cross-platform fixes, and a built-in HTML/CSV report generator.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "November 08, 2026",
+      "dateKey": "blogDateNov08",
+      "key": "blog25",
+      "url": "/news/omicron/omicron-version-0.4.6-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.6-beta",
+      "meta": "November 08, 2026 · Omicron",
+      "title": "Omicron v0.4.6-beta",
+      "desc": "Announcing Omicron v0.4.6-beta! Playlist grouping for images and videos with IMAGES & VIDEOS badges, interactive Status page viewer with swipe pager and seek bar, quick-clear buttons across all input fields, smart download directory management, Material 3 New Task modal, IME keyboard fixes, unified Cancel capsule style, Dynamic Color theme codes, and four new Troubleshooting developer cards.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 28, 2026",
+      "dateKey": "blogDateOct28",
+      "key": "blog27",
+      "url": "/news/omicron/omicron-version-0.4.5-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.5-beta",
+      "meta": "October 28, 2026 · Omicron",
+      "title": "Omicron v0.4.5-beta",
+      "desc": "Announcing Omicron v0.4.5-beta! Smarter 40% swipe threshold preventing accidental archives, dedicated two-step YouTube playlist download flow with per-video format customization, automatic original image quality preservation, floating Status refresh button, collapsing Status title, scroll-to-top Downloads button, and unified capsule changelog viewer with GitHub release link.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 24, 2026",
+      "dateKey": "blogDateOct24",
+      "key": "blog26",
+      "url": "/news/omicron/omicron-version-0.4.4-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.4-beta",
+      "meta": "October 24, 2026 · Omicron",
+      "title": "Omicron v0.4.4-beta",
+      "desc": "Announcing Omicron v0.4.4-beta! Long-press tab renaming for all WhatsApp tabs, Dynamic Color theme sharing via text codes with live preview and clipboard detection, new Sky Blue default theme, platform-aware spinning loader icons, modernized Cancel button, and an interactive Downloads count badge with Material 3 animations and persistent state.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 19, 2026",
+      "dateKey": "blogDateOct19",
+      "key": "blog22",
+      "url": "/news/omicron/omicron-version-0.4.3-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.3-beta",
+      "meta": "October 19, 2026 Â· Omicron",
+      "title": "Omicron v0.4.3-beta",
+      "desc": "Announcing Omicron v0.4.3-beta! On-demand engine architecture removing all bundled binaries, multi-tier thumbnail recovery, direct SD Card staging for active downloads, Instagram GraphQL carousel support, Reset Settings with smart exclusions, download task persistence, and a complete download management overhaul.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 19, 2026",
+      "dateKey": "blogDateOct19",
+      "key": "blog23",
+      "url": "/news/miora/miora-version-0.0.2-beta/",
+      "image": "/assets/Image/miora.jpg",
+      "alt": "Miora version 0.0.2-beta",
+      "meta": "October 19, 2026 Â· Miora",
+      "title": "Miora v0.0.2-beta",
+      "desc": "Announcing Miora v0.0.2-beta! System-wide Android Share Sheet integration, live transfer dashboard, batch transfers up to 500 files, a new Local Wi-Fi LAN protocol with automatic fallback, scoped storage saving, individual file cards, and a smoother, cleaner P2P sharing experience.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

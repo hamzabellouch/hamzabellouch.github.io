@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "September 30, 2026",
+      "dateKey": "blogDateSep30",
+      "key": "blog6",
+      "url": "/news/gallery/gallery-version-0.0.4-beta/",
+      "image": "/assets/Image/Gallery.jpg",
+      "alt": "Gallery version 0.0.4-beta",
+      "meta": "September 30, 2026 Â· Gallery",
+      "title": "Gallery v0.0.4-beta",
+      "desc": "Announcing Gallery v0.0.4-beta! Featuring a true 4K/8K/16K viewport tiling engine, smooth progressive pinch-to-zoom, standardized floating glassmorphism capsules, full Light Mode adaptation, and 120Hz smooth fling scrolling.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "September 18, 2026",
+      "dateKey": "blogDateSep18",
+      "key": "blog24",
+      "url": "/news/links/links-version-0.0.3-beta/",
+      "image": "/assets/Image/Links.jpg",
+      "alt": "Links version 0.0.3-beta",
+      "meta": "September 18, 2026 Â· Links",
+      "title": "Links v0.0.3-beta",
+      "desc": "Announcing Links v0.0.3-beta! Auto Install toggle for seamless update management, physics-based spring halo animation for the floating navigation bar, persistent URL security scan results across tab switches, and minor UI polish.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "September 5, 2026",
+      "dateKey": "blogDateSep5",
+      "key": "blog28",
+      "url": "/news/omicron/omicron-version-0.3.1-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.3.1-beta",
+      "meta": "September 5, 2026 · Omicron",
+      "title": "Omicron v0.3.1-beta",
+      "desc": "Announcing Omicron v0.3.1-beta! Kotlin 2.4.10, KSP, Coil 3, and Gradle upgrades with full Accompanist deprecation removal, JSON settings backup covering cookie profiles, circular video link copy button, cookie ON/OFF toggle, serialized metadata extraction capped at 5 concurrent downloads, Aria2c protocol restrictions, redesigned nav icons, and deep shared link handling fixes.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "August 10, 2026",
+      "dateKey": "blogDateAug10",
+      "key": "blog29",
+      "url": "/news/omicron/omicron-version-0.3.0-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.3.0-beta",
+      "meta": "August 10, 2026 · Omicron",
+      "title": "Omicron v0.3.0-beta",
+      "desc": "Announcing Omicron v0.3.0-beta (Early Access 25, New Generation)! Comprehensive download module refactoring, hardened yt-dlp initialization, full UI localization across 35 languages, unified backup system, Material 3 AlertDialog redesigns, dynamic Noto Sans Arabic typography, and refined concurrent download limits.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "August 6, 2026",
+      "dateKey": "blogDateAug6",
+      "key": "blog11",
+      "url": "/news/agent-skills/agent-skills-version-2.0.0/",
+      "image": "/assets/Image/Agent-Skills.jpg",
+      "alt": "Agent Skills Version 2.0.0",
+      "meta": "August 6, 2026 Â· Agent Skills",
+      "title": "Agent Skills v2.0.0",
+      "desc": "Major release shipping 20 new expert domain categories â€” Multi-Cloud, MLOps, Computer Vision, Cloud Native, Cybersecurity, Quantum AI, Spatial Computing, and ROS 2 Robotics â€” for Claude Code, Gemini CLI, Cursor, and Codex.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "July 18, 2026",
+      "dateKey": "blogDateJul18",
+      "key": "blog10",
+      "url": "/news/agent-skills/agent-skills-version-1.0.0/",
+      "image": "/assets/Image/Agent-Skills.jpg",
+      "alt": "Agent Skills Version 1.0.0",
+      "meta": "July 18, 2026 Â· Agent Skills",
+      "title": "Agent Skills v1.0.0",
+      "desc": "Initial release 1.0.0 establishing the project base for an extensible library of custom AI agent skills designed to automate complex development tasks, refactoring, and agentic workflows.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

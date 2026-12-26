@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "December 11, 2026",
+      "dateKey": "",
+      "key": "",
+      "url": "/news/extensions/",
+      "image": "/assets/Image/extensions.png",
+      "alt": "21 Browser Extensions",
+      "meta": "December 11, 2026 · Extensions",
+      "title": "21 Browser Extensions",
+      "desc": "Explore all 21 browser extensions with their GitHub repository links.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "December 08, 2026",
+      "dateKey": "blogDateDec08",
+      "key": "blog39",
+      "url": "/news/omicron/omicron-version-0.4.8-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron v0.4.8-beta",
+      "meta": "December 08, 2026 · Omicron",
+      "title": "Omicron v0.4.8-beta",
+      "desc": "Announcing Omicron v0.4.8-beta! Resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with Portrait mode toggle, Compact Resolution Labels, smoother capsule menu animations, Material 3 bottom sheets, No internet badge, and dozens of UI and stability fixes.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "December 04, 2026",
+      "dateKey": "blogDateDec04",
+      "key": "blog36",
+      "url": "/news/zero/zero-version-0.0.4-beta/",
+      "image": "/assets/Image/Zero.jpg",
+      "alt": "Zero v0.0.4-beta",
+      "meta": "December 04, 2026 · Zero",
+      "title": "Zero v0.0.4-beta",
+      "desc": "Announcing Zero v0.0.4-beta! Improved Windows in-place updater avoiding false-positive Defender warnings, automatic leftover update cleanup on startup, taller update window for complete Portable Package text display, and a new HOW_DOES_IT_WORK.md guide with troubleshooting tips and support link.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "December 04, 2026",
+      "dateKey": "blogDateDec04",
+      "key": "blog35",
+      "url": "/news/zero/zero-version-0.0.3-beta/",
+      "image": "/assets/Image/Zero.jpg",
+      "alt": "Zero v0.0.3-beta",
+      "meta": "December 04, 2026 · Zero",
+      "title": "Zero v0.0.3-beta",
+      "desc": "Announcing Zero v0.0.3-beta! Blue search bar highlight & vertically centered text, stable crash-free process sorting, memory and graphics leak fixes, safe update cancellation and disk error checking, resilient leftover scans, safer special-character uninstallation, System process name fix, and cross-platform improvements.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "December 03, 2026",
+      "dateKey": "blogDateDec03",
+      "key": "blog37",
+      "url": "/news/omicron/omicron-version-0.4.7-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron v0.4.7-beta",
+      "meta": "December 03, 2026 · Omicron",
+      "title": "Omicron v0.4.7-beta",
+      "desc": "Announcing Omicron v0.4.7-beta! Multiple downloads with Auto memory-aware balancing, multi-select Player Clients, drag-to-reorder WhatsApp capsules, Downloads Sort & Search menu with thumbnail previews, pill-shaped navigation animations, isolated crash reporting, and dozens of stability and security fixes.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "December 02, 2026",
+      "dateKey": "blogDateDec02",
+      "key": "blog34",
+      "url": "/news/ren-browser/ren-browser-version-0.1.0-beta/",
+      "image": "/assets/Image/ren-browser.png",
+      "alt": "Ren Browser version 0.1.0-beta",
+      "meta": "December 02, 2026 · Ren Browser",
+      "title": "Ren Browser v0.1.0-beta",
+      "desc": "Announcing Ren Browser v0.1.0-beta! Dual editions (Ren Browser & Ren Browser + with built-in Tor), automatic network detection, in-app media volume slider, redesigned Profile with photo cropping, real Ad Blocking statistics, animated Websites capsule, high-res home screen icons, and exact-layout Print/PDF export.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

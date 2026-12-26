@@ -56,6 +56,7 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
+    <link rel="stylesheet" href="/assets/css/nav-frost.css">
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -149,6 +150,9 @@
                 <span data-i18n="navSupport">Support</span>
             </a>
         </div>
+        <div class="nav-frost" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
     </nav>
     <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
     <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
@@ -200,7 +204,7 @@
             </div>
         </div>
 
-        <div class="space-y-14">
+        <div id="newsFeed" class="space-y-14">
 
             <!-- Group: December 26, 2026 -->
             <section>
@@ -274,7 +278,7 @@
                     <!-- Article 44: Zero v0.1.0-beta -->
                     <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
                         <a href="/news/zero/zero-version-0.1.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Zero.jpg" alt="Zero v0.1.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img loading="lazy" decoding="async" src="/assets/Image/Zero.jpg" alt="Zero v0.1.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         </a>
                         <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog44Meta">
                             December 23, 2026 &middot; Zero
@@ -288,7 +292,7 @@
                             Zero v0.1.0-beta adds Arabic, English &amp; French with full RTL support, HTML/TXT export, SHA-256 update checks, portable Windows settings, and a unified Midnight Navy UI.
                         </p>
                         <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
+                            <img loading="lazy" decoding="async" src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
                             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog44Author">Hamza Bellouch</span>
                         </div>
                     </article>
@@ -296,7 +300,7 @@
                     <!-- Article 45: Gallery v0.1.1-beta -->
                     <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
                         <a href="/news/gallery/gallery-version-0.1.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Gallery.jpg" alt="Gallery v0.1.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img loading="lazy" decoding="async" src="/assets/Image/Gallery.jpg" alt="Gallery v0.1.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         </a>
                         <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog45Meta">
                             December 23, 2026 &middot; Gallery
@@ -310,7 +314,7 @@
                             Gallery v0.1.1-beta brings real-time Ambient Mode, interactive GIF controls, sharper 8K/16K zoom, smoother Full HD/2K/4K video playback, and reorganized settings.
                         </p>
                         <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
+                            <img loading="lazy" decoding="async" src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
                             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog45Author">Hamza Bellouch</span>
                         </div>
                     </article>
@@ -327,7 +331,7 @@
                     <!-- Article 42: Links v0.1.0-beta -->
                     <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
                         <a href="/news/links/links-version-0.1.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Links.jpg" alt="Links v0.1.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img loading="lazy" decoding="async" src="/assets/Image/Links.jpg" alt="Links v0.1.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         </a>
                         <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog42Meta">
                             December 18, 2026 &middot; Links
@@ -341,7 +345,7 @@
                             Links v0.1.0-beta adds a custom QR creator, 1D/2D barcode generation and scanning, BMP/SVG/TXT exports, direct VirusTotal API management, and smoother UI animations.
                         </p>
                         <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
+                            <img loading="lazy" decoding="async" src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
                             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog42Author">Hamza Bellouch</span>
                         </div>
                     </article>
@@ -349,7 +353,7 @@
                     <!-- Article 43: Apex v0.2.0-beta -->
                     <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
                         <a href="/news/apex/apex-version-0.2.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Apex.jpg" alt="Apex v0.2.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img loading="lazy" decoding="async" src="/assets/Image/Apex.jpg" alt="Apex v0.2.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         </a>
                         <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog43Meta">
                             December 18, 2026 &middot; Apex
@@ -363,7 +367,7 @@
                             Apex v0.2.0-beta introduces the purple Optimize mode, a new Info tab with separate whitelists, animated onboarding, HTTPS-only privacy hardening, and stability fixes.
                         </p>
                         <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
+                            <img loading="lazy" decoding="async" src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
                             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog43Author">Hamza Bellouch</span>
                         </div>
                     </article>
@@ -371,7 +375,7 @@
                     <!-- Article 41: Omicron v0.5.0-beta -->
                     <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
                         <a href="/news/omicron/omicron-version-0.5.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron v0.5.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img loading="lazy" decoding="async" src="/assets/Image/Omicron.png" alt="Omicron v0.5.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                         </a>
                         <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog41Meta">
                             December 18, 2026 &middot; Omicron
@@ -385,1134 +389,16 @@
                             Omicron v0.5.0-beta brings instant file sizes, smoother cached scrolling, a Share menu with quick download, redesigned settings, video clip pickers, and queue alerts.
                         </p>
                         <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
+                            <img loading="lazy" decoding="async" src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
                             <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog41Author">Hamza Bellouch</span>
                         </div>
                     </article>
                 </div>
             </section>
-
-            <!-- Group: December 11, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0">December 11, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 40: 21 Browser Extensions -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/extensions/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/extensions.png" alt="21 Browser Extensions" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed">
-                            December 11, 2026 &middot; Extensions
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/extensions/" class="flex items-center justify-between gap-3">
-                                <span>21 Browser Extensions</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6">
-                            Explore all 21 browser extensions with their GitHub repository links.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: December 08, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateDec08">December 08, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 39: Omicron v0.4.8-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.8-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron v0.4.8-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog39Meta">
-                            December 08, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.8-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog39Title">Omicron v0.4.8-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog39Desc">
-                            Announcing Omicron v0.4.8-beta! Resumable paused and failed downloads with customizable retention, floating capsule selection bars across Home, Downloads, and Status, 4:3 Status cards with Portrait mode toggle, Compact Resolution Labels, smoother capsule menu animations, Material 3 bottom sheets, No internet badge, and dozens of UI and stability fixes.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog39Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: December 04, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateDec04">December 04, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 36: Zero v0.0.4-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/zero/zero-version-0.0.4-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Zero.jpg" alt="Zero v0.0.4-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog36Meta">
-                            December 04, 2026 &middot; Zero
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/zero/zero-version-0.0.4-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog36Title">Zero v0.0.4-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog36Desc">
-                            Announcing Zero v0.0.4-beta! Improved Windows in-place updater avoiding false-positive Defender warnings, automatic leftover update cleanup on startup, taller update window for complete Portable Package text display, and a new HOW_DOES_IT_WORK.md guide with troubleshooting tips and support link.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog36Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 35: Zero v0.0.3-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/zero/zero-version-0.0.3-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Zero.jpg" alt="Zero v0.0.3-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog35Meta">
-                            December 04, 2026 &middot; Zero
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/zero/zero-version-0.0.3-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog35Title">Zero v0.0.3-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog35Desc">
-                            Announcing Zero v0.0.3-beta! Blue search bar highlight &amp; vertically centered text, stable crash-free process sorting, memory and graphics leak fixes, safe update cancellation and disk error checking, resilient leftover scans, safer special-character uninstallation, System process name fix, and cross-platform improvements.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog35Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: December 03, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateDec03">December 03, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 37: Omicron v0.4.7-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.7-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron v0.4.7-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog37Meta">
-                            December 03, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.7-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog37Title">Omicron v0.4.7-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog37Desc">
-                            Announcing Omicron v0.4.7-beta! Multiple downloads with Auto memory-aware balancing, multi-select Player Clients, drag-to-reorder WhatsApp capsules, Downloads Sort &amp; Search menu with thumbnail previews, pill-shaped navigation animations, isolated crash reporting, and dozens of stability and security fixes.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog37Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: December 02, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateDec02">December 02, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 34: Ren Browser v0.1.0-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/ren-browser/ren-browser-version-0.1.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/ren-browser.png" alt="Ren Browser version 0.1.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog34Meta">
-                            December 02, 2026 · Ren Browser
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/ren-browser/ren-browser-version-0.1.0-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog34Title">Ren Browser v0.1.0-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog34Desc">
-                            Announcing Ren Browser v0.1.0-beta! Dual editions (Ren Browser &amp; Ren Browser + with built-in Tor), automatic network detection, in-app media volume slider, redesigned Profile with photo cropping, real Ad Blocking statistics, animated Websites capsule, high-res home screen icons, and exact-layout Print/PDF export.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog34Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: November 09, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateNov09">November 09, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 24: Zero v0.0.2-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/zero/zero-version-0.0.2-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Zero.jpg" alt="Zero v0.0.2-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog38Meta">
-                            November 09, 2026 &middot; Zero
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/zero/zero-version-0.0.2-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog38Title">Zero v0.0.2-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog38Desc">
-                            Announcing Zero v0.0.2-beta! GitHub Releases auto-updater with live progress bar, Midnight Navy dark mode across all windows and menus, GDI+ anti-aliased capsule buttons, WindowsApps leftover cleaner, C++20 upgrade, dual-toolchain MSVC &amp; GCC builds, cross-platform fixes, and a built-in HTML/CSV report generator.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog38Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-                        <!-- Group: November 08, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateNov08">November 08, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 25: Omicron v0.4.6-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.6-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.6-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog25Meta">
-                            November 08, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.6-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog25Title">Omicron v0.4.6-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog25Desc">
-                            Announcing Omicron v0.4.6-beta! Playlist grouping for images and videos with IMAGES &amp; VIDEOS badges, interactive Status page viewer with swipe pager and seek bar, quick-clear buttons across all input fields, smart download directory management, Material 3 New Task modal, IME keyboard fixes, unified Cancel capsule style, Dynamic Color theme codes, and four new Troubleshooting developer cards.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog25Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-                                    <!-- Group: October 28, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct28">October 28, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 27: Omicron v0.4.5-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.5-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.5-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog27Meta">
-                            October 28, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.5-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog27Title">Omicron v0.4.5-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog27Desc">
-                            Announcing Omicron v0.4.5-beta! Smarter 40% swipe threshold preventing accidental archives, dedicated two-step YouTube playlist download flow with per-video format customization, automatic original image quality preservation, floating Status refresh button, collapsing Status title, scroll-to-top Downloads button, and unified capsule changelog viewer with GitHub release link.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog27Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 24, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct24">October 24, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 26: Omicron v0.4.4-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.4-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.4-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog26Meta">
-                            October 24, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.4-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog26Title">Omicron v0.4.4-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog26Desc">
-                            Announcing Omicron v0.4.4-beta! Long-press tab renaming for all WhatsApp tabs, Dynamic Color theme sharing via text codes with live preview and clipboard detection, new Sky Blue default theme, platform-aware spinning loader icons, modernized Cancel button, and an interactive Downloads count badge with Material 3 animations and persistent state.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog26Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 19, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct19">October 19, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 22: Omicron v0.4.3-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.3-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.3-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog22Meta">
-                            October 19, 2026 Â· Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.3-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog22Title">Omicron v0.4.3-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog22Desc">
-                            Announcing Omicron v0.4.3-beta! On-demand engine architecture removing all bundled binaries, multi-tier thumbnail recovery, direct SD Card staging for active downloads, Instagram GraphQL carousel support, Reset Settings with smart exclusions, download task persistence, and a complete download management overhaul.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog22Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 23: Miora v0.0.2-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/miora/miora-version-0.0.2-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/miora.jpg" alt="Miora version 0.0.2-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog23Meta">
-                            October 19, 2026 Â· Miora
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/miora/miora-version-0.0.2-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog23Title">Miora v0.0.2-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog23Desc">
-                            Announcing Miora v0.0.2-beta! System-wide Android Share Sheet integration, live transfer dashboard, batch transfers up to 500 files, a new Local Wi-Fi LAN protocol with automatic fallback, scoped storage saving, individual file cards, and a smoother, cleaner P2P sharing experience.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog23Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 18, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct18">October 18, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 21: Omicron v0.4.2-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.2-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.2-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog21Meta">
-                            October 18, 2026 Â· Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.2-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog21Title">Omicron v0.4.2-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog21Desc">
-                            Announcing Omicron v0.4.2-beta! Full SD Card integration for WhatsApp status saving via Storage Access Framework, a revamped Profile screen with a Report Problem icon, updated Sponsors screen, and a sweeping capsule UI overhaul unifying 20dp rounded corners and flat button styling across the entire app.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog21Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 17, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct17">October 17, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 20: Site Ex v1.0.0 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/site-ex/site-ex-version-1.0.0/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Site Ex.jpg" alt="Site Ex version 1.0.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog20Meta">
-                            October 17, 2026 Â· Site Ex
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/site-ex/site-ex-version-1.0.0/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog20Title">Site Ex version 1.0.0</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog20Desc">
-                            Announcing Site Ex v1.0.0! A modern browser extension engineered to extract live web pages, crawl linked pages, or isolate elements (HTML, CSS, JS) into clean, standalone offline ZIP packages with complete resource bundling.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog20Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 19: Zero v0.0.1 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/zero/zero-version-0.0.1/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Zero.jpg" alt="Zero version 0.0.1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog19Meta">
-                            October 17, 2026 Â· Zero
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/zero/zero-version-0.0.1/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog19Title">Zero version 0.0.1</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog19Desc">
-                            Announcing Zero v0.0.1! A modern, ultra-lightweight, cross-platform portable standalone uninstaller, deep residual cleaner, and real-time process manager built with C++17, native Win32, and Qt6 with zero bloat and 100% offline privacy.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog19Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 16, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct16">October 16, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 18: Agent Skills v2.2.0 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/agent-skills/agent-skills-version-2.2.0/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Agent-Skills.jpg" alt="Agent Skills Version 2.2.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog18Meta">
-                            October 16, 2026 Â· Agent Skills
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/agent-skills/agent-skills-version-2.2.0/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog18Title">Agent Skills v2.2.0</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog18Desc">
-                            Announcing Agent Skills v2.2.0! Surpassing 850+ production skills with 84 new additions: the complete OpenAI Codex Security suite (15 audit skills), Math Library (28 skills + math-master router), Physics Library (41 skills + physics-master router), runnable Python simulation tools, and standardized metadata.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog18Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 17: Links v0.0.6-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/links/links-version-0.0.6-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Links.jpg" alt="Links version 0.0.6-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog17Meta">
-                            October 16, 2026 Â· Links
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/links/links-version-0.0.6-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog17Title">Links v0.0.6-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog17Desc">
-                            Announcing Links v0.0.6-beta! Featuring a brand-new logo, multi-format QR export (PNG, JPG, WebP, PDF), dedicated customization panels, full offline Noto Sans Arabic typography across all styles, and key Look & Feel dark theme fixes.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog17Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 16: Apex v0.1.1-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/apex/apex-version-0.1.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Apex.jpg" alt="Apex version 0.1.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog16Meta">
-                            October 16, 2026 Â· Apex
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/apex/apex-version-0.1.1-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog16Title">Apex v0.1.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog16Desc">
-                            Announcing Apex v0.1.1-beta! Dedicated Dark Theme page with pure AMOLED black support, overhauled App Details with circular quick action buttons, robust language switching architecture with dynamic JSON translations, 3-step onboarding, and essential system app protection.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog16Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 14, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct14">October 14, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 14: Miora v0.0.1-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/miora/miora-version-0.0.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/miora.jpg" alt="Miora version 0.0.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog14Meta">
-                            October 14, 2026 Â· Miora
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/miora/miora-version-0.0.1-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog14Title">Miora v0.0.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog14Desc">
-                            Modern, privacy-first offline P2P file & media sharing app for Android. Share photos, 4K videos, and large files at high speed via Wi-Fi Direct, Local Hotspot, Bluetooth, and QR code pairing, 100% offline with zero cloud servers.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog14Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 15: Ren Browser v0.0.3-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/ren-browser/ren-browser-version-0.0.3-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/ren-browser.png" alt="Ren Browser version 0.0.3-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog15Meta">
-                            October 14, 2026 Â· Ren Browser
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/ren-browser/ren-browser-version-0.0.3-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog15Title">Ren Browser v0.0.3-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog15Desc">
-                            Announcing Ren Browser v0.0.3-beta! In-app Auto Update page with GitHub release downloads, dedicated native ren-tor module with 100% bootstrap fix, Tor & Cloudflare WARP mutual exclusion, standalone Credits page, and in-app problem reporting.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog15Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 10, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct10">October 10, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 7: Omicron -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog7Meta">
-                            October 10, 2026 Â· Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.1-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog7Title">Omicron v0.4.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog7Desc">
-                            Announcing Omicron v0.4.1-beta! Reintroducing image downloads powered by gallery-dl, custom image format conversion (JPEG/PNG/WEBP), free-floating capsule navigation, TikTok link fixes, and in-app problem reporting.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog7Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 8: Omicron 2nd Gen -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.4.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.4.0-beta, 2nd Gen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog8Meta">
-                            October 10, 2026 Â· Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.4.0-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog8Title">Omicron v0.4.0-beta, 2nd Gen</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog8Desc">
-                            Major 2nd Gen engine release! Featuring self-hosted download architecture, parallel multi-client extraction across 13 YouTube clients, full audio dubbing, WhatsApp status saver, and offline atomic thumbnail caching.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog8Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 9, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct9">October 9, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 9: ARUT v0.0.2-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/arut/arut-version-0.0.2-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/ARUT.png" alt="ARUT version 0.0.2-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog9Meta">
-                            October 9, 2026 Â· ARUT
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/arut/arut-version-0.0.2-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog9Title">ARUT v0.0.2-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog9Desc">
-                            Maintenance release fixing broken shell script shebangs, removing CMD escape characters, adopting POSIX command substitution, enforcing Unix LF line endings via .gitattributes, and adding static musl 64-bit Linux Rust relay binaries.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog9Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 12: Links v0.0.5 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/links/links-version-0.0.5/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Links.jpg" alt="Links version 0.0.5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog12Meta">
-                            October 9, 2026 Â· Links
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/links/links-version-0.0.5/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog12Title">Links v0.0.5</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog12Desc">
-                            Announcing Links v0.0.5! Dedicated DarkThemePreferences with OLED black mode, on-the-fly GitHub community language downloader, floating capsule taskbar, interface toggles for QR costume and scanner zoom slider, and default Stable update channel.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog12Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 13: Agent Skills v2.1.0 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/agent-skills/agent-skills-version-2.1.0/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Agent-Skills.jpg" alt="Agent Skills Version 2.1.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog13Meta">
-                            October 9, 2026 Â· Agent Skills
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/agent-skills/agent-skills-version-2.1.0/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog13Title">Agent Skills v2.1.0</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog13Desc">
-                            Announcing Agent Skills v2.1.0! Comprehensive architectural reorganization grouping skills by specialization, streamlined directory structure with fewer redundant folders, refined capabilities, and enhanced runtime efficiency.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog13Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 4, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct4">October 4, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 5: VMP -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/vmp/vmp-version-0.0.4-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/vmp.jpg" alt="VMP version 0.0.4-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog5Meta">
-                            October 4, 2026 Â· VMP
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/vmp/vmp-version-0.0.4-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog5Title">VMP v0.0.4-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog5Desc">
-                            Announcing VMP v0.0.4-beta! Upgraded to C++23 with an integrated title bar menu, Sonic DSP pitch-preserved speed control, hardware VA-API/NVDEC decoding, Linux MPRIS2 media keys, and an ultra-lightweight sub-10MB footprint.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog5Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 4: ARUT -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/arut/arut-version-0.0.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/ARUT.png" alt="ARUT version 0.0.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog4Meta">
-                            October 4, 2026 Â· ARUT
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/arut/arut-version-0.0.1-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog4Title">ARUT v0.0.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog4Desc">
-                            Announcing the first beta release of ARUT! Share your computer's internet connection with Android devices instantly over USB. Featuring dual high-performance Rust and Java relays, zero root requirements, and automated tunnel setup.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog4Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 3, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct3">October 3, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 3: Ren Browser -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/ren-browser/ren-browser-privacy-speed-release/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/ren-browser.png" alt="Ren Browser" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog3Meta">
-                            October 3, 2026 Â· Ren Browser
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/ren-browser/ren-browser-privacy-speed-release/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog3Title">Ren Browser v0.0.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog3Desc">
-                            Experience unprecedented privacy and speed with Ren Browser. Built-in ad & tracker blocking, Tor routing, Cloudflare WARP with DoH 1.1.1.1, dynamic UI, bookmarks manager, and zero-leak protection.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog3Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: October 2, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateOct2">October 2, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 2: Official Website -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/website/announcing-our-official-website-on-github-io/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/website-preview.png" alt="Official Website on GitHub.io" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog2Meta">
-                            October 2, 2026 Â· Website
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/website/announcing-our-official-website-on-github-io/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog2Title">Announcing our official website on GitHub.io</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog2Desc">
-                            We are thrilled to launch our official website on GitHub Pages â€” a unified hub showcasing our open-source tools, detailed documentation, and direct updates.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog2Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-
-                    <!-- Article 1: Links -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/links/links-version-0.0.4-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Links.jpg" alt="Links version 0.0.4-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog1Meta">
-                            October 2, 2026 Â· Links
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/links/links-version-0.0.4-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog1Title">Links version 0.0.4-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog1Desc">
-                            This update brings a redesigned interface that preserves the layout you know. It marks a shift to active development with more features coming soon. We welcome your testing and feedback.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog1Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: September 30, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateSep30">September 30, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 6: Gallery -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/gallery/gallery-version-0.0.4-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Gallery.jpg" alt="Gallery version 0.0.4-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog6Meta">
-                            September 30, 2026 Â· Gallery
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/gallery/gallery-version-0.0.4-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog6Title">Gallery v0.0.4-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog6Desc">
-                            Announcing Gallery v0.0.4-beta! Featuring a true 4K/8K/16K viewport tiling engine, smooth progressive pinch-to-zoom, standardized floating glassmorphism capsules, full Light Mode adaptation, and 120Hz smooth fling scrolling.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog6Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: September 18, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateSep18">September 18, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 24: Links v0.0.3-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/links/links-version-0.0.3-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Links.jpg" alt="Links version 0.0.3-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog24Meta">
-                            September 18, 2026 Â· Links
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/links/links-version-0.0.3-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog24Title">Links v0.0.3-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog24Desc">
-                            Announcing Links v0.0.3-beta! Auto Install toggle for seamless update management, physics-based spring halo animation for the floating navigation bar, persistent URL security scan results across tab switches, and minor UI polish.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog24Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-                        <!-- Group: September 5, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateSep5">September 5, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 28: Omicron v0.3.1-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.3.1-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.3.1-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog28Meta">
-                            September 5, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.3.1-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog28Title">Omicron v0.3.1-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog28Desc">
-                            Announcing Omicron v0.3.1-beta! Kotlin 2.4.10, KSP, Coil 3, and Gradle upgrades with full Accompanist deprecation removal, JSON settings backup covering cookie profiles, circular video link copy button, cookie ON/OFF toggle, serialized metadata extraction capped at 5 concurrent downloads, Aria2c protocol restrictions, redesigned nav icons, and deep shared link handling fixes.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog28Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-                        <!-- Group: August 10, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateAug10">August 10, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 29: Omicron v0.3.0-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.3.0-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.3.0-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog29Meta">
-                            August 10, 2026 &middot; Omicron
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.3.0-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog29Title">Omicron v0.3.0-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog29Desc">
-                            Announcing Omicron v0.3.0-beta (Early Access 25, New Generation)! Comprehensive download module refactoring, hardened yt-dlp initialization, full UI localization across 35 languages, unified backup system, Material 3 AlertDialog redesigns, dynamic Noto Sans Arabic typography, and refined concurrent download limits.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog29Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: August 6, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateAug6">August 6, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 11: Agent Skills v2.0.0 -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/agent-skills/agent-skills-version-2.0.0/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Agent-Skills.jpg" alt="Agent Skills Version 2.0.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog11Meta">
-                            August 6, 2026 Â· Agent Skills
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/agent-skills/agent-skills-version-2.0.0/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog11Title">Agent Skills v2.0.0</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog11Desc">
-                            Major release shipping 20 new expert domain categories â€” Multi-Cloud, MLOps, Computer Vision, Cloud Native, Cybersecurity, Quantum AI, Spatial Computing, and ROS 2 Robotics â€” for Claude Code, Gemini CLI, Cursor, and Codex.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog11Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: July 18, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateJul18">July 18, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 10: Agent Skills -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/agent-skills/agent-skills-version-1.0.0/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Agent-Skills.jpg" alt="Agent Skills Version 1.0.0" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog10Meta">
-                            July 18, 2026 Â· Agent Skills
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/agent-skills/agent-skills-version-1.0.0/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog10Title">Agent Skills v1.0.0</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog10Desc">
-                            Initial release 1.0.0 establishing the project base for an extensible library of custom AI agent skills designed to automate complex development tasks, refactoring, and agentic workflows.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog10Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: July 16, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateJul16">July 16, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 30: Omicron v0.2.9-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.2.9-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.2.9-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog30Meta">
-                            July 16, 2026 · Omicron · Early Access 24
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.2.9-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog30Title">Omicron v0.2.9-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog30Desc">
-                            Announcing Omicron v0.2.9-beta (Early Access 24)! Permanent blue verification checkmark badge, strict URL validation with visual feedback, duplicate download badge detection, automatic update notifications, refined swipe gestures with spring animations, SD card download redirection, and smart download archive management.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog30Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                    <!-- Article 31: Omicron v0.2.8-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.2.8-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.2.8-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog31Meta">
-                            July 16, 2026 · Omicron · Early Access 23
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.2.8-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog31Title">Omicron v0.2.8-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog31Desc">
-                            Announcing Omicron v0.2.8-beta (Early Access 23)! Clean date-stamped history exports, smarter button layouts with highlighted Remove, favorites staying in place, improved Rename dialog, one-tap settings backup via .omicron files, SD card storage toggle, and a restored pre-download configuration dialog.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog31Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                    <!-- Article 32: Omicron v0.2.7-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.2.7-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.2.7-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog32Meta">
-                            July 16, 2026 · Omicron · Early Access 22
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.2.7-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog32Title">Omicron v0.2.7-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog32Desc">
-                            Announcing Omicron v0.2.7-beta (Early Access 22)! Custom theme picker with rainbow colors and dynamic sliders, file renaming and pinning in download menus, visual overlay on image thumbnails, blurred audio and image previews, consistent search empty states, and eliminated layout gaps in selection mode.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog32Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <!-- Group: July 15, 2026 -->
-            <section>
-                <div class="flex items-center gap-4 mb-6">
-                    <h2 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0" data-i18n="blogDateJul15">July 15, 2026</h2>
-                    <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Article 33: Omicron v0.2.6-beta -->
-                    <article class="flex flex-col group p-5 sm:p-6 rounded-3xl border border-gray-200/90 dark:border-gray-700/90 bg-white dark:bg-gray-800/80 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.10)] transition-all duration-300">
-                        <a href="/news/omicron/omicron-version-0.2.6-beta/" class="block overflow-hidden rounded-2xl mb-4 bg-gray-100 dark:bg-gray-800 aspect-[16/10] shadow-sm">
-                            <img src="/assets/Image/Omicron.png" alt="Omicron version 0.2.6-beta" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                        </a>
-                        <div class="text-xs text-gray-500 dark:text-gray-400 font-medium mb-3 leading-relaxed" data-i18n="blog33Meta">
-                            July 15, 2026 · Omicron · Early Access 21
-                        </div>
-                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight group-hover:text-adguard transition-colors">
-                            <a href="/news/omicron/omicron-version-0.2.6-beta/" class="flex items-center justify-between gap-3">
-                                <span data-i18n="blog33Title">Omicron v0.2.6-beta</span>
-                            </a>
-                        </h3>
-                        <p class="text-gray-900 dark:text-gray-200 text-sm leading-relaxed mb-6" data-i18n="blog33Desc">
-                            Announcing Omicron v0.2.6-beta (Early Access 21)! Verified Incognito Mode, blurred video previews with crossed-eye overlay, standardized popup widths, filter-specific empty states, reliable Paste button, refreshed Downloads illustration, blue search cursors, and localized User Guide with scrolling support.
-                        </p>
-                        <div class="inline-flex items-center gap-2.5 mt-auto pl-1.5 pr-3.5 py-1 rtl:pl-3.5 rtl:pr-1.5 rounded-full bg-gray-100/90 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 shadow-sm w-fit">
-                            <img src="/assets/Image/hamzabellouch.jpg" alt="Hamza Bellouch" class="w-6 h-6 rounded-full object-cover">
-                            <span class="text-xs font-semibold text-gray-700 dark:text-gray-300" data-i18n="blog33Author">Hamza Bellouch</span>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
+        </div>
+        <div id="newsEnd" aria-hidden="true" style="height: 1px"></div>
+        <div class="text-center mt-4">
+            <button id="newsRetry" hidden class="rounded-full border px-5 py-2">Retry</button>
         </div>
     </main>
 
@@ -1904,7 +790,7 @@
         </div>
       
         <div class="gweb-footer-google-links__link">
-          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+          <a class="not-glue" href="/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy">
             <span>Privacy Policy</span>
           </a>
         </div>
@@ -1947,30 +833,7 @@
             }
         }
 
-        function filterNews() {
-            const query = document.getElementById('searchInput').value.trim().toLowerCase();
-            const sections = document.querySelectorAll('main .space-y-14 > section');
-            let totalVisible = 0;
-
-            sections.forEach(section => {
-                const articles = section.querySelectorAll('article');
-                let sectionVisible = 0;
-                articles.forEach(article => {
-                    const text = article.textContent.toLowerCase();
-                    if (!query || text.includes(query)) {
-                        article.style.display = '';
-                        sectionVisible++;
-                        totalVisible++;
-                    } else {
-                        article.style.display = 'none';
-                    }
-                });
-                section.style.display = sectionVisible === 0 ? 'none' : '';
-            });
-
-            const noResults = document.getElementById('searchNoResults');
-            noResults.classList.toggle('hidden', totalVisible > 0 || !query);
-        }
     </script>
+    <script src="./feed.js"></script>
 </body>
 </html>

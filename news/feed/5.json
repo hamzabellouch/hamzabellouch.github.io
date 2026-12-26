@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "October 9, 2026",
+      "dateKey": "blogDateOct9",
+      "key": "blog13",
+      "url": "/news/agent-skills/agent-skills-version-2.1.0/",
+      "image": "/assets/Image/Agent-Skills.jpg",
+      "alt": "Agent Skills Version 2.1.0",
+      "meta": "October 9, 2026 Â· Agent Skills",
+      "title": "Agent Skills v2.1.0",
+      "desc": "Announcing Agent Skills v2.1.0! Comprehensive architectural reorganization grouping skills by specialization, streamlined directory structure with fewer redundant folders, refined capabilities, and enhanced runtime efficiency.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 4, 2026",
+      "dateKey": "blogDateOct4",
+      "key": "blog5",
+      "url": "/news/vmp/vmp-version-0.0.4-beta/",
+      "image": "/assets/Image/vmp.jpg",
+      "alt": "VMP version 0.0.4-beta",
+      "meta": "October 4, 2026 Â· VMP",
+      "title": "VMP v0.0.4-beta",
+      "desc": "Announcing VMP v0.0.4-beta! Upgraded to C++23 with an integrated title bar menu, Sonic DSP pitch-preserved speed control, hardware VA-API/NVDEC decoding, Linux MPRIS2 media keys, and an ultra-lightweight sub-10MB footprint.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 4, 2026",
+      "dateKey": "blogDateOct4",
+      "key": "blog4",
+      "url": "/news/arut/arut-version-0.0.1-beta/",
+      "image": "/assets/Image/ARUT.png",
+      "alt": "ARUT version 0.0.1-beta",
+      "meta": "October 4, 2026 Â· ARUT",
+      "title": "ARUT v0.0.1-beta",
+      "desc": "Announcing the first beta release of ARUT! Share your computer's internet connection with Android devices instantly over USB. Featuring dual high-performance Rust and Java relays, zero root requirements, and automated tunnel setup.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 3, 2026",
+      "dateKey": "blogDateOct3",
+      "key": "blog3",
+      "url": "/news/ren-browser/ren-browser-privacy-speed-release/",
+      "image": "/assets/Image/ren-browser.png",
+      "alt": "Ren Browser",
+      "meta": "October 3, 2026 Â· Ren Browser",
+      "title": "Ren Browser v0.0.1-beta",
+      "desc": "Experience unprecedented privacy and speed with Ren Browser. Built-in ad & tracker blocking, Tor routing, Cloudflare WARP with DoH 1.1.1.1, dynamic UI, bookmarks manager, and zero-leak protection.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 2, 2026",
+      "dateKey": "blogDateOct2",
+      "key": "blog2",
+      "url": "/news/website/announcing-our-official-website-on-github-io/",
+      "image": "/assets/Image/website-preview.png",
+      "alt": "Official Website on GitHub.io",
+      "meta": "October 2, 2026 Â· Website",
+      "title": "Announcing our official website on GitHub.io",
+      "desc": "We are thrilled to launch our official website on GitHub Pages â€” a unified hub showcasing our open-source tools, detailed documentation, and direct updates.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 2, 2026",
+      "dateKey": "blogDateOct2",
+      "key": "blog1",
+      "url": "/news/links/links-version-0.0.4-beta/",
+      "image": "/assets/Image/Links.jpg",
+      "alt": "Links version 0.0.4-beta",
+      "meta": "October 2, 2026 Â· Links",
+      "title": "Links version 0.0.4-beta",
+      "desc": "This update brings a redesigned interface that preserves the layout you know. It marks a shift to active development with more features coming soon. We welcome your testing and feedback.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

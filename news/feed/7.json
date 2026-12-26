@@ -1,0 +1,53 @@
+{
+  "items": [
+    {
+      "date": "July 16, 2026",
+      "dateKey": "blogDateJul16",
+      "key": "blog30",
+      "url": "/news/omicron/omicron-version-0.2.9-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.2.9-beta",
+      "meta": "July 16, 2026 · Omicron · Early Access 24",
+      "title": "Omicron v0.2.9-beta",
+      "desc": "Announcing Omicron v0.2.9-beta (Early Access 24)! Permanent blue verification checkmark badge, strict URL validation with visual feedback, duplicate download badge detection, automatic update notifications, refined swipe gestures with spring animations, SD card download redirection, and smart download archive management.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "July 16, 2026",
+      "dateKey": "blogDateJul16",
+      "key": "blog31",
+      "url": "/news/omicron/omicron-version-0.2.8-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.2.8-beta",
+      "meta": "July 16, 2026 · Omicron · Early Access 23",
+      "title": "Omicron v0.2.8-beta",
+      "desc": "Announcing Omicron v0.2.8-beta (Early Access 23)! Clean date-stamped history exports, smarter button layouts with highlighted Remove, favorites staying in place, improved Rename dialog, one-tap settings backup via .omicron files, SD card storage toggle, and a restored pre-download configuration dialog.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "July 16, 2026",
+      "dateKey": "blogDateJul16",
+      "key": "blog32",
+      "url": "/news/omicron/omicron-version-0.2.7-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.2.7-beta",
+      "meta": "July 16, 2026 · Omicron · Early Access 22",
+      "title": "Omicron v0.2.7-beta",
+      "desc": "Announcing Omicron v0.2.7-beta (Early Access 22)! Custom theme picker with rainbow colors and dynamic sliders, file renaming and pinning in download menus, visual overlay on image thumbnails, blurred audio and image previews, consistent search empty states, and eliminated layout gaps in selection mode.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "July 15, 2026",
+      "dateKey": "blogDateJul15",
+      "key": "blog33",
+      "url": "/news/omicron/omicron-version-0.2.6-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.2.6-beta",
+      "meta": "July 15, 2026 · Omicron · Early Access 21",
+      "title": "Omicron v0.2.6-beta",
+      "desc": "Announcing Omicron v0.2.6-beta (Early Access 21)! Verified Incognito Mode, blurred video previews with crossed-eye overlay, standardized popup widths, filter-specific empty states, reliable Paste button, refreshed Downloads illustration, blue search cursors, and localized User Guide with scrolling support.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": false
+}

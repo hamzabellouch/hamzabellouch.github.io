@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "October 14, 2026",
+      "dateKey": "blogDateOct14",
+      "key": "blog14",
+      "url": "/news/miora/miora-version-0.0.1-beta/",
+      "image": "/assets/Image/miora.jpg",
+      "alt": "Miora version 0.0.1-beta",
+      "meta": "October 14, 2026 Â· Miora",
+      "title": "Miora v0.0.1-beta",
+      "desc": "Modern, privacy-first offline P2P file & media sharing app for Android. Share photos, 4K videos, and large files at high speed via Wi-Fi Direct, Local Hotspot, Bluetooth, and QR code pairing, 100% offline with zero cloud servers.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 14, 2026",
+      "dateKey": "blogDateOct14",
+      "key": "blog15",
+      "url": "/news/ren-browser/ren-browser-version-0.0.3-beta/",
+      "image": "/assets/Image/ren-browser.png",
+      "alt": "Ren Browser version 0.0.3-beta",
+      "meta": "October 14, 2026 Â· Ren Browser",
+      "title": "Ren Browser v0.0.3-beta",
+      "desc": "Announcing Ren Browser v0.0.3-beta! In-app Auto Update page with GitHub release downloads, dedicated native ren-tor module with 100% bootstrap fix, Tor & Cloudflare WARP mutual exclusion, standalone Credits page, and in-app problem reporting.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 10, 2026",
+      "dateKey": "blogDateOct10",
+      "key": "blog7",
+      "url": "/news/omicron/omicron-version-0.4.1-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.1-beta",
+      "meta": "October 10, 2026 Â· Omicron",
+      "title": "Omicron v0.4.1-beta",
+      "desc": "Announcing Omicron v0.4.1-beta! Reintroducing image downloads powered by gallery-dl, custom image format conversion (JPEG/PNG/WEBP), free-floating capsule navigation, TikTok link fixes, and in-app problem reporting.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 10, 2026",
+      "dateKey": "blogDateOct10",
+      "key": "blog8",
+      "url": "/news/omicron/omicron-version-0.4.0-beta/",
+      "image": "/assets/Image/Omicron.png",
+      "alt": "Omicron version 0.4.0-beta, 2nd Gen",
+      "meta": "October 10, 2026 Â· Omicron",
+      "title": "Omicron v0.4.0-beta, 2nd Gen",
+      "desc": "Major 2nd Gen engine release! Featuring self-hosted download architecture, parallel multi-client extraction across 13 YouTube clients, full audio dubbing, WhatsApp status saver, and offline atomic thumbnail caching.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 9, 2026",
+      "dateKey": "blogDateOct9",
+      "key": "blog9",
+      "url": "/news/arut/arut-version-0.0.2-beta/",
+      "image": "/assets/Image/ARUT.png",
+      "alt": "ARUT version 0.0.2-beta",
+      "meta": "October 9, 2026 Â· ARUT",
+      "title": "ARUT v0.0.2-beta",
+      "desc": "Maintenance release fixing broken shell script shebangs, removing CMD escape characters, adopting POSIX command substitution, enforcing Unix LF line endings via .gitattributes, and adding static musl 64-bit Linux Rust relay binaries.",
+      "author": "Hamza Bellouch"
+    },
+    {
+      "date": "October 9, 2026",
+      "dateKey": "blogDateOct9",
+      "key": "blog12",
+      "url": "/news/links/links-version-0.0.5/",
+      "image": "/assets/Image/Links.jpg",
+      "alt": "Links version 0.0.5",
+      "meta": "October 9, 2026 Â· Links",
+      "title": "Links v0.0.5",
+      "desc": "Announcing Links v0.0.5! Dedicated DarkThemePreferences with OLED black mode, on-the-fly GitHub community language downloader, floating capsule taskbar, interface toggles for QR costume and scanner zoom slider, and default Stable update channel.",
+      "author": "Hamza Bellouch"
+    }
+  ],
+  "more": true
+}

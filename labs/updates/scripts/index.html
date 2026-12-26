@@ -55,6 +55,7 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
+    <link rel="stylesheet" href="/assets/css/nav-frost.css">
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -148,6 +149,9 @@
                 <span data-i18n="navSupport">Support</span>
             </a>
         </div>
+        <div class="nav-frost" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
     </nav>
     <!-- Maintenance Banner (hidden by default, toggled by warning icon) -->
     <div id="maintenanceBanner" class="hidden w-full bg-[#ceead6]/80 dark:bg-[#134229]/80 backdrop-blur-md border-b border-[#a8dab5]/50 dark:border-[#1e5235]/60">
@@ -191,9 +195,14 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900 mb-6">
-                    Stable
-                </span>
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                        Stable
+                    </span>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Clean%20URLs" aria-label="Clean URLs — GitHub" title="Clean URLs — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Clean URLs
                 </h2>
@@ -202,9 +211,14 @@
                 </p>
             </div>
             <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900 mb-6">
-                    Stable
-                </span>
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                        Stable
+                    </span>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Password%20Reveal" aria-label="Password Reveal — GitHub" title="Password Reveal — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Password Reveal &amp; Allow Paste
                 </h2>
@@ -213,9 +227,14 @@
                 </p>
             </div>
             <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900 mb-6">
-                    Stable
-                </span>
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                        Stable
+                    </span>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Unit%20Converter" aria-label="Unit Converter — GitHub" title="Unit Converter — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Universal Unit Converter
                 </h2>
@@ -224,9 +243,14 @@
                 </p>
             </div>
             <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900 mb-6">
-                    Stable
-                </span>
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                        Stable
+                    </span>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Word%20Counter" aria-label="Word Counter — GitHub" title="Word Counter — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Page Word &amp; Character Counter
                 </h2>
@@ -236,9 +260,14 @@
             </div>
             <!-- Card 13: Youtube Dislike -->
             <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900 mb-6">
-                    Stable
-                </span>
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                        Stable
+                    </span>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Youtube%20Dislike" aria-label="Youtube Dislike — GitHub" title="Youtube Dislike — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
+                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    </a>
+                </div>
                 <h2 data-i18n="labs_yt_dislike_title" class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Youtube Dislike
                 </h2>
@@ -640,7 +669,7 @@
         </div>
       
         <div class="gweb-footer-google-links__link">
-          <a class="not-glue" href="https://hamzabellouch.github.io/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy" target="_blank" rel="noopener noreferrer">
+          <a class="not-glue" href="/privacy/" aria-label="Privacy Policy" data-gtm-event="nav_select" data-event-nav-type="footer" data-event-nav-name="Privacy Policy">
             <span>Privacy Policy</span>
           </a>
         </div>
