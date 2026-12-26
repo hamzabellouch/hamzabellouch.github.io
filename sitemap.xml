@@ -112,7 +112,7 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/news/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -148,6 +148,11 @@
   <url>
     <loc>https://hamzabellouch.github.io/news/links/links-version-0.1.0-beta/</loc>
     <lastmod>2026-12-25</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/news/mcp/mcp-version-1.0.0/</loc>
+    <lastmod>2026-12-26</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
