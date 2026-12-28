@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20">
+    <link rel="stylesheet" href="/assets/css/style.css?v=23">
     <link rel="stylesheet" href="/assets/css/android-ai.css?v=4">
     <link rel="stylesheet" href="/assets/css/android-ai-overrides.css?v=25">
     
@@ -68,6 +68,17 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/nav-frost.css">
+    <script>
+        (function () {
+            var l = localStorage.getItem('lang');
+            if (l && l !== 'en') {
+                document.documentElement.lang = l;
+                if (l === 'ar') document.documentElement.dir = 'rtl';
+                document.documentElement.classList.add('i18n-loading');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 1200);
+            }
+        })();
+    </script>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -376,16 +387,14 @@
         <section class="glue-carousel-list-container glue-carousel-list glue-page" data-section-header="ai on android" data-module-name="carousel" data-cy="carousel-list-container" data-bsp-module-name="Carousel List Container" data-cta-alignment="center">
           <div class="glue-carousel-list-container--inner-wrapper bsp-spacer-0-bottom" id="ai-on-android">
             <div class="glue-grid__col glue-grid__col--span-10 glue-grid__col--span-12-md glue-text-center" style="margin-bottom: 64px;">
-              <h2 class="voyager-signup__title glue-headline glue-headline--headline-2 glue-spacer-3-bottom" style="margin-bottom: 16px;"><b>Build faster with</b>
-                <br>
-                <b>open source privacy tools.</b></h2>
+              <h2 class="voyager-signup__title glue-headline glue-headline--headline-2 glue-spacer-3-bottom" style="margin-bottom: 16px;" data-i18n="home_cta_title"><b>Build faster with</b><br><b>open source privacy tools.</b></h2>
               <div class="voyager-signup__description glue-body glue-spacer-4-bottom" style="max-width: 580px; margin: 0 auto 24px;">
-                <p>Explore Android apps, privacy browser, penetration testing tools, and CLI utilities crafted by Hamza Bellouch — all open source on GitHub.</p>
+                <p data-i18n="home_cta_desc">Explore Android apps, privacy browser, penetration testing tools, and CLI utilities crafted by Hamza Bellouch — all open source on GitHub.</p>
               </div>
               <div class="glue-list-cta" style="text-align: center;">
                 <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white dark:hover:bg-white dark:hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" href="https://github.com/hamzabellouch" target="_blank" rel="noopener noreferrer">
-                  <span>Go to GitHub</span>
-                  <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                  <span data-i18n="githubBannerBtn">Go to GitHub</span>
+                  <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current rtl:rotate-180">
                     <use xlink:href="#arrow-forward"></use>
                   </svg>
                 </a>
@@ -429,11 +438,11 @@
                               <span>Omicron</span>
                               </div>
                             </div>
-                            <h3 class="glue-headline" data-cy="promo-title">Next-gen media downloader for Android.</h3>
+                            <h3 class="glue-headline" data-cy="promo-title" data-i18n="home_app_omicron_desc">Next-gen media downloader for Android.</h3>
                             <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
                               <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="try now" href="https://github.com/hamzabellouch/omicron" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Try Now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/omicron&quot;}}" data-cy="button">
-                                <span>Try Now</span>
-                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                <span data-i18n="home_app_try_now">Try Now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current rtl:rotate-180">
                                   <use xlink:href="#arrow-forward"></use>
                                 </svg>
                               </a>
@@ -462,11 +471,11 @@
                               <span>Links</span>
                               </div>
                             </div>
-                            <h3 class="glue-headline" data-cy="promo-title">Smart QR codes and safe links.</h3>
+                            <h3 class="glue-headline" data-cy="promo-title" data-i18n="home_app_links_desc">Smart QR codes and safe links.</h3>
                             <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
                               <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="try now" href="https://github.com/hamzabellouch/links" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Try Now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/links&quot;}}" data-cy="button">
-                                <span>Try Now</span>
-                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                <span data-i18n="home_app_try_now">Try Now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current rtl:rotate-180">
                                   <use xlink:href="#arrow-forward"></use>
                                 </svg>
                               </a>
@@ -495,11 +504,11 @@
                               <span>Apex</span>
                               </div>
                             </div>
-                            <h3 class="glue-headline" data-cy="promo-title">Smarter storage and cache cleanup.</h3>
+                            <h3 class="glue-headline" data-cy="promo-title" data-i18n="home_app_apex_desc">Smarter storage and cache cleanup.</h3>
                             <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
                               <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="try now" href="https://github.com/hamzabellouch/apex" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Try Now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/apex&quot;}}" data-cy="button">
-                                <span>Try Now</span>
-                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                <span data-i18n="home_app_try_now">Try Now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current rtl:rotate-180">
                                   <use xlink:href="#arrow-forward"></use>
                                 </svg>
                               </a>
@@ -528,11 +537,11 @@
                               <span>Gallery</span>
                               </div>
                             </div>
-                            <h3 class="glue-headline" data-cy="promo-title">Fast, private photo and video gallery.</h3>
+                            <h3 class="glue-headline" data-cy="promo-title" data-i18n="home_app_gallery_desc">Fast, private photo and video gallery.</h3>
                             <div class="cta-container glue-spacer-2-top" style="margin-top: auto; padding-top: 20px;">
                               <a class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-base font-medium tracking-wide border-2 border-[#202124] dark:border-white text-[#202124] dark:text-white bg-transparent hover:bg-[#202124] hover:text-white group-hover:bg-[#202124] group-hover:text-white dark:hover:bg-white dark:hover:text-[#202124] dark:group-hover:bg-white dark:group-hover:text-[#202124] transition-all duration-200 active:scale-[0.96]" data-link-text="try now" href="https://github.com/hamzabellouch/gallery" tabindex="0" data-tracking="{&quot;event&quot;:&quot;select_content&quot;,&quot;eventParams&quot;:{&quot;contentType&quot;:&quot;tout&quot;,&quot;itemId&quot;:&quot;Try Now&quot;,&quot;linkUrl&quot;:&quot;https://github.com/hamzabellouch/gallery&quot;}}" data-cy="button">
-                                <span>Try Now</span>
-                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current">
+                                <span data-i18n="home_app_try_now">Try Now</span>
+                                <svg role="presentation" aria-hidden="true" class="w-4 h-4 fill-current rtl:rotate-180">
                                   <use xlink:href="#arrow-forward"></use>
                                 </svg>
                               </a>
@@ -1169,8 +1178,8 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=042b44b49cfe"></script>
-    <script src="/assets/js/main.js?v=18"></script>
+    <script src="/assets/js/translations.js?v=22"></script>
+    <script src="/assets/js/main.js?v=22"></script>
 
     <!-- Story System Script -->
     <script>

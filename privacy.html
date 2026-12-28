@@ -12,6 +12,17 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/Image/favicon-16x16.png">
     <link rel="shortcut icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/assets/Image/hamzabellouch.jpg">
+    <script>
+        (function () {
+            var l = localStorage.getItem('lang');
+            if (l && l !== 'en') {
+                document.documentElement.lang = l;
+                if (l === 'ar') document.documentElement.dir = 'rtl';
+                document.documentElement.classList.add('i18n-loading');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 1200);
+            }
+        })();
+    </script>
 </head>
 <body>
     <p>Redirecting to <a href="/privacy/">Privacy Policy</a>...</p>

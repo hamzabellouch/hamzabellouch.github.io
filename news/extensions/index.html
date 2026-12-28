@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20">
+    <link rel="stylesheet" href="/assets/css/style.css?v=23">
     
     <script>
         tailwind.config = {
@@ -56,6 +56,17 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/nav-frost.css">
+    <script>
+        (function () {
+            var l = localStorage.getItem('lang');
+            if (l && l !== 'en') {
+                document.documentElement.lang = l;
+                if (l === 'ar') document.documentElement.dir = 'rtl';
+                document.documentElement.classList.add('i18n-loading');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 1200);
+            }
+        })();
+    </script>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -778,7 +789,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=9"></script>
-    <script src="/assets/js/main.js?v=18"></script>
+    <script src="/assets/js/translations.js?v=21"></script>
+    <script src="/assets/js/main.js?v=22"></script>
 </body>
 </html>

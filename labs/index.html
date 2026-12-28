@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20">
+    <link rel="stylesheet" href="/assets/css/style.css?v=23">
     
     <script>
         tailwind.config = {
@@ -70,6 +70,17 @@
         }
     </style>
     <link rel="stylesheet" href="/assets/css/nav-frost.css">
+    <script>
+        (function () {
+            var l = localStorage.getItem('lang');
+            if (l && l !== 'en') {
+                document.documentElement.lang = l;
+                if (l === 'ar') document.documentElement.dir = 'rtl';
+                document.documentElement.classList.add('i18n-loading');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 1200);
+            }
+        })();
+    </script>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -212,8 +223,134 @@
 
     <!-- Main Labs Content -->
     <main id="labsMainContent" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 md:py-14 flex-1 w-full">
+        <style>
+            .labs-deck-viewport {
+                position: relative;
+                width: 100%;
+                min-height: 295px;
+                margin-bottom: 72px;
+            }
+            @media (min-width: 640px) {
+                .labs-deck-viewport {
+                    min-height: 270px;
+                    margin-bottom: 76px;
+                }
+            }
+            .labs-deck-card {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                border: 1px solid rgba(15, 23, 42, 0.06);
+                box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+                transform-origin: center top;
+                transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                            opacity 0.5s ease,
+                            box-shadow 0.45s ease;
+                cursor: pointer;
+                will-change: transform, opacity;
+            }
+            .dark .labs-deck-card {
+                border-color: rgba(255, 255, 255, 0.08);
+                box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+            }
+            .labs-deck-card[data-pos="0"] {
+                z-index: 4;
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+                pointer-events: auto;
+            }
+            .labs-deck-card[data-pos="1"] {
+                z-index: 3;
+                opacity: 0.96;
+                transform: translate3d(0, 22px, 0) scale(0.955);
+                pointer-events: none;
+            }
+            .labs-deck-card[data-pos="2"] {
+                z-index: 2;
+                opacity: 0.85;
+                transform: translate3d(0, 42px, 0) scale(0.91);
+                pointer-events: none;
+            }
+            .labs-deck-card[data-pos="3"] {
+                z-index: 1;
+                opacity: 0.72;
+                transform: translate3d(0, 60px, 0) scale(0.865);
+                pointer-events: none;
+            }
+            .labs-deck-card.is-sending-back {
+                animation: labsDeckSendToBack 0.72s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+                pointer-events: none;
+            }
+            @keyframes labsDeckSendToBack {
+                0% {
+                    z-index: 5;
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+                }
+                44% {
+                    z-index: 5;
+                    opacity: 1;
+                    transform: translate3d(0, -108%, 0) scale(0.96) rotate(-1.6deg);
+                }
+                46% {
+                    z-index: 0;
+                    opacity: 0.98;
+                    transform: translate3d(0, -108%, 0) scale(0.95) rotate(-1.6deg);
+                }
+                100% {
+                    z-index: 1;
+                    opacity: 0.72;
+                    transform: translate3d(0, 60px, 0) scale(0.865) rotate(0deg);
+                }
+            }
+            .labs-deck-card.is-bringing-front {
+                animation: labsDeckBringToFront 0.72s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+                pointer-events: none;
+            }
+            @keyframes labsDeckBringToFront {
+                0% {
+                    z-index: 1;
+                    opacity: 0.72;
+                    transform: translate3d(0, 60px, 0) scale(0.865) rotate(0deg);
+                }
+                44% {
+                    z-index: 1;
+                    opacity: 0.98;
+                    transform: translate3d(0, -108%, 0) scale(0.95) rotate(1.6deg);
+                }
+                46% {
+                    z-index: 5;
+                    opacity: 1;
+                    transform: translate3d(0, -108%, 0) scale(0.96) rotate(1.6deg);
+                }
+                100% {
+                    z-index: 4;
+                    opacity: 1;
+                    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+                }
+            }
+            .labs-deck-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 9999px;
+                background: rgba(15, 23, 42, 0.22);
+                border: 0;
+                padding: 0;
+                cursor: pointer;
+                transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+            }
+            .dark .labs-deck-dot {
+                background: rgba(255, 255, 255, 0.28);
+            }
+            .labs-deck-dot.is-active {
+                width: 26px;
+                background: #2563eb;
+            }
+        </style>
         <div class="rounded-[28px] bg-[#d3e3fd] dark:bg-gray-800/90 p-6 sm:p-10 md:p-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 
                 <!-- Left Column: Welcome to Labs -->
                 <div class="lg:col-span-4 pt-2">
@@ -235,75 +372,193 @@
                     </a>
                 </div>
 
-                <!-- Right Column: Bento Grid of Cards -->
-                <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                    
-                    <!-- Card 1 (Full Width): Android app releases -->
-                    <div class="md:col-span-2 bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
-                        <div class="mb-4">
-                            <!-- Android Robot Head SVG -->
-                            <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M13.5 14.5L9.8 8.2C9.4 7.5 9.6 6.6 10.3 6.2C11 5.8 11.9 6 12.3 6.7L16.1 13.2C18.5 12.1 21.2 11.5 24 11.5C26.8 11.5 29.5 12.1 31.9 13.2L35.7 6.7C36.1 6 37 5.8 37.7 6.2C38.4 6.6 38.6 7.5 38.2 8.2L34.5 14.5C39.6 17.7 43 23.3 43 29.8H5C5 23.3 8.4 17.7 13.5 14.5Z" fill="#34A853"/>
-                                <circle cx="16.5" cy="22.5" r="2" fill="#1F2937"/>
-                                <circle cx="31.5" cy="22.5" r="2" fill="#1F2937"/>
-                            </svg>
+                <!-- Right Column: Interactive Stacked Card Deck -->
+                <div class="lg:col-span-8 flex flex-col items-center w-full" id="labsDeck">
+                    <div class="labs-deck-viewport" id="labsDeckViewport">
+
+                        <!-- Card 1: Android -->
+                        <div class="labs-deck-card bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8" data-pos="0" data-index="0" role="button" tabindex="0" aria-label="Next platform card">
+                            <div class="mb-4">
+                                <!-- Android Robot Head SVG -->
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M13.5 14.5L9.8 8.2C9.4 7.5 9.6 6.6 10.3 6.2C11 5.8 11.9 6 12.3 6.7L16.1 13.2C18.5 12.1 21.2 11.5 24 11.5C26.8 11.5 29.5 12.1 31.9 13.2L35.7 6.7C36.1 6 37 5.8 37.7 6.2C38.4 6.6 38.6 7.5 38.2 8.2L34.5 14.5C39.6 17.7 43 23.3 43 29.8H5C5 23.3 8.4 17.7 13.5 14.5Z" fill="#34A853"/>
+                                    <circle cx="16.5" cy="22.5" r="2" fill="#1F2937"/>
+                                    <circle cx="31.5" cy="22.5" r="2" fill="#1F2937"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
+                                Android
+                            </h2>
+                            <p data-i18n="labs_android_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                                Discover the latest Android app releases, updates, and beta versions. Explore newly launched applications, productivity tools, utilities, developer apps, and open-source projects. Stay informed about new features, version updates, early-access releases, and compatibility across Android devices.
+                            </p>
                         </div>
-                        <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
-                            Android
-                        </h2>
-                        <p data-i18n="labs_android_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                            Discover the latest Android app releases, updates, and beta versions. Explore newly launched applications, productivity tools, utilities, developer apps, and open-source projects. Stay informed about new features, version updates, early-access releases, and compatibility across Android devices.
-                        </p>
+
+                        <!-- Card 2: Linux -->
+                        <div class="labs-deck-card bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8" data-pos="1" data-index="1" role="button" tabindex="0" aria-label="Next platform card">
+                            <div class="mb-4">
+                                <img src="/assets/Logo/linux.svg" alt="Linux" class="w-11 h-11 object-contain">
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
+                                Linux
+                            </h2>
+                            <p data-i18n="labs_linux_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                                Explore the latest Linux desktop software releases, including open-source applications, productivity tools, development environments, system utilities, and multimedia software. Track application updates, new versions, package releases, and compatibility across Linux distributions such as Ubuntu, Debian, Fedora, and Arch Linux.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: macOS -->
+                        <div class="labs-deck-card bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8" data-pos="2" data-index="2" role="button" tabindex="0" aria-label="Next platform card">
+                            <div class="mb-4">
+                                <img src="/assets/Logo/macos.png" alt="macOS" class="w-11 h-11 object-contain">
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
+                                macOS
+                            </h2>
+                            <p data-i18n="labs_macos_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                                Discover new macOS applications, software updates, productivity solutions, creative tools, developer utilities, and open-source projects. Follow the latest releases, major version upgrades, beta builds, and compatibility updates for Mac applications, including software optimized for Apple silicon.
+                            </p>
+                        </div>
+
+                        <!-- Card 4: Windows -->
+                        <div class="labs-deck-card bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8" data-pos="3" data-index="3" role="button" tabindex="0" aria-label="Next platform card">
+                            <div class="mb-4">
+                                <!-- Windows Logo SVG -->
+                                <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="6" y="6" width="17" height="17" rx="2" fill="#4285F4"/>
+                                    <rect x="25" y="6" width="17" height="17" rx="2" fill="#34A853"/>
+                                    <rect x="6" y="25" width="17" height="17" rx="2" fill="#FBBC04"/>
+                                    <rect x="25" y="25" width="17" height="17" rx="2" fill="#EA4335"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
+                                Windows
+                            </h2>
+                            <p data-i18n="labs_windows_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                                Explore the latest software releases for Windows, from desktop applications and productivity tools to developer utilities, system tools, and open-source software. Track new versions, feature updates, beta builds, and release notes to discover the latest applications and tools for Windows PCs.
+                            </p>
+                        </div>
+
                     </div>
 
-                    <!-- Card 2: Linux -->
-                    <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
-                        <div class="mb-4">
-                            <img src="/assets/Logo/linux.svg" alt="Linux" class="w-11 h-11 object-contain">
+                    <!-- Deck Controls -->
+                    <div class="inline-flex items-center gap-3 px-3 py-2 rounded-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-white/70 dark:border-gray-700/80 shadow-sm">
+                        <button type="button" id="labsDeckPrev" aria-label="Previous platform" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-chevron-left rtl:rotate-180 text-xs"></i>
+                        </button>
+                        <div class="flex items-center gap-2" id="labsDeckDots">
+                            <button type="button" class="labs-deck-dot is-active" data-target="0" aria-label="Android"></button>
+                            <button type="button" class="labs-deck-dot" data-target="1" aria-label="Linux"></button>
+                            <button type="button" class="labs-deck-dot" data-target="2" aria-label="macOS"></button>
+                            <button type="button" class="labs-deck-dot" data-target="3" aria-label="Windows"></button>
                         </div>
-                        <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
-                            Linux
-                        </h2>
-                        <p data-i18n="labs_linux_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                            Explore the latest Linux desktop software releases, including open-source applications, productivity tools, development environments, system utilities, and multimedia software. Track application updates, new versions, package releases, and compatibility across Linux distributions such as Ubuntu, Debian, Fedora, and Arch Linux.
-                        </p>
+                        <button type="button" id="labsDeckNext" aria-label="Next platform" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-chevron-right rtl:rotate-180 text-xs"></i>
+                        </button>
                     </div>
-
-                    <!-- Card 3: macOS -->
-                    <div class="bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
-                        <div class="mb-4">
-                            <img src="/assets/Logo/macos.png" alt="macOS" class="w-11 h-11 object-contain">
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
-                            macOS
-                        </h2>
-                        <p data-i18n="labs_macos_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                            Discover new macOS applications, software updates, productivity solutions, creative tools, developer utilities, and open-source projects. Follow the latest releases, major version upgrades, beta builds, and compatibility updates for Mac applications, including software optimized for Apple silicon.
-                        </p>
-                    </div>
-
-                    <!-- Card 4: Windows -->
-                    <div class="md:col-span-2 bg-white dark:bg-gray-900 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-all">
-                        <div class="mb-4">
-                            <!-- Windows Logo SVG -->
-                            <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="6" y="6" width="17" height="17" rx="2" fill="#4285F4"/>
-                                <rect x="25" y="6" width="17" height="17" rx="2" fill="#34A853"/>
-                                <rect x="6" y="25" width="17" height="17" rx="2" fill="#FBBC04"/>
-                                <rect x="25" y="25" width="17" height="17" rx="2" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-medium text-gray-900 dark:text-white mb-2">
-                            Windows
-                        </h2>
-                        <p data-i18n="labs_windows_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
-                            Explore the latest software releases for Windows, from desktop applications and productivity tools to developer utilities, system tools, and open-source software. Track new versions, feature updates, beta builds, and release notes to discover the latest applications and tools for Windows PCs.
-                        </p>
-                    </div>
-
                 </div>
             </div>
         </div>
+        <script>
+            (function () {
+                const deck = document.getElementById('labsDeck');
+                const viewport = document.getElementById('labsDeckViewport');
+                if (!deck || !viewport) return;
+                const cards = Array.from(viewport.querySelectorAll('.labs-deck-card'));
+                const dots = Array.from(document.querySelectorAll('.labs-deck-dot'));
+                const total = cards.length;
+                let active = 0;
+                let busy = false;
+                let timer = null;
+
+                function syncDeck(nextIndex, animate) {
+                    if (busy) return;
+                    const normalized = ((nextIndex % total) + total) % total;
+                    if (normalized === active && animate) return;
+                    const prev = active;
+                    const isPrevStep = (prev - normalized + total) % total === 1;
+                    active = normalized;
+
+                    dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
+
+                    if (!animate) {
+                        cards.forEach((card, i) => {
+                            card.classList.remove('is-sending-back', 'is-bringing-front');
+                            card.setAttribute('data-pos', String((i - active + total) % total));
+                        });
+                        return;
+                    }
+
+                    busy = true;
+                    if (isPrevStep) {
+                        // Bring back card physically from behind over the top to the front
+                        const incoming = cards[active];
+                        cards.forEach((card, i) => {
+                            if (i === active) return;
+                            card.setAttribute('data-pos', String((i - active + total) % total));
+                        });
+                        incoming.classList.add('is-bringing-front');
+                        setTimeout(() => {
+                            incoming.classList.remove('is-bringing-front');
+                            incoming.setAttribute('data-pos', '0');
+                            busy = false;
+                        }, 740);
+                    } else {
+                        // Physically lift front card up and tuck it cleanly behind into the back slot
+                        const outgoing = cards[prev];
+                        cards.forEach((card, i) => {
+                            if (i === prev) return;
+                            card.setAttribute('data-pos', String((i - active + total) % total));
+                        });
+                        outgoing.classList.add('is-sending-back');
+                        setTimeout(() => {
+                            outgoing.classList.remove('is-sending-back');
+                            outgoing.setAttribute('data-pos', String((prev - active + total) % total));
+                            busy = false;
+                        }, 740);
+                    }
+                }
+
+                function startAuto() {
+                    stopAuto();
+                    timer = setInterval(() => syncDeck(active + 1, true), 4500);
+                }
+                function stopAuto() {
+                    if (timer) { clearInterval(timer); timer = null; }
+                }
+
+                document.getElementById('labsDeckNext')?.addEventListener('click', () => {
+                    syncDeck(active + 1, true);
+                    startAuto();
+                });
+                document.getElementById('labsDeckPrev')?.addEventListener('click', () => {
+                    syncDeck(active - 1, true);
+                    startAuto();
+                });
+                dots.forEach(dot => dot.addEventListener('click', () => {
+                    const target = Number(dot.getAttribute('data-target'));
+                    if (target !== active) syncDeck(target, true);
+                    startAuto();
+                }));
+                cards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        syncDeck(active + 1, true);
+                        startAuto();
+                    });
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            syncDeck(active + 1, true);
+                            startAuto();
+                        }
+                    });
+                });
+
+                deck.addEventListener('mouseenter', stopAuto);
+                deck.addEventListener('mouseleave', startAuto);
+                startAuto();
+            })();
+        </script>
     </main>
 
     <!-- Footer -->
@@ -719,8 +974,8 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=9"></script>
-    <script src="/assets/js/main.js?v=18"></script>
+    <script src="/assets/js/translations.js?v=21"></script>
+    <script src="/assets/js/main.js?v=22"></script>
     <script>
         function startLabs() {
             try {

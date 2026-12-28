@@ -24,6 +24,7 @@ let currentLang = localStorage.getItem('lang') || 'en';
 function setLanguage(lang) {
     if (typeof translations === 'undefined' || !translations[lang]) {
         console.warn('Translations not loaded or language not found:', lang);
+        document.documentElement.classList.remove('i18n-loading');
         return;
     }
     
@@ -70,6 +71,10 @@ function setLanguage(lang) {
     // Update interactive protection status if on home page
     updateStatusText();
     renderReviewsCapsule();
+    localizeDates(lang);
+    localizeFooter(lang);
+    localizeBrandName(lang);
+    document.documentElement.classList.remove('i18n-loading');
 }
 
 // 3. Mobile Navigation Menu
@@ -1225,4 +1230,326 @@ document.addEventListener('DOMContentLoaded', () => {
     initOverviewCounters();
     initReviewsModal();
     initStorySystem();
+    localizeBrandName(currentLang);
 });
+
+
+// Dynamic <time datetime="YYYY-MM-DD"> & Footer Localization (all 10 languages)
+const FOOTER_I18N = {
+    ar: {
+        'Hamza Bellouch': 'حمزة بلوش',
+        'Follow us': 'تابعنا',
+        'Explore our other initiatives': 'استكشف مبادراتنا الأخرى',
+        'Programs': 'البرامج',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'تطبيقات مفتوحة المصدر ومتصفحات خصوصية وأدوات سطر أوامر وبرامج متعددة المنصات مصممة للسرعة والخصوصية.',
+        'Overview': 'نظرة عامة',
+        'Build': 'البناء',
+        'Solutions': 'الحلول',
+        'Resources': 'الموارد',
+        'Research': 'الأبحاث',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'أبحاث أمنية وإفصاح عن الثغرات وتحليلات تقنية معمقة لجعل البرمجيات أكثر أماناً.',
+        'Models': 'النماذج',
+        'Science': 'العلوم',
+        'Labs': 'المختبر',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'نماذج تجريبية وأدوات ذكاء اصطناعي في مراحل مبكرة ومشاريع قادمة قيد التطوير النشط.',
+        'Experiments': 'التجارب',
+        'Stay connected': 'ابقَ على تواصل',
+        'Community & Support': 'المجتمع والدعم',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'موارد المساعدة والتعاون مع الشركاء والدعم المباشر لتطبيقاتنا وأدوات المطورين.',
+        'Help Center': 'مركز المساعدة',
+        'FAQ': 'الأسئلة الشائعة',
+        'Guides': 'الأدلة',
+        'About': 'حول',
+        'Privacy Policy': 'سياسة الخصوصية',
+        'Terms': 'الشروط',
+        'All Rights Reserved © 2027': 'جميع الحقوق محفوظة © 2027',
+        'Beta Program': 'برنامج بيتا',
+        'Math': 'الرياضيات',
+        'Physics': 'الفيزياء',
+    },
+    fr: {
+        'Follow us': 'Suivez-nous',
+        'Explore our other initiatives': 'Découvrez nos autres initiatives',
+        'Programs': 'Programmes',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'Applications open source, navigateurs respectueux de la vie privée, outils CLI et logiciels multiplateformes rapides.',
+        'Overview': 'Aperçu',
+        'Build': 'Développer',
+        'Solutions': 'Solutions',
+        'Resources': 'Ressources',
+        'Research': 'Recherche',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'Recherche en sécurité, divulgation de vulnérabilités et analyses techniques approfondies.',
+        'Models': 'Modèles',
+        'Science': 'Science',
+        'Labs': 'Labs',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'Prototypes expérimentaux, outils IA émergents et projets en cours de développement.',
+        'Experiments': 'Expériences',
+        'Stay connected': 'Rester connecté',
+        'Community & Support': 'Communauté & Support',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'Ressources d’aide, collaborations et support direct pour nos applications et outils.',
+        'Help Center': 'Centre d’aide',
+        'FAQ': 'FAQ',
+        'Guides': 'Guides',
+        'About': 'À propos',
+        'Privacy Policy': 'Politique de confidentialité',
+        'Terms': 'Conditions',
+        'All Rights Reserved © 2027': 'Tous droits réservés © 2027',
+        'Beta Program': 'Programme bêta',
+        'Math': 'Mathématiques',
+        'Physics': 'Physique',
+    },
+    es: {
+        'Follow us': 'Síguenos',
+        'Explore our other initiatives': 'Explora nuestras otras iniciativas',
+        'Programs': 'Programas',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'Aplicaciones de código abierto, navegadores de privacidad, herramientas CLI y software multiplataforma.',
+        'Overview': 'Resumen',
+        'Build': 'Crear',
+        'Solutions': 'Soluciones',
+        'Resources': 'Recursos',
+        'Research': 'Investigación',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'Investigación de seguridad, divulgación de vulnerabilidades y análisis técnicos profundos.',
+        'Models': 'Modelos',
+        'Science': 'Ciencia',
+        'Labs': 'Labs',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'Prototipos experimentales, herramientas de IA tempranas y próximos proyectos en desarrollo.',
+        'Experiments': 'Experimentos',
+        'Stay connected': 'Mantente conectado',
+        'Community & Support': 'Comunidad y soporte',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'Recursos de ayuda, colaboraciones y soporte directo para nuestras aplicaciones y herramientas.',
+        'Help Center': 'Centro de ayuda',
+        'FAQ': 'Preguntas frecuentes',
+        'Guides': 'Guías',
+        'About': 'Acerca de',
+        'Privacy Policy': 'Política de privacidad',
+        'Terms': 'Términos',
+        'All Rights Reserved © 2027': 'Todos los derechos reservados © 2027',
+        'Beta Program': 'Programa beta',
+        'Math': 'Matemáticas',
+        'Physics': 'Física',
+    },
+    de: {
+        'Follow us': 'Folge uns',
+        'Explore our other initiatives': 'Weitere Initiativen entdecken',
+        'Programs': 'Programme',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'Open-Source-Apps, Datenschutz-Browser, CLI-Tools und plattformübergreifende Software.',
+        'Overview': 'Überblick',
+        'Build': 'Entwickeln',
+        'Solutions': 'Lösungen',
+        'Resources': 'Ressourcen',
+        'Research': 'Forschung',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'Sicherheitsforschung, Offenlegung von Schwachstellen und technische Analysen.',
+        'Models': 'Modelle',
+        'Science': 'Wissenschaft',
+        'Labs': 'Labs',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'Experimentelle Prototypen, frühe KI-Tools und kommende Projekte in Entwicklung.',
+        'Experiments': 'Experimente',
+        'Stay connected': 'Verbunden bleiben',
+        'Community & Support': 'Community & Support',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'Hilferessourcen, Partnerschaften und direkter Support für unsere Apps und Tools.',
+        'Help Center': 'Hilfezentrum',
+        'FAQ': 'FAQ',
+        'Guides': 'Anleitungen',
+        'About': 'Über',
+        'Privacy Policy': 'Datenschutz',
+        'Terms': 'Bedingungen',
+        'All Rights Reserved © 2027': 'Alle Rechte vorbehalten © 2027',
+        'Beta Program': 'Beta-Programm',
+        'Math': 'Mathematik',
+        'Physics': 'Physik',
+    },
+    tr: {
+        'Follow us': 'Bizi takip edin',
+        'Explore our other initiatives': 'Diğer girişimlerimizi keşfedin',
+        'Programs': 'Programlar',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'Hız ve gizlilik için geliştirilmiş açık kaynak uygulamalar, gizlilik tarayıcıları ve CLI araçları.',
+        'Overview': 'Genel bakış',
+        'Build': 'Geliştir',
+        'Solutions': 'Çözümler',
+        'Resources': 'Kaynaklar',
+        'Research': 'Araştırma',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'Yazılımları daha güvenli hale getirmek için güvenlik araştırmaları ve teknik incelemeler.',
+        'Models': 'Modeller',
+        'Science': 'Bilim',
+        'Labs': 'Labs',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'Deneysel prototipler, erken aşama yapay zeka araçları ve geliştirilmekte olan projeler.',
+        'Experiments': 'Deneyler',
+        'Stay connected': 'Bağlantıda kal',
+        'Community & Support': 'Topluluk ve Destek',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'Uygulamalarımız ve geliştirici araçlarımız için yardım kaynakları ve doğrudan destek.',
+        'Help Center': 'Yardım Merkezi',
+        'FAQ': 'SSS',
+        'Guides': 'Rehberler',
+        'About': 'Hakkında',
+        'Privacy Policy': 'Gizlilik Politikası',
+        'Terms': 'Koşullar',
+        'All Rights Reserved © 2027': 'Tüm Hakları Saklıdır © 2027',
+        'Beta Program': 'Beta Programı',
+        'Math': 'Matematik',
+        'Physics': 'Fizik',
+    },
+    ru: {
+        'Follow us': 'Подписывайтесь',
+        'Explore our other initiatives': 'Другие наши инициативы',
+        'Programs': 'Программы',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': 'Открытые приложения, приватные браузеры, CLI-инструменты и кроссплатформенное ПО.',
+        'Overview': 'Обзор',
+        'Build': 'Разработка',
+        'Solutions': 'Решения',
+        'Resources': 'Ресурсы',
+        'Research': 'Исследования',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'Исследования безопасности, раскрытие уязвимостей и глубокие технические разборы.',
+        'Models': 'Модели',
+        'Science': 'Наука',
+        'Labs': 'Лаборатория',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': 'Экспериментальные прототипы, ранние ИИ-инструменты и будущие проекты в разработке.',
+        'Experiments': 'Эксперименты',
+        'Stay connected': 'Будьте на связи',
+        'Community & Support': 'Сообщество и поддержка',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'Справочные ресурсы, партнёрства и прямая поддержка наших приложений и инструментов.',
+        'Help Center': 'Справочный центр',
+        'FAQ': 'Частые вопросы',
+        'Guides': 'Руководства',
+        'About': 'О сайте',
+        'Privacy Policy': 'Политика конфиденциальности',
+        'Terms': 'Условия',
+        'All Rights Reserved © 2027': 'Все права защищены © 2027',
+        'Beta Program': 'Бета-программа',
+        'Math': 'Математика',
+        'Physics': 'Физика',
+    },
+    zh: {
+        'Follow us': '关注我们',
+        'Explore our other initiatives': '探索我们的其他项目',
+        'Programs': '项目',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': '为速度与隐私打造的开源应用、隐私浏览器、命令行工具及跨平台软件。',
+        'Overview': '概览',
+        'Build': '构建',
+        'Solutions': '解决方案',
+        'Resources': '资源',
+        'Research': '研究',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': '安全研究、漏洞披露及深度技术分析，让软件更加安全。',
+        'Models': '模型',
+        'Science': '科学',
+        'Labs': '实验室',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': '实验性原型、早期 AI 工具及正在积极开发的未来项目。',
+        'Experiments': '实验',
+        'Stay connected': '保持联系',
+        'Community & Support': '社区与支持',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': '为我们的应用与开发工具提供帮助资源、合作与直接支持。',
+        'Help Center': '帮助中心',
+        'FAQ': '常见问题',
+        'Guides': '指南',
+        'About': '关于',
+        'Privacy Policy': '隐私政策',
+        'Terms': '条款',
+        'All Rights Reserved © 2027': '保留所有权利 © 2027',
+        'Beta Program': '测试版计划',
+        'Math': '数学',
+        'Physics': '物理',
+    },
+    ja: {
+        'Follow us': 'フォローする',
+        'Explore our other initiatives': 'その他の取り組みを見る',
+        'Programs': 'プログラム',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': '速度とプライバシーを重視したオープンソースアプリ、ブラウザ、CLIツール、クロスプラットフォームソフト。',
+        'Overview': '概要',
+        'Build': '開発',
+        'Solutions': 'ソリューション',
+        'Resources': 'リソース',
+        'Research': 'リサーチ',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': 'ソフトウェアの安全性向上のためのセキュリティ研究・脆弱性公開・技術解説。',
+        'Models': 'モデル',
+        'Science': 'サイエンス',
+        'Labs': 'ラボ',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': '実験的プロトタイプ、初期段階のAIツール、開発中の新プロジェクト。',
+        'Experiments': '実験',
+        'Stay connected': 'つながる',
+        'Community & Support': 'コミュニティとサポート',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': 'アプリや開発者ツールのヘルプリソース、連携、直接サポート。',
+        'Help Center': 'ヘルプセンター',
+        'FAQ': 'よくある質問',
+        'Guides': 'ガイド',
+        'About': '概要',
+        'Privacy Policy': 'プライバシーポリシー',
+        'Terms': '利用規約',
+        'All Rights Reserved © 2027': 'All Rights Reserved © 2027',
+        'Beta Program': 'ベータプログラム',
+        'Math': '数学',
+        'Physics': '物理',
+    },
+    ko: {
+        'Follow us': '팔로우하기',
+        'Explore our other initiatives': '다른 이니셔티브 살펴보기',
+        'Programs': '프로그램',
+        'Open-source apps, privacy browsers, CLI tools, and cross-platform software built for speed and privacy.': '속도와 프라이버시를 위해 만든 오픈소스 앱, 브라우저, CLI 도구 및 크로스 플랫폼 소프트웨어.',
+        'Overview': '개요',
+        'Build': '개발',
+        'Solutions': '솔루션',
+        'Resources': '리소스',
+        'Research': '연구',
+        'Security research, vulnerability disclosures, and technical deep-dives to help make software safer.': '소프트웨어를 더 안전하게 만들기 위한 보안 연구, 취약점 공개 및 기술 심층 분석.',
+        'Models': '모델',
+        'Science': '과학',
+        'Labs': '랩스',
+        'Experimental prototypes, early-stage AI tools, and upcoming projects in active development.': '실험적 프로토타입, 초기 AI 도구 및 개발 중인 차세대 프로젝트.',
+        'Experiments': '실험',
+        'Stay connected': '소통하기',
+        'Community & Support': '커뮤니티 및 지원',
+        'Help resources, partner collaborations, and direct support for our apps and developer tools.': '앱 및 개발자 도구를 위한 도움말 리소스, 파트너 협업 및 직접 지원.',
+        'Help Center': '고객센터',
+        'FAQ': '자주 묻는 질문',
+        'Guides': '가이드',
+        'About': '소개',
+        'Privacy Policy': '개인정보 처리방침',
+        'Terms': '약관',
+        'All Rights Reserved © 2027': 'All Rights Reserved © 2027',
+        'Beta Program': '베타 프로그램',
+        'Math': '수학',
+        'Physics': '물리학',
+    },
+};
+
+function localizeDates(lang) {
+    const locale = lang === 'ar' ? 'ar-u-nu-latn' : lang;
+    const fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+    document.querySelectorAll('time[datetime]').forEach(el => {
+        const raw = el.getAttribute('datetime');
+        const m = raw && raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (!m) return;
+        const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        el.textContent = fmt.format(d);
+    });
+}
+
+function localizeFooter(lang) {
+    const dict = FOOTER_I18N[lang] || null;
+    document.querySelectorAll('footer.gweb-footer').forEach(footer => {
+        const walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent) continue;
+            if (parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE') continue;
+            const current = node.nodeValue.replace(/\s+/g, ' ').trim();
+            if (!current) continue;
+            if (!parent.dataset.footerSrc && node.parentNode.childNodes.length === 1) {
+                parent.dataset.footerSrc = current;
+            }
+            const src = parent.dataset.footerSrc;
+            if (src && node.parentNode.childNodes.length === 1) {
+                const next = lang === 'en' ? src : ((dict && dict[src]) || src);
+                if (node.nodeValue !== next) node.nodeValue = next;
+            }
+        }
+    });
+}
+
+function localizeBrandName(lang) {
+    const label = lang === 'ar' ? 'حمزة بلوش' : 'Hamza Bellouch';
+    document.querySelectorAll('nav a[href="/"] > span, .story-header-name').forEach(el => {
+        const cur = el.textContent.trim();
+        if (cur === 'Hamza Bellouch' || cur === 'حمزة بلوش') {
+            el.textContent = label;
+        }
+    });
+}

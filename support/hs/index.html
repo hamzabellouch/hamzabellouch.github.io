@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=20">
+    <link rel="stylesheet" href="/assets/css/style.css?v=23">
 
     <script>
         tailwind.config = {
@@ -56,6 +56,17 @@
         }
     </script>
     <link rel="stylesheet" href="/assets/css/nav-frost.css">
+    <script>
+        (function () {
+            var l = localStorage.getItem('lang');
+            if (l && l !== 'en') {
+                document.documentElement.lang = l;
+                if (l === 'ar') document.documentElement.dir = 'rtl';
+                document.documentElement.classList.add('i18n-loading');
+                setTimeout(function () { document.documentElement.classList.remove('i18n-loading'); }, 1200);
+            }
+        })();
+    </script>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -196,10 +207,10 @@
             <!-- 3D -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_3d">3D</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">3D</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-29">September 29, 2026</time></div>
             </a>
 
             <!-- AI Spark -->
@@ -208,7 +219,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">AI Spark</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-06-12">June 12, 2026</time></div>
             </a>
 
             <!-- Apex -->
@@ -217,7 +228,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Apex</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-07-28">July 28, 2026</time></div>
             </a>
 
             <!-- Argus -->
@@ -226,7 +237,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Argus</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-07-16">July 16, 2026</time></div>
             </a>
 
             <!-- ARUT -->
@@ -235,25 +246,25 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">ARUT</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-27">September 27, 2026</time></div>
             </a>
 
             <!-- Build with Fable 5 (18) -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_fable5">Build with Fable 5 (18)</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Build with Fable 5 (18)</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-06-25">June 25, 2026</time></div>
             </a>
 
             <!-- Build with Google AI Studio (11) -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_google_ai_studio">Build with Google AI Studio (11)</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Build with Google AI Studio (11)</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-04-05">April 5, 2026</time></div>
             </a>
 
             <!-- Chat -->
@@ -262,7 +273,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Chat</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-10-11">October 11, 2026</time></div>
             </a>
 
             <!-- CodeAtlas -->
@@ -271,25 +282,25 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">CodeAtlas</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="labs_date_dec_25_2026">December 25, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-12-25">December 25, 2026</time></div>
             </a>
 
             <!-- Extensions (25) -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_extensions">Extensions (25)</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Extensions (25)</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-07-01">July 1, 2026</time></div>
             </a>
 
             <!-- Gallery -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_gallery">Gallery</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Gallery</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_jun_16_2026">June 16, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-08-11">August 11, 2026</time></div>
             </a>
 
             <!-- Links -->
@@ -298,16 +309,16 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Links</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-07-25">July 25, 2026</time></div>
             </a>
 
-            <!-- MCP -->
+            <!-- MCP (6) -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">MCP</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">MCP (6)</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_jun_1_2026">June 1, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-29">September 29, 2026</time></div>
             </a>
 
             <!-- Miora -->
@@ -316,7 +327,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Miora</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_jun_1_2026">June 1, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-10-09">October 9, 2026</time></div>
             </a>
 
             <!-- Neo -->
@@ -325,7 +336,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Neo</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="labs_date_dec_25_2026">December 25, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-12-25">December 25, 2026</time></div>
             </a>
 
             <!-- Nethunter -->
@@ -334,7 +345,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Nethunter</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-08">September 8, 2026</time></div>
             </a>
 
             <!-- Omicron -->
@@ -343,7 +354,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Omicron</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-05-20">May 20, 2026</time></div>
             </a>
 
             <!-- Pyra -->
@@ -352,7 +363,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Pyra</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="labs_date_dec_25_2026">December 25, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-12-25">December 25, 2026</time></div>
             </a>
 
             <!-- Ren Browser -->
@@ -361,7 +372,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Ren Browser</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_jun_10_2025">June 10, 2025</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-30">September 30, 2026</time></div>
             </a>
 
             <!-- Scan -->
@@ -370,26 +381,25 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Scan</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-11-08">November 8, 2026</time></div>
             </a>
 
-            <!-- Scripts -->
+            <!-- Scripts (5) -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Scripts</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Scripts (5)</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <span class="text-sm text-gray-600 dark:text-gray-300 mb-2" data-i18n="sup_app_yt_dislike">Youtube Dislike (Userscript)</span>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-11-04">November 4, 2026</time></div>
             </a>
 
             <!-- Skills -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="sup_app_skills">Skills</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Skills</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-07-18">July 18, 2026</time></div>
             </a>
 
             <!-- Stickers -->
@@ -398,7 +408,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Stickers</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-12-20">2026-12-20</time></div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-12-20">December 20, 2026</time></div>
             </a>
 
             <!-- Tkno CLI -->
@@ -407,7 +417,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Tkno CLI</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-06-20">June 20, 2026</time></div>
             </a>
 
             <!-- VMP -->
@@ -416,7 +426,7 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">VMP</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-09-07">September 7, 2026</time></div>
             </a>
 
             <!-- Zero -->
@@ -425,16 +435,16 @@
                     <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Zero</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2026-10-16">October 16, 2026</time></div>
             </a>
 
             <!-- Other -->
             <a href="https://docs.google.com/forms/u/0/" target="_blank" rel="noopener noreferrer" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start justify-center min-h-[162px] sm:min-h-[170px] hover:shadow-md transition-all">
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors" data-i18n="proj_index_title_other">Other</h2>
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">Other</h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </div>
-                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400" data-i18n="sup_date_oct_30_2026">October 30, 2026</div>
+                <div class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400"><time datetime="2025-03-21">March 21, 2025</time></div>
             </a>
 
         </div>
@@ -853,7 +863,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=16"></script>
-    <script src="/assets/js/main.js?v=18"></script>
+    <script src="/assets/js/translations.js?v=21"></script>
+    <script src="/assets/js/main.js?v=22"></script>
 </body>
 </html>

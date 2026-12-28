@@ -897,6 +897,48 @@ a:has(> #storyRingWrapper) {
     50%      { transform: translate(-38px, -28px); }
 }
 
+/* ==========================================================================
+   Footer RTL Support (Arabic)
+   ========================================================================== */
+[dir="rtl"] .gweb-footer-outer,
+[dir="rtl"] .gweb-footer-outer .gweb-footer {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+[dir="rtl"] .gweb-footer-outer .glue-social__group {
+    direction: rtl;
+    justify-content: flex-start;
+    text-align: right;
+}
+
+[dir="rtl"] .gweb-footer-outer .glue-social__list {
+    direction: rtl;
+    justify-content: flex-start;
+}
+
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__content-wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-google-links__wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-google-links__content-wrapper {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__title-wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__link-group,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__group-heading-wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__group-description,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-main-links__group-links-wrapper,
+[dir="rtl"] .gweb-footer-outer .gweb-footer-google-links__title-wrapper {
+    text-align: right !important;
+    align-items: flex-start;
+}
+
+[dir="rtl"] .gweb-footer-outer .gweb-footer a {
+    text-align: right;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .story-kinetic-l0,
     .story-kinetic-l1,
@@ -1169,4 +1211,15 @@ html.dark #get-support {
 
 html .gweb-footer .glue-social__link .glue-icon--social {
     fill: currentColor;
+}
+
+/* Prevent flash of English text before saved non-English language applies */
+html.i18n-loading body {
+    visibility: hidden;
+}
+
+/* Symmetric RTL padding on navbar brand pill */
+[dir="rtl"] nav a[href="/"] {
+    padding-right: 1px !important;
+    padding-left: 1rem !important;
 }
