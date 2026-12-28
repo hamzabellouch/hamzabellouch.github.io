@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YouTube Dislike Restorer</title>
+    <title>Stickers</title>
     <!-- Open Graph / Social Preview -->
-    <meta name="description" content="A lightweight Userscript restoring YouTube dislike counts with instant live voting and dynamic ratio bar.">
-    <link rel="canonical" href="https://hamzabellouch.github.io/projects/youtube-dislike/">
+    <meta name="description" content="An Android app for creating and customizing your own stickers.">
+    <link rel="canonical" href="https://hamzabellouch.github.io/projects/stickers/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hamza Bellouch">
-    <meta property="og:title" content="YouTube Dislike Restorer">
-    <meta property="og:description" content="A lightweight Userscript restoring YouTube dislike counts with instant live voting and dynamic ratio bar.">
-    <meta property="og:url" content="https://hamzabellouch.github.io/projects/youtube-dislike/">
-    <meta property="og:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1024">
+    <meta property="og:title" content="Stickers">
+    <meta property="og:description" content="An Android app for creating and customizing your own stickers.">
+    <meta property="og:url" content="https://hamzabellouch.github.io/projects/stickers/">
+    <meta property="og:image" content="https://hamzabellouch.github.io/assets/Image/hamzabellouch.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="732">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="YouTube Dislike Restorer">
-    <meta name="twitter:description" content="A lightweight Userscript restoring YouTube dislike counts with instant live voting and dynamic ratio bar.">
-    <meta name="twitter:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
+    <meta name="twitter:title" content="Stickers">
+    <meta name="twitter:description" content="An Android app for creating and customizing your own stickers.">
+    <meta name="twitter:image" content="https://hamzabellouch.github.io/assets/Image/hamzabellouch.jpg">
     <!-- /Open Graph / Social Preview -->
     
     <!-- Favicon -->
@@ -34,7 +34,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=18">
+    <link rel="stylesheet" href="/assets/css/style.css?v=20">
     <style>
         body, body *:not(.fa):not(.fas):not(.far):not(.fab):not(.fa-solid):not(.fa-regular):not(.fa-brands) {
             font-family: 'Google Sans', 'Google Sans DevSite', sans-serif !important;
@@ -194,61 +194,25 @@
         </a>
 
         <!-- Project Header -->
-        <div class="space-y-4 mb-8 pb-8"><h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight" data-i18n="proj_ytd_h1">
-                YouTube Dislike Restorer
+        <div class="space-y-4 mb-8 pb-8"><h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white leading-tight">
+                Stickers
             </h1>
             
-            <p class="text-lg sm:text-xl text-gray-700 dark:text-gray-300 leading-relaxed pt-2" data-i18n="descYoutubeDislike">
-                A lightweight Userscript restoring YouTube dislike counts with instant live voting and dynamic ratio bar.
+            <p class="text-lg sm:text-xl text-gray-700 dark:text-gray-300 leading-relaxed pt-2" data-i18n="labs_stickers_desc">
+                An Android app for creating and customizing your own stickers.
             </p>
         </div>
 
-        <!-- Key Features -->
-        <div class="space-y-6 mb-12">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2.5">
-                <i class="fa-solid fa-layer-group text-adguard"></i>
-                <span data-i18n="proj_common_key_capabilities">Key Capabilities & Features</span>
-            </h2>
-            <ul class="space-y-3.5 list-none pl-0">
-                <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
-                    <span class="text-gray-700 dark:text-gray-300 leading-relaxed" data-i18n="proj_ytd_feat1">Restores accurate dislike counts on YouTube video pages and Shorts.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
-                    <span class="text-gray-700 dark:text-gray-300 leading-relaxed" data-i18n="proj_ytd_feat2">Dynamic visual ratio bar showing like-to-dislike proportions.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
-                    <span class="text-gray-700 dark:text-gray-300 leading-relaxed" data-i18n="proj_ytd_feat3">Instant live voting integration with Return YouTube Dislike API.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
-                    <span class="text-gray-700 dark:text-gray-300 leading-relaxed" data-i18n="proj_ytd_feat4">Ultra-lightweight footprint with zero noticeable page loading latency.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <i class="fa-solid fa-circle-check text-adguard mt-1.5 shrink-0"></i>
-                    <span class="text-gray-700 dark:text-gray-300 leading-relaxed" data-i18n="proj_ytd_feat5">Compatible with Violentmonkey, Tampermonkey, and Greasemonkey across all modern browsers.</span>
-                </li>
-            </ul>
-        </div>
-
-        <!-- Action Box -->
-        <div class="p-6 md:p-8 bg-blue-50 dark:bg-gray-800/80 rounded-3xl border border-blue-100 dark:border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
-            <div class="space-y-1 text-center sm:text-left rtl:sm:text-right">
-                <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="proj_ytd_cta_title">Ready to get started with YouTube Dislike Restorer?</h3>
-                <p class="text-sm text-gray-600 dark:text-gray-400" data-i18n="proj_common_explore_repo_desc">Explore the open-source repository or download the latest release.</p>
+        <!-- GitHub CTA -->
+        <div class="bg-blue-50/70 dark:bg-gray-800/70 border border-blue-100 dark:border-gray-700 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+                <h2 data-i18n="proj_common_explore_github" class="text-xl font-bold text-gray-900 dark:text-white mb-1">Explore on GitHub</h2>
+                <p data-i18n="proj_common_explore_repo_desc" class="text-sm text-gray-600 dark:text-gray-400">Explore the open-source repository or download the latest release.</p>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <a href="https://github.com/hamzabellouch/youtube-dislike/releases" target="_blank" rel="noopener noreferrer" class="bg-adguard hover:bg-adguardDark text-white font-bold py-3 px-6 rounded-full flex items-center gap-2 shadow-sm">
-                    <i class="fa-solid fa-download text-base"></i>
-                    <span>Download</span>
-                </a>
-                <a href="https://github.com/hamzabellouch/youtube-dislike" target="_blank" rel="noopener noreferrer" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-white font-bold py-3 px-6 rounded-full flex items-center gap-2 shadow-sm">
-                    <i class="fa-brands fa-github text-lg"></i>
-                    <span>GitHub</span>
-                </a>
-            </div>
+            <a href="https://github.com/hamzabellouch/stickers" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-adguard hover:bg-adguardDark text-white text-sm font-bold shadow-md transition-all shrink-0">
+                <i class="fa-brands fa-github text-lg"></i>
+                <span data-i18n="proj_common_view_github">View on GitHub</span>
+            </a>
         </div>
     </main>
 
@@ -666,6 +630,6 @@
 
     <!-- Scripts -->
     <script src="/assets/js/translations.js?v=9"></script>
-    <script src="/assets/js/main.js?v=17"></script>
+    <script src="/assets/js/main.js?v=18"></script>
 </body>
 </html>

@@ -945,7 +945,7 @@ function initReviewsModal() {
 // 12. Story Viewer System (Global across all pages)
 function initStorySystem() {
     const stories = [
-        { image: '/assets/Image/web-marker.jpg' }
+        { type: 'kinetic', text: '2027' }
     ];
 
     const hasStories = stories.length > 0;
@@ -1001,7 +1001,27 @@ function initStorySystem() {
             return;
         }
         const story = stories[index];
-        if (storyImage) storyImage.src = story.image;
+        const content = modal.querySelector('.story-modal-content');
+        const container = modal.querySelector('.story-image-container');
+        if (story.type === 'kinetic' && container) {
+            if (content) content.classList.add('story-kinetic-mode');
+            const label = story.text || '2027';
+            container.innerHTML = `
+                <div class="story-kinetic-stage" role="img" aria-label="${label}">
+                    <span class="story-kinetic-layer story-kinetic-l3" aria-hidden="true">${label}</span>
+                    <span class="story-kinetic-layer story-kinetic-l2" aria-hidden="true">${label}</span>
+                    <span class="story-kinetic-layer story-kinetic-l1" aria-hidden="true">${label}</span>
+                    <span class="story-kinetic-layer story-kinetic-l0">${label}</span>
+                </div>
+            `;
+        } else {
+            if (content) content.classList.remove('story-kinetic-mode');
+            if (container && !document.getElementById('storyImage')) {
+                container.innerHTML = '<img id="storyImage" src="" alt="Story" class="story-image">';
+            }
+            const img = document.getElementById('storyImage');
+            if (img) img.src = story.image;
+        }
     }
 
     window.openStoryViewer = function() {

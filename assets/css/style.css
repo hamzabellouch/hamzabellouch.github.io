@@ -774,6 +774,142 @@ a:has(> #storyRingWrapper) {
     overflow: hidden;
 }
 
+/* Kinetic 2027 Animated Rainbow Story */
+.story-modal-content.story-kinetic-mode {
+    width: min(92vw, 960px);
+    aspect-ratio: 16 / 9;
+    background: #ffffff;
+}
+
+.story-modal-content.story-kinetic-mode .story-header {
+    background: none;
+    padding: 18px 20px;
+}
+
+.story-modal-content.story-kinetic-mode .story-header-avatar {
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+.story-modal-content.story-kinetic-mode .story-header-name {
+    color: #09090b;
+    text-shadow: none;
+}
+
+.story-modal-content.story-kinetic-mode .story-close-btn {
+    background: rgba(0, 0, 0, 0.06);
+    color: #09090b;
+    border-color: rgba(0, 0, 0, 0.12);
+}
+
+.story-modal-content.story-kinetic-mode .story-close-btn:hover {
+    background: rgba(0, 0, 0, 0.14);
+}
+
+.story-modal-content.story-kinetic-mode .story-image-container {
+    width: 100%;
+    height: 100%;
+}
+
+.story-kinetic-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+}
+
+.story-kinetic-layer {
+    position: absolute;
+    font-family: var(--font-display, 'Google Sans', 'Segoe UI', sans-serif);
+    font-size: clamp(78px, 20vw, 220px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    will-change: transform, color, -webkit-text-stroke-color;
+}
+
+.story-kinetic-l0 {
+    color: #ef4444;
+    z-index: 4;
+    animation: storyRainbowFill 7s linear infinite;
+}
+
+.story-kinetic-l1 {
+    color: transparent;
+    -webkit-text-stroke: 2px #f97316;
+    z-index: 3;
+    opacity: 0.72;
+    animation: storyRainbowStroke 7s linear infinite -1s, storyKineticDrift1 4.2s ease-in-out infinite;
+}
+
+.story-kinetic-l2 {
+    color: transparent;
+    -webkit-text-stroke: 1.8px #2563eb;
+    z-index: 2;
+    opacity: 0.48;
+    animation: storyRainbowStroke 7s linear infinite -2.5s, storyKineticDrift2 5s ease-in-out infinite;
+}
+
+.story-kinetic-l3 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #9333ea;
+    z-index: 1;
+    opacity: 0.28;
+    animation: storyRainbowStroke 7s linear infinite -4s, storyKineticDrift3 5.8s ease-in-out infinite;
+}
+
+@keyframes storyRainbowFill {
+    0%, 100% { color: #ef4444; } /* Red */
+    14.28%   { color: #f97316; } /* Orange */
+    28.57%   { color: #eab308; } /* Yellow */
+    42.85%   { color: #22c55e; } /* Green */
+    57.14%   { color: #2563eb; } /* Blue */
+    71.42%   { color: #4f46e5; } /* Indigo */
+    85.71%   { color: #9333ea; } /* Violet */
+}
+
+@keyframes storyRainbowStroke {
+    0%, 100% { -webkit-text-stroke-color: #ef4444; }
+    14.28%   { -webkit-text-stroke-color: #f97316; }
+    28.57%   { -webkit-text-stroke-color: #eab308; }
+    42.85%   { -webkit-text-stroke-color: #22c55e; }
+    57.14%   { -webkit-text-stroke-color: #2563eb; }
+    71.42%   { -webkit-text-stroke-color: #4f46e5; }
+    85.71%   { -webkit-text-stroke-color: #9333ea; }
+}
+
+@keyframes storyKineticDrift1 {
+    0%, 100% { transform: translate(12px, 9px); }
+    50%      { transform: translate(20px, 14px); }
+}
+
+@keyframes storyKineticDrift2 {
+    0%, 100% { transform: translate(-14px, -10px); }
+    50%      { transform: translate(-22px, -16px); }
+}
+
+@keyframes storyKineticDrift3 {
+    0%, 100% { transform: translate(-28px, -20px); }
+    50%      { transform: translate(-38px, -28px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .story-kinetic-l0,
+    .story-kinetic-l1,
+    .story-kinetic-l2,
+    .story-kinetic-l3 {
+        animation: none;
+    }
+    .story-kinetic-l0 { color: #2563eb; }
+    .story-kinetic-l1 { transform: translate(12px, 9px); -webkit-text-stroke-color: #4f46e5; }
+    .story-kinetic-l2 { transform: translate(-14px, -10px); -webkit-text-stroke-color: #22c55e; }
+    .story-kinetic-l3 { transform: translate(-28px, -20px); -webkit-text-stroke-color: #9333ea; }
+}
+
 .story-image {
     display: block;
     width: auto;
