@@ -661,21 +661,10 @@ async function incrementCounterBy(key, amount) {
     return lastVal;
 }
 
+const FIXED_AVERAGE_RATING = 4.75; // 4 full stars + 3/4 of the 5th star
+
 function getAverageRating() {
-    const count = getReviewsCount();
-    let sum = liveReviewsSum;
-    if (sum === null) {
-        try {
-            const cached = localStorage.getItem('hb_cache_' + REVIEWS_SUM_KEY);
-            if (cached !== null) {
-                const parsed = parseInt(cached, 10);
-                if (!isNaN(parsed) && parsed >= 0) sum = parsed;
-            }
-        } catch (e) {}
-    }
-    if (!count || count <= 0 || !sum || sum <= 0) return 0;
-    const avg = Math.round((sum / count) * 4) / 4;
-    return Math.min(5, Math.max(0.25, avg));
+    return FIXED_AVERAGE_RATING;
 }
 
 const ratingLabelsMap = {
@@ -733,7 +722,9 @@ function renderReviewsCapsule() {
                 starsHtml += '<i class="fa-regular fa-star text-yellow-400/50"></i>';
             } else {
                 const pct = Math.round(fill * 100);
-                starsHtml += `<span class="relative inline-block leading-none"><i class="fa-regular fa-star text-yellow-400/50"></i><span class="absolute top-0 left-0 bottom-0 overflow-hidden" style="width:${pct}%"><i class="fa-solid fa-star text-yellow-400"></i></span></span>`;
+                const isRtl = document.documentElement.dir === 'rtl' || (currentLang || localStorage.getItem('lang') || 'en') === 'ar';
+                const clip = isRtl ? `inset(0 0 0 ${100 - pct}%)` : `inset(0 ${100 - pct}% 0 0)`;
+                starsHtml += `<span class="relative inline-block leading-none"><i class="fa-regular fa-star text-yellow-400/50"></i><i class="fa-solid fa-star text-yellow-400 absolute inset-0" style="clip-path:${clip}"></i></span>`;
             }
         }
         capsuleStars.innerHTML = starsHtml;

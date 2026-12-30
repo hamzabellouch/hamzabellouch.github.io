@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" id="htmlTag">
 <head>
     <meta charset="UTF-8">
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=23">
+    <link rel="stylesheet" href="/assets/css/style.css?v=24">
     
     <script>
         tailwind.config = {
@@ -67,6 +67,80 @@
             }
         })();
     </script>
+    <style>
+        .labs-try-pill {
+            padding: 0 8px;
+            gap: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background-color: #111827;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.16);
+            /* Leave Stage 1 (0-260ms): collapse to circle; Stage 2 (260-440ms): fade out cleanly in place (no zoom) */
+            transition: padding 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        gap 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.18s ease 0.26s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .dark .labs-try-pill {
+            background-color: #ffffff;
+            color: #111827;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .labs-try-label {
+            display: inline-grid;
+            grid-template-columns: 0fr;
+            opacity: 0;
+            transform: translateX(-6px);
+            /* Leave Stage 1 (label tucks back into the GitHub icon circle first) */
+            transition: grid-template-columns 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.12s ease 0s;
+        }
+        .labs-try-label > span {
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .labs-try-card:hover .labs-try-pill,
+        .labs-try-card:focus-within .labs-try-pill {
+            padding: 0 14px 0 8px;
+            gap: 7px;
+            opacity: 1;
+            pointer-events: auto;
+            /* Enter Stage 1 (0-180ms): icon circle fades in cleanly in place (no zoom); Stage 2 (180-500ms): capsule expands right */
+            transition: opacity 0.18s ease 0s,
+                        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .labs-try-card:hover .labs-try-pill:hover,
+        .labs-try-card:focus-within .labs-try-pill:hover,
+        .labs-try-pill:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+        .labs-try-card:hover .labs-try-label,
+        .labs-try-card:focus-within .labs-try-label {
+            grid-template-columns: 1fr;
+            opacity: 1;
+            transform: translateX(0);
+            /* Enter Stage 2 (180ms): text unfolds smoothly out to the right of the GitHub icon */
+            transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        opacity 0.22s ease 0.22s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .labs-try-pill,
+            .labs-try-label { transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -205,136 +279,216 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-robotic" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-robotic" aria-label="Try Now — Robotic on GitHub" title="Try Now — Robotic on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Robotic
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-robotic" class="hover:text-adguard transition-colors">Robotic</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_robotic" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Simulate a Franka Panda arm picking up and placing objects with Gemini Robotics ER.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-hole-in-one" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-hole-in-one" aria-label="Try Now — Hole in One on GitHub" title="Try Now — Hole in One on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Hole in One
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-hole-in-one" class="hover:text-adguard transition-colors">Hole in One</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_hole_in_one" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Play mini golf on letter-shaped courses with tips from a Gemini caddy.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-characterfx" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-characterfx" aria-label="Try Now — CharacterFX on GitHub" title="Try Now — CharacterFX on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        CharacterFX
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-characterfx" class="hover:text-adguard transition-colors">CharacterFX</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_characterfx" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Pair Gemini voices with characters illustrated by Imagen.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-spatial-understanding" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-spatial-understanding" aria-label="Try Now — Spatial Understanding on GitHub" title="Try Now — Spatial Understanding on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Spatial Understanding
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-spatial-understanding" class="hover:text-adguard transition-colors">Spatial Understanding</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_spatial_understanding" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Locate objects in 2D or 3D in images and live screen shares.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-co-drawing" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-co-drawing" aria-label="Try Now — Co-Drawing on GitHub" title="Try Now — Co-Drawing on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Co-Drawing
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-co-drawing" class="hover:text-adguard transition-colors">Co-Drawing</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_co_drawing" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Sketch an idea and guide Gemini with text as you draw together.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-turbo-race" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-turbo-race" aria-label="Try Now — Turbo Race on GitHub" title="Try Now — Turbo Race on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Turbo Race
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-turbo-race" class="hover:text-adguard transition-colors">Turbo Race</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_turbo_race" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Race other players in real time on a 3D track.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-DLv-project" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-DLv-project" aria-label="Try Now — DLv Project on GitHub" title="Try Now — DLv Project on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        DLv Project
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-DLv-project" class="hover:text-adguard transition-colors">DLv Project</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_dlv_project" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Inspect and download video and audio streams from a web interface for yt-dlp.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Magika" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Magika" aria-label="Try Now — Magika on GitHub" title="Try Now — Magika on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Magika
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Magika" class="hover:text-adguard transition-colors">Magika</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_magika" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Test file identification with Magika without uploading files from your browser.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-ad-re-language" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-ad-re-language" aria-label="Try Now — AD Re-Language on GitHub" title="Try Now — AD Re-Language on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        AD Re-Language
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-google-ai-studio-ad-re-language" class="hover:text-adguard transition-colors">AD Re-Language</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_ad_re_language" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore a prototype interface for choosing a target market and generating images.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Nonogram" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Nonogram" aria-label="Try Now — Nonogram on GitHub" title="Try Now — Nonogram on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Nonogram
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/Build-with-google-ai-studio-Nonogram" class="hover:text-adguard transition-colors">Nonogram</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_studio_nonogram" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Use number clues to fill a grid and reveal a hidden picture.
                 </p>
-            </a>
+            </div>
         </div>
     </main>
 

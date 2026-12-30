@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" id="htmlTag">
 <head>
     <meta charset="UTF-8">
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=23">
+    <link rel="stylesheet" href="/assets/css/style.css?v=24">
     
     <script>
         tailwind.config = {
@@ -67,6 +67,80 @@
             }
         })();
     </script>
+    <style>
+        .labs-try-pill {
+            padding: 0 8px;
+            gap: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background-color: #111827;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.16);
+            /* Leave Stage 1 (0-260ms): collapse to circle; Stage 2 (260-440ms): fade out cleanly in place (no zoom) */
+            transition: padding 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        gap 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.18s ease 0.26s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .dark .labs-try-pill {
+            background-color: #ffffff;
+            color: #111827;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .labs-try-label {
+            display: inline-grid;
+            grid-template-columns: 0fr;
+            opacity: 0;
+            transform: translateX(-6px);
+            /* Leave Stage 1 (label tucks back into the GitHub icon circle first) */
+            transition: grid-template-columns 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.12s ease 0s;
+        }
+        .labs-try-label > span {
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .labs-try-card:hover .labs-try-pill,
+        .labs-try-card:focus-within .labs-try-pill {
+            padding: 0 14px 0 8px;
+            gap: 7px;
+            opacity: 1;
+            pointer-events: auto;
+            /* Enter Stage 1 (0-180ms): icon circle fades in cleanly in place (no zoom); Stage 2 (180-500ms): capsule expands right */
+            transition: opacity 0.18s ease 0s,
+                        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .labs-try-card:hover .labs-try-pill:hover,
+        .labs-try-card:focus-within .labs-try-pill:hover,
+        .labs-try-pill:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+        .labs-try-card:hover .labs-try-label,
+        .labs-try-card:focus-within .labs-try-label {
+            grid-template-columns: 1fr;
+            opacity: 1;
+            transform: translateX(0);
+            /* Enter Stage 2 (180ms): text unfolds smoothly out to the right of the GitHub icon */
+            transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        opacity 0.22s ease 0.22s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .labs-try-pill,
+            .labs-try-label { transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -205,240 +279,384 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/3d-game" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/3d-game" aria-label="Try Now — 3D Web Game on GitHub" title="Try Now — 3D Web Game on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        3D Web Game
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/3d-game" class="hover:text-adguard transition-colors">3D Web Game</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_3d_game" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A 3D browser game built with Three.js.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/OS" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/OS" aria-label="Try Now — Web OS on GitHub" title="Try Now — Web OS on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Web OS
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/OS" class="hover:text-adguard transition-colors">Web OS</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_os" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Open and arrange apps in a desktop that runs in your browser.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-landing-pages" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-landing-pages" aria-label="Try Now — Arabic Landing Pages on GitHub" title="Try Now — Arabic Landing Pages on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Arabic Landing Pages
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-landing-pages" class="hover:text-adguard transition-colors">Arabic Landing Pages</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_arabic_landing_pages" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore responsive Arabic landing pages built with React.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-motion" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-motion" aria-label="Try Now — Arabic Motion on GitHub" title="Try Now — Arabic Motion on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Arabic Motion
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic-motion" class="hover:text-adguard transition-colors">Arabic Motion</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_arabic_motion" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Automate Arabic motion graphics and video editing.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic" aria-label="Try Now — Arabic Typography on GitHub" title="Try Now — Arabic Typography on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Arabic Typography
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/arabic" class="hover:text-adguard transition-colors">Arabic Typography</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_arabic" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Compare Arabic fonts and layouts on the web.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/blender" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/blender" aria-label="Try Now — Blender on GitHub" title="Try Now — Blender on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Blender
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/blender" class="hover:text-adguard transition-colors">Blender</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_blender" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore Blender assets for rendering and web export.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fluid-exp" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fluid-exp" aria-label="Try Now — Fluid Dynamics on GitHub" title="Try Now — Fluid Dynamics on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Fluid Dynamics
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fluid-exp" class="hover:text-adguard transition-colors">Fluid Dynamics</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_fluid_exp" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Move particles through a WebGL fluid simulation.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fpv-drone" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fpv-drone" aria-label="Try Now — FPV Drone Simulator on GitHub" title="Try Now — FPV Drone Simulator on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        FPV Drone Simulator
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/fpv-drone" class="hover:text-adguard transition-colors">FPV Drone Simulator</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_fpv_drone" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Pilot a drone through obstacles in first-person view.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/high-effort" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/high-effort" aria-label="Try Now — High Effort on GitHub" title="Try Now — High Effort on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        High Effort
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/high-effort" class="hover:text-adguard transition-colors">High Effort</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_high_effort" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore creative interface components built with Next.js.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html-minecraft-max" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html-minecraft-max" aria-label="Try Now — Minecraft Voxel Engine on GitHub" title="Try Now — Minecraft Voxel Engine on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Minecraft Voxel Engine
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html-minecraft-max" class="hover:text-adguard transition-colors">Minecraft Voxel Engine</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_html_minecraft_max" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Generate a world of blocks directly in the browser.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html" aria-label="Try Now — HTML Showcase on GitHub" title="Try Now — HTML Showcase on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        HTML Showcase
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/html" class="hover:text-adguard transition-colors">HTML Showcase</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_html" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Browse prototypes built with HTML, CSS and JavaScript.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/islamic-map" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/islamic-map" aria-label="Try Now — Islamic Map on GitHub" title="Try Now — Islamic Map on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Islamic Map
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/islamic-map" class="hover:text-adguard transition-colors">Islamic Map</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_islamic_map" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore Islamic history on an interactive map.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/obsidian" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/obsidian" aria-label="Try Now — Obsidian Web on GitHub" title="Try Now — Obsidian Web on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Obsidian Web
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/obsidian" class="hover:text-adguard transition-colors">Obsidian Web</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_obsidian" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Write Markdown notes and see their connections in a graph.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/physics-asmr" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/physics-asmr" aria-label="Try Now — Physics ASMR on GitHub" title="Try Now — Physics ASMR on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Physics ASMR
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/physics-asmr" class="hover:text-adguard transition-colors">Physics ASMR</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_physics_asmr" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore particle motion paired with generated sounds.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/plane-game" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/plane-game" aria-label="Try Now — Flight Simulator on GitHub" title="Try Now — Flight Simulator on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Flight Simulator
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/plane-game" class="hover:text-adguard transition-colors">Flight Simulator</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_plane_game" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Fly a 3D aircraft and switch between camera views.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/real-physics-engine" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/real-physics-engine" aria-label="Try Now — Real Physics Engine on GitHub" title="Try Now — Real Physics Engine on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Real Physics Engine
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/real-physics-engine" class="hover:text-adguard transition-colors">Real Physics Engine</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_real_physics_engine" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Simulate collisions and joints between rigid bodies in 2D.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/video-editor" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/video-editor" aria-label="Try Now — Video Editor on GitHub" title="Try Now — Video Editor on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        Video Editor
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/video-editor" class="hover:text-adguard transition-colors">Video Editor</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_video_editor" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Build a timeline and automate video editing.
                 </p>
-            </a>
-            <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/xhigh-effort" class="group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900 mb-6">
-                    Prototype
-                </span>
+            </div>
+            <div class="labs-try-card group rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
+                            Prototype
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/xhigh-effort" aria-label="Try Now — XHigh Effort on GitHub" title="Try Now — XHigh Effort on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <div class="w-full flex items-center justify-between gap-3 mb-3">
-                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
-                        XHigh Effort
+                    <h2 class="text-2xl font-medium text-gray-900 dark:text-white">
+                        <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5/tree/main/xhigh-effort" class="hover:text-adguard transition-colors">XHigh Effort</a>
                     </h2>
                 </div>
                 <p data-i18n="labs_fable5_xhigh_effort" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Explore advanced interface prototypes built with Next.js.
                 </p>
-            </a>
+            </div>
         </div>
     </main>
 

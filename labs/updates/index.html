@@ -1,23 +1,23 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" id="htmlTag">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Latest Updates | Labs</title>
     <!-- Open Graph / Social Preview -->
-    <meta name="description" content="Early Access apps and experimental updates ready for testing at tknoglobal Labs.">
+    <meta name="description" content="Explore all projects, releases, and experiments across every stage at Labs.">
     <link rel="canonical" href="https://hamzabellouch.github.io/labs/updates/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hamza Bellouch">
     <meta property="og:title" content="Latest Updates | Labs">
-    <meta property="og:description" content="Early Access apps and experimental updates ready for testing at tknoglobal Labs.">
+    <meta property="og:description" content="Explore all projects, releases, and experiments across every stage at Labs.">
     <meta property="og:url" content="https://hamzabellouch.github.io/labs/updates/">
     <meta property="og:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
     <meta property="og:image:width" content="1024">
     <meta property="og:image:height" content="1024">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Latest Updates | Labs">
-    <meta name="twitter:description" content="Early Access apps and experimental updates ready for testing at tknoglobal Labs.">
+    <meta name="twitter:description" content="Explore all projects, releases, and experiments across every stage at Labs.">
     <meta name="twitter:image" content="https://hamzabellouch.github.io/assets/Image/og/hamzabellouch.jpg">
     <!-- /Open Graph / Social Preview -->
     
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=23">
+    <link rel="stylesheet" href="/assets/css/style.css?v=24">
     
     <script>
         tailwind.config = {
@@ -67,6 +67,106 @@
             }
         })();
     </script>
+    <style>
+        #labsFilterIndicator {
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.28s ease,
+                        opacity 0.2s ease;
+            will-change: transform, width, height;
+        }
+        #labsFilterIndicator.no-anim {
+            transition: none !important;
+        }
+        @keyframes labsCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .labs-card-enter {
+            animation: labsCardIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .labs-try-pill {
+            padding: 0 8px;
+            gap: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background-color: #111827;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.16);
+            /* Leave Stage 1 (0-260ms): collapse to circle; Stage 2 (260-440ms): fade out cleanly in place (no zoom) */
+            transition: padding 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        gap 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.18s ease 0.26s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .dark .labs-try-pill {
+            background-color: #ffffff;
+            color: #111827;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .labs-try-label {
+            display: inline-grid;
+            grid-template-columns: 0fr;
+            opacity: 0;
+            transform: translateX(-6px);
+            /* Leave Stage 1 (label tucks back into the GitHub icon circle first) */
+            transition: grid-template-columns 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.12s ease 0s;
+        }
+        .labs-try-label > span {
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .labs-try-card:hover .labs-try-pill,
+        .labs-try-card:focus-within .labs-try-pill {
+            padding: 0 14px 0 8px;
+            gap: 7px;
+            opacity: 1;
+            pointer-events: auto;
+            /* Enter Stage 1 (0-180ms): icon circle fades in cleanly in place (no zoom); Stage 2 (180-500ms): capsule expands right */
+            transition: opacity 0.18s ease 0s,
+                        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .labs-try-card:hover .labs-try-pill:hover,
+        .labs-try-card:focus-within .labs-try-pill:hover,
+        .labs-try-pill:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+        .labs-try-card:hover .labs-try-label,
+        .labs-try-card:focus-within .labs-try-label {
+            grid-template-columns: 1fr;
+            opacity: 1;
+            transform: translateX(0);
+            /* Enter Stage 2 (180ms): text unfolds smoothly out to the right of the GitHub icon */
+            transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        opacity 0.22s ease 0.22s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #labsFilterIndicator { transition: none !important; }
+            .labs-card-enter { animation: none !important; }
+            .labs-try-pill,
+            .labs-try-label { transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -207,39 +307,66 @@
             </div>
         </div>
 
-        <p data-i18n="labs_updates_subtitle" class="text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-10">
-            Get your apps &quot;Early Access&quot; ready for testing!
+        <p data-i18n="labs_updates_subtitle" class="text-sm sm:text-base text-gray-700 dark:text-gray-300 mb-7">
+            Explore all projects, releases, and experiments across every stage.
         </p>
 
+         <!-- Status Filter Capsule -->
+        <div class="flex justify-center mb-10">
+            <div id="labsFilterCapsule" role="tablist" aria-label="Filter projects by status" class="relative inline-flex flex-wrap items-center justify-center gap-1 p-1 rounded-3xl sm:rounded-full bg-white/85 dark:bg-gray-900/85 backdrop-blur-md border border-gray-200 dark:border-gray-700/80 shadow-sm">
+                <span id="labsFilterIndicator" aria-hidden="true" class="pointer-events-none absolute top-0 left-0 rounded-full shadow-sm opacity-0 no-anim"></span>
+                <button type="button" role="tab" aria-selected="true" data-filter="all" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-white cursor-pointer">
+                    <span data-i18n="labs_filter_all">All</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-white/25 text-white leading-none transition-colors duration-200">27</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="stable" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-black dark:text-white hover:text-black dark:hover:text-white cursor-pointer">
+                    <span data-i18n="labs_badge_stable">Stable</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-[#ceead6] text-black leading-none transition-colors duration-200">4</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="beta" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-black dark:text-white hover:text-black dark:hover:text-white cursor-pointer">
+                    <span data-i18n="labs_badge_beta">Beta</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-[#aecbfa] text-black leading-none transition-colors duration-200">7</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="early-access" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-black dark:text-white hover:text-black dark:hover:text-white cursor-pointer">
+                    <span data-i18n="labs_badge_early_access">Early Access</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-[#d8b4fe] text-black leading-none transition-colors duration-200">5</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="prototype" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-black dark:text-white hover:text-black dark:hover:text-white cursor-pointer">
+                    <span data-i18n="labs_badge_prototype">Prototype</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-[#e5e7eb] text-black leading-none transition-colors duration-200">4</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-filter="coming-soon" class="labs-filter-btn relative z-10 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-normal transition-colors duration-200 inline-flex items-center gap-1.5 text-black dark:text-white hover:text-black dark:hover:text-white cursor-pointer">
+                    <span data-i18n="labs_badge_coming_soon">Coming Soon</span>
+                    <span class="labs-filter-count text-[11px] font-normal px-1.5 py-0.5 rounded-full bg-[#fef08a] text-black leading-none transition-colors duration-200">6</span>
+                </button>
+            </div>
+        </div>
+
         <!-- 3 Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div id="labsActiveGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Card 18: 3D -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
-                            Archived
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/3d" aria-label="3D — GitHub" title="3D — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/3d" aria-label="Try Now — 3D on GitHub" title="Try Now — 3D on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     3D
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_sep_29_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 29, 2026
                 </div>
                 <p data-i18n="labs_3d_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Multiple 3D models and CAD projects crafted using professional 3D software such as Blender and FreeCAD.
                 </p>
             </div>
             <!-- Card 8: AI Spark -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="prototype" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
@@ -249,97 +376,98 @@
                             Prototype
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/ai-spark" aria-label="AI Spark — GitHub" title="AI Spark — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/ai-spark" aria-label="Try Now — AI Spark on GitHub" title="Try Now — AI Spark on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     AI Spark
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_june_12_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JUNE 12, 2026
                 </div>
                 <p data-i18n="labs_aispark_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     AI Spark is a local FastAPI web application that lets you simultaneously broadcast queries to multiple AI chat interfaces (ChatGPT, Gemini, DeepSeek) running inside your browser. It displays responses side-by-side in a beautiful comparison grid and synthesizes a unified answer.
                 </p>
             </div>
             <!-- Card 10: Apex -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/apex" aria-label="Apex — GitHub" title="Apex — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/apex" aria-label="Try Now — Apex on GitHub" title="Try Now — Apex on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Apex
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_july_28_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JULY 28, 2026
                 </div>
                 <p data-i18n="labs_apex_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Apex is an Android application designed to manage system resources, analyze installed apps, and free up storage space by safely automating cache cleanup and background app management.
                 </p>
             </div>
             <!-- Card: Argus -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="prototype" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
                             Prototype
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/argus" aria-label="Argus — GitHub" title="Argus — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/argus" aria-label="Try Now — Argus on GitHub" title="Try Now — Argus on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Argus
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_july_16_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JULY 16, 2026
                 </div>
                 <p data-i18n="descArgus" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Experimental open-source project repository hosted on GitHub.
                 </p>
             </div>
             <!-- Card 12: ARUT -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/arut" aria-label="ARUT — GitHub" title="ARUT — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/arut" aria-label="Try Now — ARUT on GitHub" title="Try Now — ARUT on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     ARUT
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_sep_27_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 27, 2026
                 </div>
                 <p data-i18n="labs_arut_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     ARUT is a seamless, rootless Android reverse tethering suite over USB, allowing Android devices to share your PC's internet with ultra-fast Rust and Java relay servers.
                 </p>
             </div>
             <!-- Card 20: Build with Fable 5 (18) -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="prototype" class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
                             Prototype
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/build-with-anthropic-fable-5" aria-label="Build with Fable 5 (18) — GitHub" title="Build with Fable 5 (18) — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
-                    </a>
                 </div>
                 <a href="/labs/updates/fable-5/" class="group w-full flex items-center justify-between gap-3 mb-3 rounded focus-visible:outline-offset-4">
                     <h2 data-i18n="labs_fable5_title" class="text-2xl font-medium text-gray-900 dark:text-white group-hover:text-adguard transition-colors">
@@ -347,15 +475,15 @@
                     </h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </a>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_june_25_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JUNE 25, 2026
                 </div>
                 <p data-i18n="labs_fable5_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A collection of 18 prototypes built and powered by Fable 5.
                 </p>
             </div>
             <!-- Card 17: Build with Google AI Studio (11) -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="prototype" class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
@@ -369,51 +497,43 @@
                     </h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </a>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_apr_5_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    APRIL 5, 2026
                 </div>
                 <p data-i18n="labs_aistudio_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A collection of 11 prototypes built and powered by Google AI Studio.
                 </p>
             </div>
             <!-- Card: Chat -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/chat" aria-label="Chat — GitHub" title="Chat — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/chat" aria-label="Try Now — Chat on GitHub" title="Try Now — Chat on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Chat
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_oct_11_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 11, 2026
                 </div>
                 <p data-i18n="descChat" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Open-source chat project repository hosted on GitHub.
                 </p>
             </div>
             <!-- Card: CodeAtlas -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/codeatlas" aria-label="CodeAtlas — GitHub" title="CodeAtlas — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/codeatlas" aria-label="Try Now — CodeAtlas on GitHub" title="Try Now — CodeAtlas on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -422,13 +542,12 @@
                 <div data-i18n="labs_date_dec_25_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
                     DECEMBER 25, 2026
                 </div>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white mb-1" data-i18n="labs_codeatlas_subtitle">AI-Powered Codebase Mapping</p>
                 <p data-i18n="descCodeAtlas" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Transforms codebases into structured maps, enabling AI to understand project architecture, trace dependencies, and make precise code modifications.
                 </p>
             </div>
             <!-- Card 14: Extensions (25) -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="stable" class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
@@ -442,110 +561,110 @@
                     </h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </a>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_july_1_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JULY 1, 2026
                 </div>
                 <p data-i18n="labs_extensions_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A curated suite of 25 high-efficiency browser extensions built to supercharge browsing productivity, privacy, and web customization.
                 </p>
             </div>
             <!-- Card 3: Gallery -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/gallery" aria-label="Gallery — GitHub" title="Gallery — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/gallery" aria-label="Try Now — Gallery on GitHub" title="Try Now — Gallery on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 data-i18n="labs_gallery_title" class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Gallery
                 </h2>
-                <div data-i18n="labs_date_june_16_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    JUNE 16, 2026
+                <div data-i18n="labs_date_aug_11_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    AUGUST 11, 2026
                 </div>
                 <p data-i18n="labs_gallery_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     An open-source, ultra-fast Android gallery application powered by Jetpack Compose, Material 3, and Media3 ExoPlayer with 4K video playback, deep zoom, and dynamic theming.
                 </p>
             </div>
             <!-- Card 11: Links -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/links" aria-label="Links — GitHub" title="Links — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/links" aria-label="Try Now — Links on GitHub" title="Try Now — Links on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Links
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_july_25_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JULY 25, 2026
                 </div>
                 <p data-i18n="labs_links_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Links is an open-source Android application designed to scan, generate, and manage custom QR codes and short URLs, featuring link safety inspection and enhanced link security within a modern, clean interface.
                 </p>
             </div>
             <!-- Card 4: MCP -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900 mb-6">
-                    Early Access
-                </span>
+            <div data-status="stable" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">Stable</span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/mcp" aria-label="Try Now — MCP on GitHub" title="Try Now — MCP on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     MCP
                 </h2>
-                <div data-i18n="labs_date_june_1_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    JUNE 1, 2026
+                <div data-i18n="labs_date_sep_29_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 29, 2026
                 </div>
                 <p data-i18n="labs_mcp_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Production-ready Model Context Protocol (MCP) servers for Office automation (Word, Excel, PowerPoint), 3D graphics (Blender), and CAD engineering (FreeCAD) with 95+ tools.
                 </p>
             </div>
             <!-- Card 1: Miora -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="early-access" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_early_access" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">Early Access</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/miora" aria-label="Miora — GitHub" title="Miora — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/miora" aria-label="Try Now — Miora on GitHub" title="Try Now — Miora on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Miora
                 </h2>
-                <div data-i18n="labs_date_june_1_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    JUNE 1, 2026
+                <div data-i18n="labs_date_oct_9_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 9, 2026
                 </div>
                 <p data-i18n="labs_miora_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Modern, privacy-first offline P2P file &amp; media sharing app for Android. Share photos, 4K videos, and large files at high speed via Wi-Fi Direct, Local Hotspot, Bluetooth, and QR code pairing, 100% offline with zero cloud servers.
                 </p>
             </div>
             <!-- Card: Neo -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/neo" aria-label="Neo — GitHub" title="Neo — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/neo" aria-label="Try Now — Neo on GitHub" title="Try Now — Neo on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -554,68 +673,65 @@
                 <div data-i18n="labs_date_dec_25_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
                     DECEMBER 25, 2026
                 </div>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white mb-1" data-i18n="labs_neo_subtitle">Cross-Platform Voice Control</p>
                 <p data-i18n="descNeo" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A cross-platform application that lets you control your device, navigate applications, and perform everyday tasks using natural voice commands.
                 </p>
             </div>
             <!-- Card 15: Nethunter -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/nethunter" aria-label="Nethunter — GitHub" title="Nethunter — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/nethunter" aria-label="Try Now — Nethunter on GitHub" title="Try Now — Nethunter on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Nethunter
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_sep_8_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 8, 2026
                 </div>
                 <p data-i18n="labs_nethunter_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     NetHunter is an automated wireless security auditing framework supporting WPA/WPA2/WPA3, WPS, PMKID attacks, and handshake analysis.
                 </p>
             </div>
             <!-- Card 9: Omicron -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/omicron" aria-label="Omicron — GitHub" title="Omicron — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/omicron" aria-label="Try Now — Omicron on GitHub" title="Try Now — Omicron on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Omicron
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_may_20_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    MAY 20, 2026
                 </div>
                 <p data-i18n="labs_omicron_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Omicron is a next-generation Android media downloader powered by yt-dlp &amp; gallery-dl. Download videos, audio, images and playlists (with subtitles, dub and metadata) + a clean Material Design 3 interface.
                 </p>
             </div>
             <!-- Card: Pyra -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="early-access" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_early_access" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">Early Access</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/pyra" aria-label="Pyra — GitHub" title="Pyra — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/pyra" aria-label="Try Now — Pyra on GitHub" title="Try Now — Pyra on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -624,60 +740,56 @@
                 <div data-i18n="labs_date_dec_25_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
                     DECEMBER 25, 2026
                 </div>
-                <p class="text-sm font-semibold text-gray-900 dark:text-white mb-1" data-i18n="labs_pyra_subtitle">Dynamic Desktop Capsule</p>
                 <p data-i18n="descPyra" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     An interactive desktop capsule for macOS, Windows, and Linux, providing quick access to system controls, notifications, and essential tools.
                 </p>
             </div>
             <!-- Card 2: Ren Browser -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="early-access" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
                             Early Access
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/ren-browser" aria-label="Ren Browser — GitHub" title="Ren Browser — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/ren-browser" aria-label="Try Now — Ren Browser on GitHub" title="Try Now — Ren Browser on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Ren Browser
                 </h2>
-                <div data-i18n="labs_date_june_10_2025" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    JUNE 10, 2025
+                <div data-i18n="labs_date_sep_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 30, 2026
                 </div>
                 <p data-i18n="labs_ren_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Ren Browser is a modern, privacy-first Android browser with built-in Tor, AdBlock, anti-fingerprinting, and zero telemetry.
                 </p>
             </div>
             <!-- Card: Scan -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="early-access" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_early_access" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">Early Access</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/scan" aria-label="Scan — GitHub" title="Scan — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scan" aria-label="Try Now — Scan on GitHub" title="Try Now — Scan on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Scan
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_nov_8_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    NOVEMBER 8, 2026
                 </div>
                 <p data-i18n="descScan" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Scan documents, auto-detect edges, apply filters, and convert PDF, DOCX, TXT, and images 100% on-device with zero telemetry.
                 </p>
             </div>
             <!-- Card: Scripts -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="stable" class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
@@ -691,127 +803,131 @@
                     </h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </a>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_nov_4_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    NOVEMBER 4, 2026
                 </div>
                 <p data-i18n="descScripts" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A curated collection of lightweight, clean, and practical browser userscripts &amp; automation scripts.
                 </p>
             </div>
             <!-- Card 16: Skills -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="stable" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
-                            Beta
+                        <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
+                            Stable
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/agent-skills" aria-label="Skills — GitHub" title="Skills — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/agent-skills" aria-label="Try Now — Agent Skills on GitHub" title="Try Now — Agent Skills on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 data-i18n="labs_skills_title" class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
-                    Skills
+                    Agent Skills
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_july_18_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JULY 18, 2026
                 </div>
                 <p data-i18n="labs_skills_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A comprehensive library of custom AI agent skills designed to automate complex development tasks, code refactoring, and project orchestration.
                 </p>
             </div>
             <!-- Card: Stickers -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
-                            Early Access
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/stickers" aria-label="Stickers — GitHub" title="Stickers — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/stickers" aria-label="Try Now — Stickers on GitHub" title="Try Now — Stickers on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3 group-hover:text-adguard transition-colors">Stickers</h2>
+                <div data-i18n="labs_date_dec_20_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    DECEMBER 20, 2026
+                </div>
                 <p data-i18n="labs_stickers_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">An Android app for creating and customizing your own stickers.</p>
             </div>
             <!-- Card 19: Tkno CLI -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-coming-soon="true" data-status="coming-soon" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#e5e7eb] text-gray-900">
-                            Prototype
-                        </span>
-                        <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">
-                            Unreleased
-                        </span>
-                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
-                            Archived
-                        </span>
+                        <span data-i18n="labs_badge_coming_soon" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fef08a] text-gray-900">Coming Soon</span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/tkno-cli" aria-label="Tkno CLI — GitHub" title="Tkno CLI — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/tkno-cli" aria-label="Try Now — Tkno CLI on GitHub" title="Try Now — Tkno CLI on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Tkno CLI
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_june_20_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    JUNE 20, 2026
                 </div>
                 <p data-i18n="labs_tknocli_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     An open-source AI agent that brings the power of all models of AI directly into your terminal.
                 </p>
             </div>
             <!-- Card 7: VMP -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="beta" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
                             Beta
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/vmp" aria-label="VMP — GitHub" title="VMP — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/vmp" aria-label="Try Now — VMP on GitHub" title="Try Now — VMP on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     VMP
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_sep_7_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    SEPTEMBER 7, 2026
                 </div>
                 <p data-i18n="labs_vmp_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     VMP is an ultra-native, high-performance C++ media engine and benchmarking suite for Linux. Engineered for flawless 4K/8K/16K playback, zero frame drops, microsecond-accurate audio sync, and GPU hardware decoding (VA-API / NVDEC), featuring both a modern OpenGL GUI and a standalone headless CLI.
                 </p>
             </div>
             <!-- Card 21: Zero -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="early-access" class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
-                        <span data-i18n="labs_badge_beta" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#aecbfa] text-gray-900">
-                            Beta
+                        <span data-i18n="labs_badge_early_access" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">
+                            Early Access
                         </span>
                     </div>
-                    <a href="https://github.com/hamzabellouch/zero" aria-label="Zero — GitHub" title="Zero — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/zero" aria-label="Try Now — Zero on GitHub" title="Try Now — Zero on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Zero
                 </h2>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_oct_16_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    OCTOBER 16, 2026
                 </div>
                 <p data-i18n="labs_zero_desc" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     Fast, lightweight, and cross-platform portable standalone uninstaller, deep residual cleaner, and real-time process manager. Eradicate leftover files and registry keys with Sibling App Protection, monitor system resources, and manage software with zero installation, zero bloat, and 100% offline privacy.
                 </p>
             </div>
+        </div>
+
+        <!-- Archived & Other Section (shown in All view) -->
+        <section id="labsArchivedSection" class="mt-14">
+            <div class="flex items-center gap-4 mb-6">
+                <h2 data-i18n="labs_archived_other" class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white shrink-0">Archived &amp; Other</h2>
+                <div class="h-px flex-1 bg-gray-200 dark:bg-gray-800"></div>
+            </div>
+            <div id="labsArchivedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Card: Other -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div data-status="archived" class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <div class="flex flex-wrap items-center gap-2 min-w-0">
                         <span class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#d8b4fe] text-gray-900">Research</span>
@@ -825,16 +941,16 @@
                     </h2>
                     <i class="fa-solid fa-chevron-right rtl:rotate-180 text-sm text-gray-400 group-hover:text-adguard group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-all shrink-0"></i>
                 </a>
-                <div data-i18n="labs_date_oct_30_2026" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
-                    OCTOBER 30, 2026
+                <div data-i18n="labs_date_mar_21_2025" class="text-xs font-medium tracking-wider uppercase text-gray-500 dark:text-gray-400 mb-3">
+                    MARCH 21, 2025
                 </div>
                 <p data-i18n="descOther" class="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
                     A collection of 12 additional repositories covering OS guides, translations, research archives, and academic work.
                 </p>
             </div>
-
-        </div>
-    </main>
+            </div>
+        </section>
+   </main>
 
     <!-- Footer -->
     <div class="gweb-footer-outer">
@@ -1249,7 +1365,161 @@
     </div>
 
     <!-- Scripts -->
-    <script src="/assets/js/translations.js?v=21"></script>
+    <script src="/assets/js/translations.js?v=26"></script>
     <script src="/assets/js/main.js?v=22"></script>
+    <script>
+        (function () {
+            const capsule = document.getElementById('labsFilterCapsule');
+            const indicator = document.getElementById('labsFilterIndicator');
+            const buttons = document.querySelectorAll('#labsFilterCapsule .labs-filter-btn');
+            const activeCards = document.querySelectorAll('#labsActiveGrid > [data-status]');
+            const archivedSection = document.getElementById('labsArchivedSection');
+            const archivedCards = document.querySelectorAll('#labsArchivedGrid > [data-status]');
+
+            const indicatorColors = {
+                'all': '#2563eb',
+                'stable': '#ceead6',
+                'beta': '#aecbfa',
+                'early-access': '#d8b4fe',
+                'prototype': '#e5e7eb',
+                'coming-soon': '#fef08a'
+            };
+            const inactiveTextClasses = ['text-black', 'dark:text-white', 'hover:text-black', 'dark:hover:text-white'];
+            const allTextClasses = ['text-white', 'text-black', ...inactiveTextClasses];
+            let currentFilter = 'all';
+
+            function moveIndicator(btn, filter, instant) {
+                if (!capsule || !indicator || !btn) return;
+                const capRect = capsule.getBoundingClientRect();
+                const btnRect = btn.getBoundingClientRect();
+                if (btnRect.width === 0 || btnRect.height === 0) return;
+
+                const cs = getComputedStyle(capsule);
+                const bl = parseFloat(cs.borderLeftWidth) || 0;
+                const bt = parseFloat(cs.borderTopWidth) || 0;
+                if (instant) indicator.classList.add('no-anim');
+                indicator.style.width = btnRect.width + 'px';
+                indicator.style.height = btnRect.height + 'px';
+                indicator.style.transform = `translate3d(${btnRect.left - capRect.left - bl}px, ${btnRect.top - capRect.top - bt}px, 0)`;
+                indicator.style.backgroundColor = indicatorColors[filter] || '#2563eb';
+                indicator.style.opacity = '1';
+
+                if (instant) {
+                    indicator.getBoundingClientRect();
+                    indicator.classList.remove('no-anim');
+                }
+            }
+
+            function updateCounts() {
+                const map = { all: activeCards.length + archivedCards.length, stable: 0, beta: 0, 'early-access': 0, prototype: 0, 'coming-soon': 0 };
+                activeCards.forEach(c => {
+                    const st = c.getAttribute('data-status');
+                    if (Object.prototype.hasOwnProperty.call(map, st)) map[st]++;
+                });
+                buttons.forEach(btn => {
+                    const f = btn.getAttribute('data-filter');
+                    const badge = btn.querySelector('.labs-filter-count');
+                    if (badge && Object.prototype.hasOwnProperty.call(map, f)) badge.textContent = map[f];
+                });
+            }
+
+            function animateCards(list) {
+                list.forEach((card, idx) => {
+                    card.classList.remove('labs-card-enter');
+                    card.style.animationDelay = Math.min(idx * 22, 180) + 'ms';
+                    void card.offsetWidth;
+                    card.classList.add('labs-card-enter');
+                });
+            }
+
+            function applyFilter(filter, opts = {}) {
+                const { instant = false, animate = true } = opts;
+                const valid = Object.prototype.hasOwnProperty.call(indicatorColors, filter) ? filter : 'all';
+                currentFilter = valid;
+                let activeBtn = null;
+
+                buttons.forEach(btn => {
+                    const f = btn.getAttribute('data-filter');
+                    const isActive = f === valid;
+                    if (isActive) activeBtn = btn;
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    btn.classList.remove(...allTextClasses);
+                    if (isActive) {
+                        btn.classList.add(f === 'all' ? 'text-white' : 'text-black');
+                    } else {
+                        btn.classList.add(...inactiveTextClasses);
+                    }
+
+                    const badge = btn.querySelector('.labs-filter-count');
+                    if (badge) {
+                        if (f === 'all') {
+                            badge.classList.toggle('bg-white/25', isActive);
+                            badge.classList.toggle('text-white', isActive);
+                            badge.classList.toggle('bg-gray-200/80', !isActive);
+                            badge.classList.toggle('dark:bg-gray-700', !isActive);
+                            badge.classList.toggle('text-black', !isActive);
+                            badge.classList.toggle('dark:text-white', !isActive);
+                        } else {
+                            badge.classList.toggle('bg-white/70', isActive);
+                        }
+                    }
+                });
+
+                moveIndicator(activeBtn, valid, instant);
+
+                const shownActive = [];
+                activeCards.forEach(card => {
+                    const match = valid === 'all'
+                        || (valid === 'coming-soon' ? card.getAttribute('data-coming-soon') === 'true' : card.getAttribute('data-status') === valid);
+                    card.classList.toggle('hidden', !match);
+                    if (match) shownActive.push(card);
+                });
+
+                const shownArchived = [];
+                let visibleArchived = 0;
+                archivedCards.forEach(card => {
+                    const show = valid === 'all' || (valid === 'coming-soon' && card.getAttribute('data-coming-soon') === 'true');
+                    card.classList.toggle('hidden', !show);
+                    if (show) {
+                        visibleArchived++;
+                        shownArchived.push(card);
+                    }
+                });
+                if (archivedSection) {
+                    archivedSection.classList.toggle('hidden', visibleArchived === 0);
+                }
+
+                if (animate) {
+                    animateCards([...shownActive, ...shownArchived]);
+                }
+
+                if (window.history && window.history.replaceState) {
+                    const nextUrl = valid === 'all' ? window.location.pathname + window.location.search : '#' + valid;
+                    window.history.replaceState(null, '', nextUrl);
+                }
+            }
+
+            function syncIndicator(instant = true) {
+                const activeBtn = capsule?.querySelector(`.labs-filter-btn[data-filter="${currentFilter}"]`);
+                if (activeBtn) moveIndicator(activeBtn, currentFilter, instant);
+            }
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter'), { instant: false, animate: true }));
+            });
+
+            window.addEventListener('resize', () => syncIndicator(true));
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => syncIndicator(true));
+            }
+            new MutationObserver(() => {
+                requestAnimationFrame(() => syncIndicator(false));
+            }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+            updateCounts();
+            const initial = (window.location.hash || '').replace('#', '').toLowerCase();
+            applyFilter(initial || 'all', { instant: true, animate: false });
+        })();
+    </script>
 </body>
 </html>

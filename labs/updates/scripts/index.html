@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=23">
+    <link rel="stylesheet" href="/assets/css/style.css?v=24">
     
     <script>
         tailwind.config = {
@@ -67,6 +67,80 @@
             }
         })();
     </script>
+    <style>
+        .labs-try-pill {
+            padding: 0 8px;
+            gap: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background-color: #111827;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.16);
+            /* Leave Stage 1 (0-260ms): collapse to circle; Stage 2 (260-440ms): fade out cleanly in place (no zoom) */
+            transition: padding 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        gap 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.18s ease 0.26s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .dark .labs-try-pill {
+            background-color: #ffffff;
+            color: #111827;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .labs-try-label {
+            display: inline-grid;
+            grid-template-columns: 0fr;
+            opacity: 0;
+            transform: translateX(-6px);
+            /* Leave Stage 1 (label tucks back into the GitHub icon circle first) */
+            transition: grid-template-columns 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.12s ease 0s;
+        }
+        .labs-try-label > span {
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .labs-try-card:hover .labs-try-pill,
+        .labs-try-card:focus-within .labs-try-pill {
+            padding: 0 14px 0 8px;
+            gap: 7px;
+            opacity: 1;
+            pointer-events: auto;
+            /* Enter Stage 1 (0-180ms): icon circle fades in cleanly in place (no zoom); Stage 2 (180-500ms): capsule expands right */
+            transition: opacity 0.18s ease 0s,
+                        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .labs-try-card:hover .labs-try-pill:hover,
+        .labs-try-card:focus-within .labs-try-pill:hover,
+        .labs-try-pill:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+        .labs-try-card:hover .labs-try-label,
+        .labs-try-card:focus-within .labs-try-label {
+            grid-template-columns: 1fr;
+            opacity: 1;
+            transform: translateX(0);
+            /* Enter Stage 2 (180ms): text unfolds smoothly out to the right of the GitHub icon */
+            transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        opacity 0.22s ease 0.22s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .labs-try-pill,
+            .labs-try-label { transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -205,13 +279,14 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
                         Stable
                     </span>
-                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Clean%20URLs" aria-label="Clean URLs — GitHub" title="Clean URLs — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Clean%20URLs" aria-label="Try Now — Clean URLs on GitHub" title="Try Now — Clean URLs on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -221,13 +296,14 @@
                     Removes tracking parameters from page addresses, links and copied URLs.
                 </p>
             </div>
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
                         Stable
                     </span>
-                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Password%20Reveal" aria-label="Password Reveal — GitHub" title="Password Reveal — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Password%20Reveal" aria-label="Try Now — Password Reveal on GitHub" title="Try Now — Password Reveal on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -237,13 +313,14 @@
                     Toggle password visibility with Alt+V and restore copy, cut and paste in input fields.
                 </p>
             </div>
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
                         Stable
                     </span>
-                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Unit%20Converter" aria-label="Unit Converter — GitHub" title="Unit Converter — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Unit%20Converter" aria-label="Try Now — Unit Converter on GitHub" title="Try Now — Unit Converter on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -253,13 +330,14 @@
                     Select a measurement and press Alt+U to see equivalent values in other units.
                 </p>
             </div>
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
                         Stable
                     </span>
-                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Word%20Counter" aria-label="Word Counter — GitHub" title="Word Counter — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Word%20Counter" aria-label="Try Now — Word Counter on GitHub" title="Try Now — Word Counter on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
@@ -270,13 +348,14 @@
                 </p>
             </div>
             <!-- Card 13: Youtube Dislike -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
                 <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
                     <span data-i18n="labs_badge_stable" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#ceead6] text-gray-900">
                         Stable
                     </span>
-                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Youtube%20Dislike" aria-label="Youtube Dislike — GitHub" title="Youtube Dislike — GitHub" class="inline-flex items-center justify-center w-11 h-11 shrink-0 -mr-2 -my-3 rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white focus-visible:outline-offset-2 transition-colors">
-                        <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                    <a href="https://github.com/hamzabellouch/scripts/tree/main/Youtube%20Dislike" aria-label="Try Now — Youtube Dislike on GitHub" title="Try Now — Youtube Dislike on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
                     </a>
                 </div>
                 <h2 data-i18n="labs_yt_dislike_title" class="text-2xl font-medium text-gray-900 dark:text-white mb-3">

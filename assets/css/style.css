@@ -1218,8 +1218,8 @@ html.i18n-loading body {
     visibility: hidden;
 }
 
-/* Symmetric RTL padding on navbar brand pill */
+/* Symmetric RTL padding on navbar brand pill (matches LTR 6px start / 1rem end) */
 [dir="rtl"] nav a[href="/"] {
-    padding-right: 1px !important;
+    padding-right: 6px !important;
     padding-left: 1rem !important;
 }

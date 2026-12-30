@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" id="htmlTag">
 <head>
     <meta charset="UTF-8">
@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/style.css?v=23">
+    <link rel="stylesheet" href="/assets/css/style.css?v=24">
     
     <script>
         tailwind.config = {
@@ -67,6 +67,80 @@
             }
         })();
     </script>
+    <style>
+        .labs-try-pill {
+            padding: 0 8px;
+            gap: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            background-color: #111827;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(17, 24, 39, 0.16);
+            /* Leave Stage 1 (0-260ms): collapse to circle; Stage 2 (260-440ms): fade out cleanly in place (no zoom) */
+            transition: padding 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        gap 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.18s ease 0.26s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .dark .labs-try-pill {
+            background-color: #ffffff;
+            color: #111827;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .labs-try-label {
+            display: inline-grid;
+            grid-template-columns: 0fr;
+            opacity: 0;
+            transform: translateX(-6px);
+            /* Leave Stage 1 (label tucks back into the GitHub icon circle first) */
+            transition: grid-template-columns 0.26s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        transform 0.22s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+                        opacity 0.12s ease 0s;
+        }
+        .labs-try-label > span {
+            overflow: hidden;
+            white-space: nowrap;
+            min-width: 0;
+        }
+        .labs-try-card:hover .labs-try-pill,
+        .labs-try-card:focus-within .labs-try-pill {
+            padding: 0 14px 0 8px;
+            gap: 7px;
+            opacity: 1;
+            pointer-events: auto;
+            /* Enter Stage 1 (0-180ms): icon circle fades in cleanly in place (no zoom); Stage 2 (180-500ms): capsule expands right */
+            transition: opacity 0.18s ease 0s,
+                        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        gap 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        background-color 0.18s ease 0s,
+                        color 0.18s ease 0s,
+                        box-shadow 0.18s ease 0s;
+        }
+        .labs-try-card:hover .labs-try-pill:hover,
+        .labs-try-card:focus-within .labs-try-pill:hover,
+        .labs-try-pill:focus-visible {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+        .labs-try-card:hover .labs-try-label,
+        .labs-try-card:focus-within .labs-try-label {
+            grid-template-columns: 1fr;
+            opacity: 1;
+            transform: translateX(0);
+            /* Enter Stage 2 (180ms): text unfolds smoothly out to the right of the GitHub icon */
+            transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
+                        opacity 0.22s ease 0.22s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .labs-try-pill,
+            .labs-try-label { transition: none !important; }
+        }
+    </style>
 </head>
 <body class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col justify-between">
 
@@ -206,10 +280,18 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- AI -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/ai" aria-label="Try Now — AI on GitHub" title="Try Now — AI on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     AI
                 </h2>
@@ -221,10 +303,18 @@
                 </p>
             </div>
             <!-- Android -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/android" aria-label="Try Now — Android on GitHub" title="Try Now — Android on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Android
                 </h2>
@@ -236,10 +326,18 @@
                 </p>
             </div>
             <!-- GitHub -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/github" aria-label="Try Now — GitHub on GitHub" title="Try Now — GitHub on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     GitHub
                 </h2>
@@ -251,10 +349,18 @@
                 </p>
             </div>
             <!-- iOS -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/ios" aria-label="Try Now — iOS on GitHub" title="Try Now — iOS on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     iOS
                 </h2>
@@ -266,10 +372,18 @@
                 </p>
             </div>
             <!-- Language -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/language" aria-label="Try Now — Language on GitHub" title="Try Now — Language on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Language
                 </h2>
@@ -281,10 +395,18 @@
                 </p>
             </div>
             <!-- Linux -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/linux" aria-label="Try Now — Linux on GitHub" title="Try Now — Linux on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Linux
                 </h2>
@@ -296,10 +418,18 @@
                 </p>
             </div>
             <!-- Math -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/math" aria-label="Try Now — Math on GitHub" title="Try Now — Math on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Math
                 </h2>
@@ -311,10 +441,18 @@
                 </p>
             </div>
             <!-- MIP -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/mip" aria-label="Try Now — MIP on GitHub" title="Try Now — MIP on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     MIP
                 </h2>
@@ -326,10 +464,18 @@
                 </p>
             </div>
             <!-- Physics -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/physics" aria-label="Try Now — Physics on GitHub" title="Try Now — Physics on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Physics
                 </h2>
@@ -341,10 +487,18 @@
                 </p>
             </div>
             <!-- Plugins -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/plugins" aria-label="Try Now — Plugins on GitHub" title="Try Now — Plugins on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Plugins
                 </h2>
@@ -356,10 +510,18 @@
                 </p>
             </div>
             <!-- Robotics -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/robotics" aria-label="Try Now — Robotics on GitHub" title="Try Now — Robotics on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Robotics
                 </h2>
@@ -371,10 +533,18 @@
                 </p>
             </div>
             <!-- Windows -->
-            <div class="rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
-                <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900 mb-6">
-                    Archived
-                </span>
+            <div class="labs-try-card rounded-3xl border border-gray-200 dark:border-gray-700/80 bg-white dark:bg-gray-800/80 p-7 sm:p-8 flex flex-col items-start hover:shadow-md transition-all">
+                <div class="flex w-full items-start justify-between gap-3 mb-6" dir="ltr">
+                    <div class="flex flex-wrap items-center gap-2 min-w-0">
+                        <span data-i18n="labs_badge_archived" class="inline-flex items-center px-3 py-0.5 rounded-full text-xs font-medium bg-[#fed7aa] text-gray-900">
+                            Archived
+                        </span>
+                    </div>
+                    <a href="https://github.com/hamzabellouch/windows" aria-label="Try Now — Windows on GitHub" title="Try Now — Windows on GitHub" class="labs-try-pill inline-flex items-center justify-center h-9 shrink-0 -mr-1 -my-2 rounded-full text-xs font-semibold leading-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+                        <svg class="w-5 h-5 shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons/github.svg#github"></use></svg>
+                        <span class="labs-try-label"><span>Try Now</span></span>
+                    </a>
+                </div>
                 <h2 class="text-2xl font-medium text-gray-900 dark:text-white mb-3">
                     Windows
                 </h2>
