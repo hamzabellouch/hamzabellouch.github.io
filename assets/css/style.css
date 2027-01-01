@@ -1,90 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Text:ital,wght@0,400;0,500;0,700;1,400&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800;900&display=swap');
-@import url('./footer.css?v=2');
-
-/* Explicit Google Sans Font Declarations (Headings, Menus, Buttons, UI) */
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-    src: local('Google Sans Light'), local('Product Sans Light'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Light.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: local('Google Sans Regular'), local('Google Sans'), local('Product Sans'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: local('Google Sans Medium'), local('Product Sans Medium'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Medium.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: local('Google Sans Bold'), local('Product Sans Bold'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 800;
-    font-display: swap;
-    src: local('Google Sans Bold'), local('Product Sans Bold'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans';
-    font-style: normal;
-    font-weight: 900;
-    font-display: swap;
-    src: local('Google Sans Black'), local('Product Sans Black'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Black.woff') format('woff');
-}
-
-/* Explicit Google Sans Text Font Declarations (Smaller Text, Descriptions, Details) */
-@font-face {
-    font-family: 'Google Sans Text';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: local('Google Sans Text Regular'), local('Google Sans Text'), local('Google Sans Regular'), local('Product Sans'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Regular.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans Text';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: local('Google Sans Text Medium'), local('Google Sans Medium'), local('Product Sans Medium'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Medium.woff') format('woff');
-}
-
-@font-face {
-    font-family: 'Google Sans Text';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: local('Google Sans Text Bold'), local('Google Sans Bold'), local('Product Sans Bold'), url('https://fonts.cdnfonts.com/s/14955/ProductSans-Bold.woff') format('woff');
-}
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('./footer.css?v=3');
 
 :root {
     --primary: #2563eb;
     --primary-dark: #1d4ed8;
-    --font-display: 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
-    --font-text: 'Google Sans Text', 'Google Sans', 'Roboto', system-ui, -apple-system, sans-serif;
-    --font-fallback: 'Roboto', system-ui, -apple-system, sans-serif;
-    --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-display: 'Google Sans', sans-serif;
+    --font-text: 'Google Sans', sans-serif;
+    --font-fallback: 'Google Sans', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 1. Google Sans: Primary font for headings, menus, buttons, and UI elements (with Roboto fallback) */
+/* 1. Google Sans: Unified font for headings, menus, buttons, and UI elements */
 html, body, .font-sans,
 h1, h2, h3, h4, h5, h6,
 nav, nav a, nav span,
@@ -93,7 +19,7 @@ footer, footer span, footer a {
     font-family: var(--font-display);
 }
 
-/* 2. Google Sans Text: Dedicated font for smaller text, descriptions, and details (with Roboto fallback) */
+/* 2. Body text, descriptions, and details (unified on Google Sans) */
 p, li, dd, dt, td, th, small, blockquote, figcaption,
 :where(.text-xs, .text-sm, .text-base):not(i):not([class*="fa-"]),
 [data-i18n*="Desc"], [data-i18n*="Body"] {
@@ -107,18 +33,18 @@ footer span, footer a {
     font-family: var(--font-display);
 }
 
-/* 3. Roboto Mono: Dedicated font for code blocks and inline code across all pages */
+/* 3. Monospace fallback for code blocks and inline code */
 code, pre, kbd, samp, .font-mono, .font-mono *:not(i):not([class*="fa-"]) {
     font-family: var(--font-mono) !important;
 }
 
-/* Arabic Localization Typography */
+/* Arabic Localization Typography (native Google Sans Arabic) */
 html[lang="ar"], html[lang="ar"] body, html[lang="ar"] .font-sans,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4, html[lang="ar"] h5, html[lang="ar"] h6,
 html[lang="ar"] nav, html[lang="ar"] nav a, html[lang="ar"] nav span,
 html[lang="ar"] button, html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea,
 html[lang="ar"] p, html[lang="ar"] li, html[lang="ar"] span, html[lang="ar"] a, html[lang="ar"] div {
-    font-family: 'Noto Sans Arabic', 'Google Sans', 'Google Sans Text', 'Roboto', sans-serif;
+    font-family: 'Google Sans', sans-serif;
 }
 
 /* Preserve Font Awesome Icon Fonts */

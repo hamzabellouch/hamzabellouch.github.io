@@ -893,3 +893,55 @@ devsite-pagination button[hidden] {
 .dark .devsite-landing-row-description p {
     color: var(--devsite-card-desc-dark) !important;
 }
+
+/* Horizontal / Landscape Editorial Card Variant (Articles) */
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-group {
+    grid-template-columns: 1fr;
+    gap: 32px;
+}
+
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 40px;
+}
+
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item-media {
+    flex: 0 0 44%;
+    max-width: 520px;
+    width: auto;
+    margin-bottom: 0;
+}
+
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item-image {
+    border-radius: 24px;
+}
+
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item-description {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item h3 {
+    font-size: 28px;
+    line-height: 36px;
+}
+
+@media screen and (max-width: 840px) {
+    .android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+    }
+
+    .android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item-media {
+        flex: none;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .android-editorial-and-updates.android-editorial-horizontal .devsite-landing-row-item h3 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
