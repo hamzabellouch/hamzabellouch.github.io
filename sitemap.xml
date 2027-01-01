@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://hamzabellouch.github.io/labs/updates/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -278,6 +278,11 @@
   <url>
     <loc>https://hamzabellouch.github.io/news/ren-browser/ren-browser-version-0.1.0-beta/</loc>
     <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://hamzabellouch.github.io/news/ren-browser/ren-browser-version-0.2.0-beta/</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
